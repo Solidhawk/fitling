@@ -14848,6 +14848,28 @@
           }
         }
       }
+    },
+    "log.recipe": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recept loggen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Log a recipe"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rezept eintragen"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -10,6 +10,7 @@ import {
   isFavorite,
   logAgain,
   logProduct,
+  logRecipe,
   mealAgain,
   recentProducts,
   removeLastWater,
@@ -201,6 +202,34 @@ describe.skipIf(!url || !key || !serviceKey)("the food diary on the server", () 
 
   // A meal from an earlier day is logged again as it was then: the same names and values, also when the product changed
   // since, in the order it was logged (UNFORGET A7).
+  // A recipe logged straight from the log sheet: its values per serving times the servings, under its title, as servings
+  // (UNFORGET A7).
+  test("aRecipeIsLoggedDirectly", async () => {
+    const { id, client } = await user();
+    const { data, error } = await admin
+      .from("recipes")
+      .select("id, title, kcal_per_serving, protein_g_per_serving, carbs_g_per_serving, fat_g_per_serving")
+      .is("owner_id", null)
+      .limit(1)
+      .single();
+    if (error) throw error;
+    const recipe = {
+      id: data.id as string,
+      kcalPerServing: Number(data.kcal_per_serving),
+      proteinGPerServing: Number(data.protein_g_per_serving),
+      carbsGPerServing: Number(data.carbs_g_per_serving),
+      fatGPerServing: Number(data.fat_g_per_serving),
+    };
+    const title = (data.title as { nl: string }).nl;
+    await logRecipe(client, core, { userID: id, recipe, title, servings: 2, meal: "dinner", day, now: new Date() });
+    const [entry] = await entriesOn(client, day);
+    expect(entry).toMatchObject({ recipeID: recipe.id, name: title, quantity: 2, quantityUnit: "serving", meal: "dinner" });
+    expect(entry.kcal).toBe(Math.round(recipe.kcalPerServing * 2 * 10) / 10);
+    await expect(logRecipe(client, core, { userID: id, recipe, title, servings: 0.04, meal: "dinner", day, now: new Date() })).rejects.toThrow(
+      "portion.tooLittle",
+    );
+  });
+
   test("aMealIsLoggedAgainAsItWasThen", async () => {
     const { id, client } = await user();
     const bread = await shared(`Brood ${crypto.randomUUID()}`);
