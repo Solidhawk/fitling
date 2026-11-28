@@ -19,6 +19,7 @@ import {
   toggleItem,
 } from "../data/shopping";
 import { supabase } from "../data/supabase";
+import { noNetwork } from "../data/offline";
 import { today } from "../day";
 import { t } from "../i18n";
 import { amountText } from "../menu/texts";
@@ -61,6 +62,8 @@ export function Shopping({ core, userID, menu, onBack }: { core: FitlingCore; us
   const finding = useRef<Promise<string>>(undefined);
   // Only the newest read is shown: an older answer that arrives later never overwrites it.
   const reads = useRef(0);
+  /** Writes and reads under way; the read every 15 seconds waits for them. */
+  const busy = useRef(0);
 
   /** Which list it is: the one remembered on this device while the user can see it, else the first (ensureList). */
   const findList = useCallback(() => {
@@ -78,14 +81,18 @@ export function Shopping({ core, userID, menu, onBack }: { core: FitlingCore; us
 
   /** The list again; which list it is is asked again only when it may have changed (opening, joining, leaving). */
   const reloadList = useCallback(
-    async (findAgain = false) => {
+    async (findAgain = false, quietly = false) => {
       const read = ++reads.current;
+      busy.current += 1;
       try {
         const id = findAgain || !listID.current ? await findList() : listID.current;
         const rows = await loadList(supabase, id);
         if (read === reads.current) setList(rows);
       } catch (error) {
-        setFailed(error instanceof Error ? error.message : "error.server");
+        // A read in the background that fails is not worth a message; the next one tries again.
+        if (!quietly) setFailed(error instanceof Error ? error.message : "error.server");
+      } finally {
+        busy.current -= 1;
       }
     },
     [findList],
@@ -112,7 +119,16 @@ export function Shopping({ core, userID, menu, onBack }: { core: FitlingCore; us
       void reloadOffers();
     };
     document.addEventListener("visibilitychange", again);
-    return () => document.removeEventListener("visibilitychange", again);
+    // Two people shopping at once see each other's changes while the screen stays on (UNFORGET A11).
+    // Not while something is being saved or read: its answer could put back the list from before a tick (review of
+    // Fable 5.2 on PR #72).
+    const follow = setInterval(() => {
+      if (document.visibilityState === "visible" && !noNetwork() && busy.current === 0) void reloadList(false, true);
+    }, 15_000);
+    return () => {
+      document.removeEventListener("visibilitychange", again);
+      clearInterval(follow);
+    };
   }, [reloadList, reloadOffers]);
 
   const overview = useMemo(
@@ -133,10 +149,15 @@ export function Shopping({ core, userID, menu, onBack }: { core: FitlingCore; us
   );
 
   async function act(work: () => Promise<void>, findAgain = false) {
+    // A read already under way may answer with the list from before this change: its answer no longer counts.
+    reads.current += 1;
+    busy.current += 1;
     try {
       await work();
     } catch (error) {
       setFailed(error instanceof Error ? error.message : "error.server");
+    } finally {
+      busy.current -= 1;
     }
     await reloadList(findAgain);
   }
