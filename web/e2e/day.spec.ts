@@ -99,6 +99,8 @@ test("aDayThatCannotBeReadOffersToTryAgain", async ({ page }) => {
   await signIn(page, user.email);
   const retry = page.getByRole("button", { name: nl("common.connection.retry") });
   await expect(retry).toBeVisible({ timeout: 15_000 });
+  // Read out when it replaces the spinner (review of Fable 5.2 on PR #71).
+  await expect(page.getByRole("alert")).toHaveText(nl("error.server"));
   await page.unroute("**/rest/v1/food_entries*");
   await retry.click();
   await expect(page.getByTestId("day.progress")).toBeVisible();

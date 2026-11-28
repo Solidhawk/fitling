@@ -33,7 +33,9 @@ test("aTypedCodeThatIsNoBarcodeSaysSo", async ({ page }) => {
     return route.continue();
   });
   await type(page, "12345");
-  await expect(page.getByText(nl("scan.manual.invalid"))).toBeVisible();
+  // Read out, and the field says it is wrong (review of Fable 5.2 on PR #71).
+  await expect(page.getByRole("alert")).toHaveText(nl("scan.manual.invalid"));
+  await expect(page.getByTestId("scan.manual")).toHaveAttribute("aria-invalid", "true");
   await expect(page.locator('[data-screen="scan"]')).toBeVisible();
   expect(asked).toBe(0);
 });
