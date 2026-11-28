@@ -44,6 +44,7 @@ struct LogFoodView: View {
                         } label: {
                             Label("log.ownProduct", systemImage: "square.and.pencil")
                         }
+                        .accessibilityIdentifier("log.ownProduct")
                     }
                     .listRowBackground(Color.card)
                     productSection("log.favorites", viewModel.favorites)
