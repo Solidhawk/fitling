@@ -106,6 +106,17 @@ import Testing
         #expect(book(all, [tooLongAgo, yesterday, entry(0, "lunch", all[4])]).recentMeals().map(\.recipeID) == [all[6].id])
     }
 
+    /// Renewing today remembers yesterday too (review of Fable 5.2 on PR #83).
+    @Test func aRenewedTodayRemembersYesterday() {
+        let all = recipes
+        let yesterday = entry(-1, "dinner", all[6])
+        for seed in 1...20 {
+            let change = book(all, [yesterday, entry(0, "dinner", all[7])]).renew(today, seed: UInt64(seed), targets: targets)
+            let dinner = change.added.first { $0.slot == .dinner }
+            #expect(dinner != nil && dinner?.recipeID != all[6].id, "seed \(seed)")
+        }
+    }
+
     @Test func aMenuCoversTheChosenDaysOnly() {
         let change = book(recipes, []).generate(days: 5, seed: 1, targets: targets)
         #expect(Set(change.added.map(\.day)) == Set((0..<5).map { today.adding($0) }))

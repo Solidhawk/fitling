@@ -320,6 +320,35 @@ import Testing
         }
     }
 
+    /// Two weeks of two breakfasts taking turns do not outweigh "not two days in a row" once a third comes (review of
+    /// Fable 5.2 on PR #83: without a cap the memory could bring yesterday's breakfast back).
+    @Test func aLongMemoryDoesNotBringYesterdayBack() {
+        let eaten = (1...14).map { day in
+            PlannedMeal(day: week[0].adding(-day), slot: .breakfast, recipeID: Self.id(day.isMultiple(of: 2) ? 101 : 102), servings: 1)
+        }
+        let three = Array(Self.breakfasts.prefix(3))
+        for seed in 1...20 {
+            var asked = request(slots: [.breakfast], seed: UInt64(seed))
+            asked.recentMeals = eaten
+            let meals = WeekMenuPlanner.plan(asked, recipes: three).meals
+            #expect(meals.count == 7)
+            for (today, tomorrow) in zip(meals, meals.dropFirst()) {
+                #expect(today.recipeID != tomorrow.recipeID, "seed \(seed): \(today.day.isoString) and the day after")
+            }
+        }
+    }
+
+    /// Meals of the days before the plan wait their turn but do not use up the two days a recipe may have in it.
+    @Test func recentMealsDoNotUseUpARecipesDays() {
+        let eaten = [-2, -4].map { PlannedMeal(day: week[0].adding($0), slot: .breakfast, recipeID: Self.id(101), servings: 1) }
+        var asked = request(slots: [.breakfast], seed: 3)
+        asked.days = Array(week.prefix(4))
+        asked.recentMeals = eaten
+        let meals = WeekMenuPlanner.plan(asked, recipes: Array(Self.breakfasts.prefix(2))).meals
+        let counts = Dictionary(grouping: meals, by: \.recipeID).mapValues(\.count)
+        #expect(counts == [Self.id(101): 2, Self.id(102): 2])
+    }
+
     @Test func givesAnEmptyPlanWithoutDaysOrTarget() {
         var noDays = request()
         noDays.days = []
