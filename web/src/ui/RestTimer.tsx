@@ -9,6 +9,11 @@ export function RestTimer({ endsAt, onSkip }: { endsAt: number; onSkip: () => vo
     return () => clearInterval(tick);
   }, []);
   const remaining = Math.max(0, Math.ceil((endsAt - now) / 1000));
+  // The end of the rest is felt where the browser can vibrate (UNFORGET A9); Safari cannot, the screen still says it.
+  const done = remaining === 0;
+  useEffect(() => {
+    if (done) navigator.vibrate?.([200, 100, 200]);
+  }, [done]);
   const time = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
   return (
     <div className="rest-timer" data-testid="workout.rest">

@@ -1,5 +1,5 @@
 import { ChevronsUpDown, CircleEllipsis, Info, Plus } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { FitlingCore, WorkoutEntry } from "../core/fitlingCore";
 import { supabase } from "../data/supabase";
 import { discardWorkout, finishWorkout, logSet, removeSet, type TrainingRows } from "../data/training";
@@ -65,6 +65,31 @@ export function Workout({
   const [opened, setOpened] = useState<string>();
   const [failed, setFailed] = useState<string>();
   const [busy, setBusy] = useState(false);
+
+  // In the gym the phone lies down between sets: the screen stays on during a workout (UNFORGET A9). The browser lets
+  // go of the lock when the app goes to the background, so it is taken again on return.
+  useEffect(() => {
+    let lock: WakeLockSentinel | undefined;
+    let gone = false;
+    const take = async () => {
+      if (gone || document.visibilityState !== "visible" || !("wakeLock" in navigator)) return;
+      // One lock at a time: a second request while the first is held would leave the first unreleased.
+      if (lock && !lock.released) return;
+      try {
+        lock = await navigator.wakeLock.request("screen");
+      } catch {
+        // Refused, for instance by battery saving: the workout works all the same.
+      }
+      if (gone) void lock?.release();
+    };
+    void take();
+    document.addEventListener("visibilitychange", take);
+    return () => {
+      gone = true;
+      document.removeEventListener("visibilitychange", take);
+      void lock?.release();
+    };
+  }, []);
   useDialogFocus(sheet, () => undefined);
 
   const input = useMemo(() => trainingInput(userID, rows), [userID, rows]);

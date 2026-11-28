@@ -6479,19 +6479,19 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ voelt zich wat zwaar: de afgelopen week zat je boven je doel."
+            "value": "%@ voelt zich wat zwaar na een week boven je doel. Een paar dagen rond je doel en het gaat weer beter."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ feels a bit heavy: over the past week you were above your target."
+            "value": "%@ feels a bit heavy after a week above your target. A few days around your target and it gets better again."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ fühlt sich etwas schwer: In der letzten Woche lagst du über deinem Ziel."
+            "value": "%@ fühlt sich nach einer Woche über deinem Ziel etwas schwer. Ein paar Tage um dein Ziel herum, und es geht wieder besser."
           }
         }
       }
@@ -6501,19 +6501,19 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ is moe: de afgelopen week at je te weinig."
+            "value": "%@ is moe na een week met te weinig eten. Eet een paar dagen op je doel en de energie komt terug."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ is tired: over the past week you ate too little."
+            "value": "%@ is tired after a week of eating too little. Eat on target for a few days and the energy comes back."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ist müde: In der letzten Woche hast du zu wenig gegessen."
+            "value": "%@ ist müde nach einer Woche mit zu wenig Essen. Halte dich ein paar Tage an dein Ziel, und die Energie kommt zurück."
           }
         }
       }

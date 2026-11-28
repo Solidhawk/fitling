@@ -96,6 +96,21 @@ test("creating an account that exists with another password turns to signing in"
   await expect(page.getByLabel(nl("auth.email.field"))).toHaveValue(user.email);
 });
 
+// Signing in after "account exists" fails for another reason, such as the network: that reason is told (review of
+// Fable 5.2 on PR #70).
+test("creating an account that exists without a connection says so", async ({ page }) => {
+  const user = await createUser({ profile: true, creature: true });
+  await signUpFindsAnAccount(page);
+  await page.route("**/auth/v1/token*", (route) => route.abort("internetdisconnected"));
+  await page.goto("./");
+  await page.getByTestId("welcome.signUp").click();
+  await page.getByLabel(nl("auth.email.field")).fill(user.email);
+  await page.getByLabel(nl("auth.password.field")).fill(password);
+  await page.getByTestId("auth.submit").click();
+  await expect(page.getByText(nl("error.network"))).toBeVisible();
+  await expect(page.getByTestId("auth.submit")).toHaveText(nl("auth.signUp.submit"));
+});
+
 test("a user with a profile and a partner lands on the tabs", async ({ page }) => {
   const user = await createUser({ profile: true, creature: true });
   await signIn(page, user.email);
