@@ -10,7 +10,6 @@ import { ListRow, ListSection } from "../ui/List";
 import { PickerRow } from "../ui/PickerRow";
 import { Stepper } from "../ui/Stepper";
 
-const tags = ["meat", "fish", "dairy", "egg", "gluten", "nuts", "soy", "sesame"];
 const diets: MenuDiet[] = ["everything", "vegetarian", "vegan"];
 const cookLimits = ["", "15", "30", "45", "60"];
 const goals: Goal[] = ["lose", "build_muscle", "maintain", "recomp"];
@@ -39,6 +38,7 @@ export function MenuPreferenceSections({
   preferences: MenuPreferences;
   onChange: (preferences: MenuPreferences) => void;
 }) {
+  const { diet, excludableTags } = core.menuDiet({ excludedTags: preferences.excludedTags });
   return (
     <>
       <ListSection header={t("menu.prefs.meals")}>
@@ -61,21 +61,22 @@ export function MenuPreferenceSections({
       <ListSection footer={t("menu.prefs.diet.footer")}>
         <PickerRow
           label={t("menu.prefs.diet")}
-          value={core.menuDiet({ excludedTags: preferences.excludedTags }).diet}
+          value={diet}
           options={diets.map((diet) => [diet, t(`menu.diet.${diet}`)])}
-          onChange={(diet: MenuDiet) =>
-            onChange({ ...preferences, excludedTags: core.menuDiet({ excludedTags: preferences.excludedTags, choose: diet }).excludedTags })
+          onChange={(chosen: MenuDiet) =>
+            onChange({ ...preferences, excludedTags: core.menuDiet({ excludedTags: preferences.excludedTags, choose: chosen }).excludedTags })
           }
+          testID="menu.prefs.diet"
         />
       </ListSection>
       <ListSection header={t("menu.prefs.without")}>
-        {tags.map((tag) => (
+        {excludableTags.map((tag) => (
           <Toggle
             key={tag}
             label={t(`menu.tag.${tag}`)}
             testID={`menu.prefs.tag.${tag}`}
             checked={preferences.excludedTags.includes(tag)}
-            onChange={(on) => onChange({ ...preferences, excludedTags: tags.filter((other) => (other === tag ? on : preferences.excludedTags.includes(other))) })}
+            onChange={(excluded) => onChange({ ...preferences, excludedTags: core.menuTag({ excludedTags: preferences.excludedTags, tag, excluded }).excludedTags })}
           />
         ))}
       </ListSection>

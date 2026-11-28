@@ -333,11 +333,11 @@ struct MenuPreferenceSections: View {
         }
         .listRowBackground(Color.card)
         Section {
-            ForEach(MenuDiet.tags, id: \.self) { tag in
+            ForEach(MenuDiet.excludableTags, id: \.self) { tag in
                 Toggle(tagKey(tag), isOn: Binding(
                     get: { preferences.excludedTags.contains(tag) },
                     set: { isOn in
-                        preferences.excludedTags = MenuDiet.tags.filter { $0 == tag ? isOn : preferences.excludedTags.contains($0) }
+                        preferences.excludedTags = MenuDiet.setting(tag, excluded: isOn, in: preferences.excludedTags)
                         store.save(preferences)
                     }
                 ))

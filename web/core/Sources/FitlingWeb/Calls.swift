@@ -56,6 +56,7 @@ public func handle(_ request: Data) -> Data {
         case "ownRecipeComplete": return try encode(ownRecipeComplete(try input(request)))
         case "storedIngredientQuantity": return try encode(storedIngredientQuantity(try input(request)))
         case "menuDiet": return try encode(menuDiet(try input(request)))
+        case "menuTag": return try encode(menuTag(try input(request)))
         case "localizedText": return try encode(localizedText(try input(request)))
         case "shoppingOverview": return try encode(shoppingOverview(try input(request)))
         case "shoppingRefill": return try encode(shoppingRefill(try input(request)))

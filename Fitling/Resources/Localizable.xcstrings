@@ -4089,19 +4089,19 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vegetarisch laat vlees en vis weg, veganistisch ook zuivel en ei. Hieronder kun je meer weglaten."
+            "value": "Vegetarisch laat vlees en vis weg, veganistisch ook zuivel en ei. Kies je later een andere eetstijl, dan komen die terug; hieronder bepaal je wat je verder weglaat."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vegetarian leaves out meat and fish, vegan also dairy and egg. You can leave out more below."
+            "value": "Vegetarian leaves out meat and fish, vegan also dairy and egg. Choose another diet later and they come back; below you decide what else to leave out."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vegetarisch lässt Fleisch und Fisch weg, vegan auch Milchprodukte und Ei. Darunter kannst du mehr weglassen."
+            "value": "Vegetarisch lässt Fleisch und Fisch weg, vegan auch Milchprodukte und Ei. Wählst du später eine andere Ernährung, kommen sie zurück; darunter bestimmst du, was du sonst weglässt."
           }
         }
       }
@@ -4117,7 +4117,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Everything"
+            "value": "Anything"
           }
         },
         "de": {
