@@ -110,9 +110,14 @@ test("a slow first load of the rules says what it is doing", async ({ page }) =>
   const loading = page.getByRole("progressbar", { name: nl("app.loadingRules") });
   await expect(loading).toBeVisible({ timeout: 15_000 });
   await expect(page.getByText(nl("app.loadingRules.once"))).toBeVisible();
+  // Said to a screen reader, and the screens under it out of reach of the keyboard until the rules are there (review of
+  // Fable 5.2 on PR #74).
+  await expect(page.getByRole("status")).toContainText(nl("app.loadingRules"));
+  await expect(page.locator(".app-screens")).toHaveAttribute("inert", "");
   release();
   await expect(page.locator('[data-screen="home"]')).toBeAttached({ timeout: 15_000 });
   await expect(loading).toHaveCount(0);
+  await expect(page.locator(".app-screens")).not.toHaveAttribute("inert");
 });
 
 test("a user with a profile and a partner lands on the tabs", async ({ page }) => {
