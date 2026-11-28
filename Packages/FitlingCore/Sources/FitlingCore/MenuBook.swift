@@ -224,6 +224,7 @@ public struct MenuBook: Sendable {
                 return meal
             },
             alreadyPlanned: alreadyPlanned,
+            recentMeals: recentMeals(),
             seed: seed
         )
         let plan = WeekMenuPlanner.plan(request, recipes: recipes().compactMap(\.plannerRecipe))
