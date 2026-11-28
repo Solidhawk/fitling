@@ -121,8 +121,10 @@ final class FoodFlowTests: XCTestCase {
         XCTAssertTrue(ownProduct.waitForExistence(timeout: 5))
         ownProduct.tap()
 
+        // At this size the field lies below the fold, and a form only makes the rows it shows.
+        XCTAssertTrue(app.collectionViews["product.add.form"].waitForExistence(timeout: 5))
         let kcal = app.textFields["product.add.kcal"]
-        XCTAssertTrue(kcal.waitForExistence(timeout: 5))
+        reveal(kcal, inList: "product.add.form", app)
         kcal.tap()
         kcal.typeText("280")
         XCTAssertEqual(kcal.label, "Kcal")

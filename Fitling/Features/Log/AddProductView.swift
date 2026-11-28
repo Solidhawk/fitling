@@ -81,6 +81,7 @@ struct AddProductView: View {
         }
         .foregroundStyle(Color.ink)
         .groundBackground()
+        .accessibilityIdentifier("product.add.form")
         .navigationTitle("product.add.title")
         .navigationBarTitleDisplayMode(.inline)
         .fullScreenCover(isPresented: $photographing) {
