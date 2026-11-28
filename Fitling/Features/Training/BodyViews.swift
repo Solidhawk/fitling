@@ -128,8 +128,7 @@ struct BodyView: View {
     /// follow the plan and move noticeably are asked about; otherwise the weight goes into the profile at once, and
     /// targets that follow the plan move with it.
     private func weighed(_ measurement: BodyMeasurement) {
-        guard let profile, measurement.kind == MeasurementKind.weight.rawValue,
-              log.measurements(of: .weight).last?.id == measurement.id else { return }
+        guard let profile, log.isNewestWeight(measurement) else { return }
         if let targets = profile.targetsAfterWeighing(measurement.value) {
             weighing = Weighing(weightKg: measurement.value, targets: targets)
         } else {

@@ -64,8 +64,11 @@ export function Body({ core, userID, onBack }: { core: FitlingCore; userID: stri
    * .targetsAfterWeighing). Targets that follow the plan and move noticeably are asked about; otherwise the weight goes
    * into the profile at once, targets that follow the plan with it and targets set by hand stay.
    */
-  async function weighed(weightKg: number, day: IsoDay, earlier: Measurement[]) {
-    if (earlier.some((measurement) => measurement.measuredOn > day)) return;
+  async function weighed(weightKg: number, day: IsoDay) {
+    // Read again, not from the list on screen: that can still be loading, and another device can have weighed since
+    // (review of Fable 5.2 on PR #75).
+    const weights = await loadMeasurements(supabase, "weight");
+    if (weights.some((measurement) => measurement.measuredOn > day)) return;
     const profile = await loadProfile(supabase, userID);
     // A weight the profile cannot hold would be refused there.
     if (!core.bodyInput({ usesMetric: true, stored: { heightCm: profile.body.heightCm, weightKg } }).weightValid) return;
@@ -83,14 +86,18 @@ export function Body({ core, userID, onBack }: { core: FitlingCore; userID: stri
   function add() {
     if (stored === undefined || adding.current) return;
     adding.current = true;
-    const earlier = measurements;
-    void act(async () => {
+    void (async () => {
       const now = today();
       const day = picked ?? now;
-      if (!(await addMeasurement(supabase, userID, { kind, value: stored, day, today: now }, new Date()))) return;
-      setValue("");
-      if (kind === "weight") await weighed(stored, day, earlier);
-    }).finally(() => {
+      let added = false;
+      await act(async () => {
+        added = await addMeasurement(supabase, userID, { kind, value: stored, day, today: now }, new Date());
+        if (added) setValue("");
+      });
+      // The measurement is stored and shown: a profile that cannot be read or written now follows at the next weighing,
+      // and is not told as if the measurement failed, which would invite adding it twice (review of Fable 5.2 on PR #75).
+      if (added && kind === "weight") await weighed(stored, day).catch(() => undefined);
+    })().finally(() => {
       adding.current = false;
     });
   }

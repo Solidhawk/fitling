@@ -71,7 +71,8 @@ final class ProfileViewModel {
 
     /// The new weight into the profile: targets that follow the plan move with it, targets set by hand stay.
     func takeWeight(_ weightKg: Double) {
-        guard Limits.weightKg.contains(weightKg), var body = profile.bodyProfile else { return }
+        // The same weight again changes nothing, so nothing is sent.
+        guard Limits.weightKg.contains(weightKg), var body = profile.bodyProfile, body.weightKg != weightKg else { return }
         body.weightKg = weightKg
         _ = saveProfile(body)
     }
