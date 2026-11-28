@@ -426,9 +426,17 @@ test("the week menu from the same MenuBook as the iPhone (web phase 5)", async (
 // One tap for vegetarian or vegan in the menu preferences (MenuDiet, review of the week menu by Fable 5.2).
 test("the diet of the menu preferences from the same MenuDiet as the iPhone", async () => {
   const core = await loadCore(wasm);
-  expect(core.menuDiet({ excludedTags: ["fish", "meat", "gluten"] })).toEqual({ diet: "vegetarian", excludedTags: ["meat", "fish", "gluten"] });
-  expect(core.menuDiet({ excludedTags: ["dairy"], choose: "vegan" })).toEqual({ diet: "vegan", excludedTags: ["meat", "fish", "dairy", "egg"] });
-  expect(core.menuDiet({ excludedTags: ["meat", "fish", "dairy", "egg", "soy"], choose: "everything" })).toEqual({ diet: "everything", excludedTags: ["soy"] });
+  const excludableTags = ["meat", "fish", "dairy", "egg", "gluten", "nuts", "soy", "sesame"];
+  expect(core.menuDiet({ excludedTags: ["fish", "meat", "gluten"] })).toEqual({ diet: "vegetarian", excludedTags: ["meat", "fish", "gluten"], excludableTags });
+  expect(core.menuDiet({ excludedTags: ["dairy"], choose: "vegan" })).toEqual({ diet: "vegan", excludedTags: ["meat", "fish", "dairy", "egg"], excludableTags });
+  expect(core.menuDiet({ excludedTags: ["meat", "fish", "dairy", "egg", "soy"], choose: "everything" })).toEqual({
+    diet: "everything",
+    excludedTags: ["soy"],
+    excludableTags,
+  });
+  // One toggle keeps the order and a tag this version does not know.
+  expect(core.menuTag({ excludedTags: ["alcohol", "sesame"], tag: "fish", excluded: true })).toEqual({ excludedTags: ["fish", "sesame", "alcohol"] });
+  expect(core.menuTag({ excludedTags: ["fish"], tag: "fish", excluded: false })).toEqual({ excludedTags: [] });
   expect(() => core.menuDiet({ excludedTags: [], choose: "keto" as MenuDiet })).toThrow();
 });
 
