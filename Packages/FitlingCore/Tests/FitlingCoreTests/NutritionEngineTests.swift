@@ -159,4 +159,14 @@ import Testing
         #expect(isValidBirthDay(day(2008, 11, 18), on: today))
         #expect(isValidBirthDay(day(2008, 11, 19), on: today) == false)
     }
+
+    /// A new weight that moves a daily target by a little follows quietly, as editing the profile does; a jump of 50 kcal
+    /// or more is asked about first (UNFORGET A8). Weighing every day would otherwise ask every day.
+    @Test func onlyANoticeableNewTargetIsAskedAboutAfterWeighing() {
+        let current = NutritionTargets(kcal: 2760, proteinG: 128, carbsG: 389, fatG: 77)
+        #expect(!NutritionEngine.asksAfterWeighing(from: current, to: NutritionTargets(kcal: 2766, proteinG: 129, carbsG: 389, fatG: 77)))
+        #expect(!NutritionEngine.asksAfterWeighing(from: current, to: NutritionTargets(kcal: 2711, proteinG: 126, carbsG: 380, fatG: 75)))
+        #expect(NutritionEngine.asksAfterWeighing(from: current, to: NutritionTargets(kcal: 2710, proteinG: 126, carbsG: 380, fatG: 75)))
+        #expect(NutritionEngine.asksAfterWeighing(from: current, to: NutritionTargets(kcal: 2900, proteinG: 140, carbsG: 400, fatG: 80)))
+    }
 }

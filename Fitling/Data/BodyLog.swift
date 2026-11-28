@@ -49,6 +49,12 @@ struct BodyLog {
         return measurement
     }
 
+    /// Whether this is the weight now: the newest weight on this device, a later one on the same day included; one added
+    /// for an earlier day is not (UNFORGET A8).
+    func isNewestWeight(_ measurement: BodyMeasurement) -> Bool {
+        measurement.kind == MeasurementKind.weight.rawValue && measurements(of: .weight).last?.id == measurement.id
+    }
+
     func delete(_ measurement: BodyMeasurement) {
         measurement.deletedAt = now()
         measurement.updatedAt = now()

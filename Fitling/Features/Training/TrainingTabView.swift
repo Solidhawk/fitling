@@ -185,7 +185,7 @@ struct TrainingTabView: View {
         case .volume:
             VolumeView(store: viewModel.store)
         case .body:
-            BodyView(log: BodyLog(context: viewModel.store.context, userID: viewModel.profile.id))
+            BodyView(log: BodyLog(context: viewModel.store.context, userID: viewModel.profile.id), profile: ProfileViewModel(profile: viewModel.profile, sync: sync))
         case .photos:
             ProgressPhotosView(store: ProgressPhotoStore(context: viewModel.store.context))
         }
