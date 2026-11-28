@@ -27,9 +27,12 @@ export function amountText(quantity: number, unit: string): string {
   }
 }
 
-/** "1 portie · 512 kcal" but "1,5 porties": the servings are text, so the plural is chosen by the amount. */
-export function entryDetail(servings: number, energy: number): string {
-  const amount = upToTwo(servings);
+/**
+ * "1 portie · 512 kcal" but "1½ porties": the servings are text, so the plural is chosen by the amount. `text` is the
+ * fraction FitlingCore gives for a quarter (MenuBook.servingsText); without it the amount shows as a number.
+ */
+export function entryDetail(servings: number, energy: number, text?: string): string {
+  const amount = text ?? upToTwo(servings);
   return servings <= 1 ? t("menu.entry.detail.one %@ %lld", amount, energy) : t("menu.entry.detail.other %@ %lld", amount, energy);
 }
 

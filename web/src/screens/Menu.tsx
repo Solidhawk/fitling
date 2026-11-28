@@ -435,7 +435,7 @@ function EntryRow({
         <span className="row-stack menu-entry-text">
           <span className="footnote secondary menu-entry-slot">{t(`meal.${entry.slot}`)}</span>
           <span>{entry.title}</span>
-          <span className="footnote secondary tabular">{entryDetail(entry.servings, entry.kcal)}</span>
+          <span className="footnote secondary tabular">{entryDetail(entry.servings, entry.kcal, entry.servingsText)}</span>
         </span>
         {entry.logged ? (
           <span className="menu-entry-state" data-testid={`menu.logged.${entry.id}`}>

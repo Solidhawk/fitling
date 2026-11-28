@@ -144,9 +144,10 @@ struct MenuTabView: View {
         }
     }
 
-    /// "1 portie" but "1,5 porties": the servings come as formatted text, so the plural is chosen here.
+    /// "1 portie" but "1½ porties": the servings come as text, a fraction for a quarter (MenuBook.servingsText), so the
+    /// plural is chosen here.
     private func detail(servings: Double, kcal: Int) -> Text {
-        let amount = servings.formatted(.number.precision(.fractionLength(0...2)))
+        let amount = MenuBook.servingsText(servings) ?? servings.formatted(.number.precision(.fractionLength(0...2)))
         return servings <= 1 ? Text("menu.entry.detail.one \(amount) \(kcal)") : Text("menu.entry.detail.other \(amount) \(kcal)")
     }
 

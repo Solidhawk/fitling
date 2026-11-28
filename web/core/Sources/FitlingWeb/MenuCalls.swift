@@ -57,6 +57,8 @@ struct MenuEntryOutput: Encodable {
     /// Empty when the recipe is gone (removed on another device): the meal still shows, without a name.
     let title: String
     let servings: Double
+    /// "1¾" for a quarter (MenuBook.servingsText); absent for another amount, which the screen shows as a number.
+    let servingsText: String?
     /// The recipe's energy for the planned servings, rounded.
     let kcal: Int
     let isPinned: Bool
@@ -84,7 +86,7 @@ func menuOverview(_ request: MenuBookRequest) throws -> MenuOverviewAnswer {
             let recipe = book.recipe(entry.recipeID)
             return MenuEntryOutput(
                 id: lower(entry.id), slot: entry.meal, recipeID: lower(entry.recipeID), title: recipe?.title.text(preferring: book.languages) ?? "",
-                servings: entry.servings, kcal: Int(((recipe?.kcalPerServing ?? 0) * entry.servings).rounded()), isPinned: entry.isPinned,
+                servings: entry.servings, servingsText: MenuBook.servingsText(entry.servings), kcal: Int(((recipe?.kcalPerServing ?? 0) * entry.servings).rounded()), isPinned: entry.isPinned,
                 logged: entry.loggedEntryID != nil
             )
         })
