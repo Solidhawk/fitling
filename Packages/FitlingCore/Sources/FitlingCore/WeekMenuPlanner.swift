@@ -22,14 +22,25 @@ public enum WeekMenuPlanner {
     static let proteinShortfallCap = 0.5
     /// Each time a recipe is already on the menu.
     static let usePenalty = 0.35
-    /// Each time a recipe was on the menu in the days before the plan (MenuRequest.recentMeals): last week's meals wait
-    /// their turn without being ruled out.
+    /// Each time a recipe was planned in the days before the plan (MenuRequest.recentMeals), at most `recentCap` times:
+    /// once tilts the choice, twice or more makes last week's meals wait their turn without ruling them out.
     static let recentPenalty = 0.2
-    /// The same recipe as the day before or after, in any meal.
-    static let yesterdayPenalty = 1.0
+    static let recentCap = 3
+    /// The same recipe as the day before or after, in any meal. More than the whole memory (`recentPenalty` times
+    /// `recentCap`) and `nearScore` together, so two weeks of other meals never bring yesterday's back (review of
+    /// Fable 5.2 on PR #83).
+    static let yesterdayPenalty = 1.5
     /// The same kind (meat or fish) as yesterday in this meal.
     static let sameKindPenalty = 0.15
     static let kindTags: Set<String> = ["meat", "fish"]
+
+    /// How often each recipe counts as planned before the plan: a leftover is the same cooking, so it does not count
+    /// again, and no recipe counts more than `recentCap` times.
+    static func recentUses(_ meals: [PlannedMeal]) -> [UUID: Int] {
+        meals.filter { !$0.isLeftover }
+            .reduce(into: [:]) { counts, meal in counts[meal.recipeID, default: 0] += 1 }
+            .mapValues { min($0, recentCap) }
+    }
 
     /// The share of the day's energy per meal; scaled to the slots that are planned.
     static let slotShares: [MealSlot: Double] = [.breakfast: 0.25, .lunch: 0.30, .dinner: 0.35, .snack: 0.10]
@@ -53,7 +64,7 @@ private struct Planner {
     /// The meals that stay on other days (MenuRequest.alreadyPlanned); one on a day being planned is replaced, so it
     /// does not count.
     let others: [PlannedMeal]
-    /// The meals of the days before the plan (MenuRequest.recentMeals) and how often each recipe was among them.
+    /// The meals of the days before the plan (MenuRequest.recentMeals) and how often each recipe counts among them.
     let recent: [PlannedMeal]
     let recentUses: [UUID: Int]
     var uses: [UUID: Int] = [:]
@@ -87,7 +98,7 @@ private struct Planner {
         self.others = request.alreadyPlanned.filter { !request.days.contains($0.day) }
         let recent = request.recentMeals.filter { !request.days.contains($0.day) }
         self.recent = recent
-        self.recentUses = recent.reduce(into: [:]) { counts, meal in counts[meal.recipeID, default: 0] += 1 }
+        self.recentUses = WeekMenuPlanner.recentUses(recent)
         self.slots = slots
         self.byID = byID
         self.candidates = bySlot
@@ -176,7 +187,7 @@ private struct Planner {
         return near.min { jitter(day: day, slot: slot, recipe: $0.id) < jitter(day: day, slot: slot, recipe: $1.id) }
     }
 
-    /// The meals of a day: planned in this run, fixed by the user, staying from the rest of the week, or eaten before.
+    /// The meals of a day: planned in this run, fixed by the user, staying from the rest of the week, or planned before.
     private func plannedMeals(on day: Day) -> [PlannedMeal] {
         let planned = meals.filter { $0.day == day }
         if !planned.isEmpty { return planned }
@@ -197,7 +208,7 @@ private struct Planner {
         total += WeekMenuPlanner.usePenalty * Double(uses[recipe.id] ?? 0)
         // And what was on the menu lately (review of the week menu by Fable 5.2, 2026-11-28).
         total += WeekMenuPlanner.recentPenalty * Double(recentUses[recipe.id] ?? 0)
-        // Not what is eaten the day before or after (a renewed day sits between two planned ones), nor the same kind of
+        // Not what is planned the day before or after (a renewed day sits between two planned ones), nor the same kind of
         // meal (meat, fish) as yesterday's.
         let yesterday = plannedMeals(on: day.adding(-1))
         let around = yesterday + plannedMeals(on: day.adding(1))

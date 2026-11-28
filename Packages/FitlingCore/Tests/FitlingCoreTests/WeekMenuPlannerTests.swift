@@ -349,6 +349,16 @@ import Testing
         #expect(counts == [Self.id(101): 2, Self.id(102): 2])
     }
 
+    /// A leftover is the same cooking, so it counts once, and the count stops at three (review of Fable 5.2 on PR #83).
+    @Test func aLeftoverBeforeThePlanCountsOnceAndTheCountStops() {
+        var reheated = PlannedMeal(day: week[0].adding(-4), slot: .dinner, recipeID: Self.id(305), servings: 1)
+        reheated.isLeftover = true
+        let cooked = PlannedMeal(day: week[0].adding(-5), slot: .dinner, recipeID: Self.id(305), servings: 1)
+        let often = (6...10).map { PlannedMeal(day: week[0].adding(-$0), slot: .dinner, recipeID: Self.id(301), servings: 1) }
+        #expect(WeekMenuPlanner.recentUses([cooked, reheated] + often) == [Self.id(305): 1, Self.id(301): WeekMenuPlanner.recentCap])
+        #expect(WeekMenuPlanner.recentCap == 3)
+    }
+
     @Test func givesAnEmptyPlanWithoutDaysOrTarget() {
         var noDays = request()
         noDays.days = []
