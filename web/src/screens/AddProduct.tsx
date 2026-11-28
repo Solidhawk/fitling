@@ -74,17 +74,22 @@ export function AddProduct({
     }
   }
 
+  // The label stays next to the value, so filled in the numbers still say which is which (UNFORGET A12), as in the
+  // recipe form.
   const numberRow = (field: Field, key: string, id: string) => (
     <ListRow key={field}>
-      <input
-        className="text-field tabular"
-        inputMode="decimal"
-        placeholder={t(key)}
-        aria-label={t(key)}
-        data-testid={id}
-        value={numbers[field]}
-        onChange={(event) => setNumbers({ ...numbers, [field]: event.target.value })}
-      />
+      <label className="labeled">
+        <span>{t(key)}</span>
+        <span className="value-input">
+          <input
+            className="text-field tabular number-input"
+            inputMode="decimal"
+            data-testid={id}
+            value={numbers[field]}
+            onChange={(event) => setNumbers({ ...numbers, [field]: event.target.value })}
+          />
+        </span>
+      </label>
     </ListRow>
   );
   const textRow = (key: string, value: string, onChange: (value: string) => void, id?: string, inputMode?: "numeric") => (

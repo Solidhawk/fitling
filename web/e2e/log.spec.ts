@@ -313,6 +313,22 @@ test("aShortQueryStaysLocal", async ({ page }) => {
   expect(shared).toEqual([]);
 });
 
+// Filled in, the four numbers still say which is which: the label stays next to the value, as in the recipe form
+// (UNFORGET A12).
+test("theOwnProductFormKeepsItsLabels", async ({ page }) => {
+  await start(page);
+  await page.getByTestId("log.ownProduct").click();
+  for (const [field, key, value] of [
+    ["product.add.kcal", "product.add.kcal", "280"],
+    ["product.add.protein", "product.add.protein", "3"],
+    ["product.add.carbs", "product.add.carbs", "38"],
+    ["product.add.fat", "product.add.fat", "12"],
+  ]) {
+    await page.getByTestId(field).fill(value);
+    await expect(page.locator('[data-page="addProduct"]').getByText(nl(key), { exact: true })).toBeVisible();
+  }
+});
+
 // "ei" and "ui" are foods: two letters search all products (A2).
 test("twoLettersSearchAllProducts", async ({ page }) => {
   const product = await sharedProduct("Ei");

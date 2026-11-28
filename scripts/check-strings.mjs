@@ -175,7 +175,8 @@ export function checkStrings({ root }) {
     if (file.startsWith(uiTestingDir)) continue;
     const location = relative(root, file).split(sep).join('/');
     for (const literal of stringLiterals(readFileSync(file, 'utf8'))) {
-      if (literal.before.endsWith('.accessibilityIdentifier(')) continue;
+      // Identifiers, not text: on a view, or handed to one that puts it on its field (NumberFieldRow).
+      if (literal.before.endsWith('.accessibilityIdentifier(') || /\bidentifier:$/.test(literal.before)) continue;
       if (KEY_PATTERN.test(literal.value)) {
         const matches = catalogKeys.filter(catalogMatcher(literal.value));
         if (matches.length === 0) {

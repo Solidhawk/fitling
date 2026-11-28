@@ -105,4 +105,31 @@ final class FoodFlowTests: XCTestCase {
             prefix: "voeding-grootste-tekst"
         )
     }
+
+    /// Filled in, the own-product form still says which number is which: the name stays beside the value, and the field
+    /// itself carries it for VoiceOver (UNFORGET A12, review of Fable 5.2 on PR #73). At the largest text sizes the
+    /// screenshot shows the field under its name.
+    @MainActor
+    func testTheOwnProductFormKeepsItsLabels() {
+        let app = launch(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        XCTAssertTrue(app.navigationBars["Vandaag"].waitForExistence(timeout: 10))
+        let addBreakfast = app.buttons["day.add.breakfast"]
+        reveal(addBreakfast, inList: "day.list", app)
+        addBreakfast.tap()
+
+        let ownProduct = app.buttons["log.ownProduct"]
+        XCTAssertTrue(ownProduct.waitForExistence(timeout: 5))
+        ownProduct.tap()
+
+        // At this size the field lies below the fold, and a form only makes the rows it shows.
+        XCTAssertTrue(app.collectionViews["product.add.form"].waitForExistence(timeout: 5))
+        let kcal = app.textFields["product.add.kcal"]
+        reveal(kcal, inList: "product.add.form", app)
+        kcal.tap()
+        kcal.typeText("280")
+        XCTAssertEqual(kcal.label, "Kcal")
+        XCTAssertEqual(kcal.value as? String, "280")
+        XCTAssertTrue(app.staticTexts["Kcal"].exists, "The name is gone once the number is typed")
+        keepScreenshot(app, named: "eigen-product-grootste-tekst")
+    }
 }

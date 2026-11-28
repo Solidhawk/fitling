@@ -189,10 +189,10 @@ struct OwnRecipeForm: View {
                 }
                 .listRowBackground(Color.card)
                 Section {
-                    numberField("menu.own.kcal", value: $recipe.kcal, unit: UnitEnergy.kilocalories.symbol)
-                    numberField("targets.protein", value: $recipe.protein, unit: UnitMass.grams.symbol)
-                    numberField("targets.carbs", value: $recipe.carbs, unit: UnitMass.grams.symbol)
-                    numberField("targets.fat", value: $recipe.fat, unit: UnitMass.grams.symbol)
+                    NumberFieldRow(label: "menu.own.kcal", value: $recipe.kcal, unit: UnitEnergy.kilocalories.symbol, fieldWidth: 100, identifier: "menu.own.kcal")
+                    NumberFieldRow(label: "targets.protein", value: $recipe.protein, unit: UnitMass.grams.symbol, fieldWidth: 100, identifier: "menu.own.protein")
+                    NumberFieldRow(label: "targets.carbs", value: $recipe.carbs, unit: UnitMass.grams.symbol, fieldWidth: 100, identifier: "menu.own.carbs")
+                    NumberFieldRow(label: "targets.fat", value: $recipe.fat, unit: UnitMass.grams.symbol, fieldWidth: 100, identifier: "menu.own.fat")
                 } header: {
                     Text("menu.recipe.perServing")
                 } footer: {
@@ -242,19 +242,6 @@ struct OwnRecipeForm: View {
                     .disabled(!recipe.isComplete)
                 }
             }
-        }
-    }
-
-    private func numberField(_ label: LocalizedStringKey, value: Binding<Double?>, unit: String) -> some View {
-        HStack {
-            Text(label)
-            Spacer()
-            TextField(label, value: value, format: .number)
-                .keyboardType(.decimalPad)
-                .multilineTextAlignment(.trailing)
-                .monospacedDigit()
-                .frame(maxWidth: 100)
-            Text(verbatim: unit).foregroundStyle(Color.inkSoft)
         }
     }
 
