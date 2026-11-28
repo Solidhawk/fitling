@@ -104,6 +104,21 @@ import Testing
         #expect(Portion.problem(per100: mistyped, quantity: 300, unit: .gram, servingSize: nil) == nil)
     }
 
+    /// The same meal again comes from the latest day before that had it, at most a week back, never the day itself
+    /// (UNFORGET A7).
+    @Test func theSameMealAgainComesFromTheLatestDayThatHadIt() throws {
+        let today = try #require(Day(year: 2026, month: 11, day: 28))
+        let logged: [(day: Day, meal: MealSlot)] = [
+            (today.adding(-3), .breakfast), (today.adding(-1), .lunch), (today.adding(-2), .breakfast),
+            (today, .breakfast), (today.adding(-8), .dinner),
+        ]
+        #expect(FoodLog.againDay(for: .breakfast, before: today, logged: logged) == today.adding(-2))
+        #expect(FoodLog.againDay(for: .lunch, before: today, logged: logged) == today.adding(-1))
+        #expect(FoodLog.againDay(for: .dinner, before: today, logged: logged) == nil)
+        #expect(FoodLog.againDay(for: .snack, before: today, logged: logged) == nil)
+        #expect(FoodLog.againDay(for: .dinner, before: today.adding(-1), logged: logged) == today.adding(-8))
+    }
+
     @Test func withoutKcalThePackageValueDecides() {
         let preview = Nutrients(kcal: 100, proteinG: nil, carbsG: nil, fatG: nil)
         #expect(!Portion.canSave(preview: nil, needsKcal: false, kcalOnPackage: nil))

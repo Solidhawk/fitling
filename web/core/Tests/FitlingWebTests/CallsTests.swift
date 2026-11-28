@@ -181,6 +181,13 @@ import FitlingCore
         #expect(String(decoding: data, as: UTF8.self) == "null")
     }
 
+    @Test func theSameMealAgainComesFromTheLatestDayThatHadIt() throws {
+        let found = try answer("againDay", #"{"meal":"breakfast","day":"2026-11-28","logged":[{"day":"2026-11-25","meal":"breakfast"},{"day":"2026-11-26","meal":"breakfast"},{"day":"2026-11-27","meal":"lunch"}]}"#)
+        #expect(found["day"] as? String == "2026-11-26")
+        let none = try answer("againDay", #"{"meal":"snack","day":"2026-11-28","logged":[{"day":"2026-11-27","meal":"lunch"}]}"#)
+        #expect(none["day"] == nil)
+    }
+
     @Test func anOwnProductIsCheckedAndRounded() throws {
         let fields = try answer("ownProduct", #"{"name":" Oma's appeltaart ","brand":"Bakkerij Jansen","gtin":"","isMillilitre":false,"kcal":280.44,"protein":3.2,"carbs":38,"servingSize":120}"#)["fields"] as? [String: Any]
         #expect(fields?["name"] as? String == "Oma's appeltaart")
