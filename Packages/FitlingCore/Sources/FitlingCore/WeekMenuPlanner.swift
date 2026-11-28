@@ -13,6 +13,20 @@ public enum WeekMenuPlanner {
     public static let servingRange: ClosedRange<Double> = 0.5...2.0
     /// A recipe appears on at most this many days in one plan.
     public static let maxUsesPerRecipe = 2
+    /// Recipes scoring at most this much worse than the best one are as good a choice: the seed picks among them, so
+    /// another seed gives another menu (Fable 5.2 measured 85-98% the same menu before).
+    static let nearScore = 0.25
+    /// How much a meal short of its share of protein weighs; capped, so such a meal still gets its turn and
+    /// `raiseProtein` makes up the day.
+    static let proteinWeight = 0.6
+    static let proteinShortfallCap = 0.5
+    /// Each time a recipe is already on the menu.
+    static let usePenalty = 0.35
+    /// The same recipe as the day before, in any meal.
+    static let yesterdayPenalty = 1.0
+    /// The same kind (meat or fish) as yesterday in this meal.
+    static let sameKindPenalty = 0.15
+    static let kindTags: Set<String> = ["meat", "fish"]
 
     /// The share of the day's energy per meal; scaled to the slots that are planned.
     static let slotShares: [MealSlot: Double] = [.breakfast: 0.25, .lunch: 0.30, .dinner: 0.35, .snack: 0.10]
@@ -71,6 +85,10 @@ private struct Planner {
         var issues: [MenuIssue] = []
         let pinned = request.pinned.filter { days.contains($0.day) && slots.contains($0.slot) && byID[$0.recipeID] != nil }
         for meal in pinned {
+            uses[meal.recipeID, default: 0] += 1
+        }
+        // The rest of the week counts: a renewed day does not bring back what the other days already have twice.
+        for meal in request.alreadyPlanned where !days.contains(meal.day) {
             uses[meal.recipeID, default: 0] += 1
         }
 
@@ -133,11 +151,23 @@ private struct Planner {
     private func pick(for day: Day, slot: MealSlot, taken: [PlannedMeal], pinned: [PlannedMeal]) -> PlannerRecipe? {
         let available = (candidates[slot] ?? []).filter { recipe in !taken.contains { $0.recipeID == recipe.id } }
         let fresh = available.filter { (uses[$0.id] ?? 0) < WeekMenuPlanner.maxUsesPerRecipe }
-        // With too few recipes a repeat is better than an empty plate.
-        let pool = fresh.isEmpty ? available : fresh
+        // With too few recipes a repeat is better than an empty plate: the least used ones, so the meals take turns.
+        let fewest = available.map { uses[$0.id] ?? 0 }.min()
+        let pool = fresh.isEmpty ? available.filter { (uses[$0.id] ?? 0) == fewest } : fresh
         let cooksForTwo = request.mealPrep && slot == .dinner && days.contains(day.adding(1))
             && !pinned.contains { $0.day == day.adding(1) && $0.slot == slot }
-        return pool.min { score($0, day: day, slot: slot, cooksForTwo: cooksForTwo) < score($1, day: day, slot: slot, cooksForTwo: cooksForTwo) }
+        let scored = pool.map { (recipe: $0, score: score($0, day: day, slot: slot, cooksForTwo: cooksForTwo)) }
+        guard let best = scored.map(\.score).min() else { return nil }
+        // Any recipe about as good as the best one may come; the seed chooses among them.
+        let near = scored.filter { $0.score <= best + WeekMenuPlanner.nearScore }.map(\.recipe)
+        return near.min { jitter(day: day, slot: slot, recipe: $0.id) < jitter(day: day, slot: slot, recipe: $1.id) }
+    }
+
+    /// The meals of a day: planned in this run, fixed by the user, or staying from the rest of the week.
+    private func plannedMeals(on day: Day) -> [PlannedMeal] {
+        let planned = meals.filter { $0.day == day }
+        if !planned.isEmpty { return planned }
+        return request.pinned.filter { $0.day == day } + request.alreadyPlanned.filter { $0.day == day }
     }
 
     /// Lower is better. Every part is a share, so the parts can be weighed against each other.
@@ -148,14 +178,23 @@ private struct Planner {
         let servings = fittedServings(recipe, slot: slot)
 
         var total = abs(servings * recipe.kcalPerServing - slotKcal) / slotKcal
-        total += 1.5 * max(0, slotProtein - servings * recipe.proteinPerServing) / slotProtein
-        if (uses[recipe.id] ?? 0) > 0 { total += 0.3 }
+        let shortfall = max(0, slotProtein - servings * recipe.proteinPerServing) / slotProtein
+        total += WeekMenuPlanner.proteinWeight * min(shortfall, WeekMenuPlanner.proteinShortfallCap)
+        // Each use counts again, so the meals take turns.
+        total += WeekMenuPlanner.usePenalty * Double(uses[recipe.id] ?? 0)
+        // Not what was eaten yesterday, nor the same kind of meal (meat, fish) as yesterday's.
+        let yesterday = plannedMeals(on: day.adding(-1))
+        if yesterday.contains(where: { $0.recipeID == recipe.id }) { total += WeekMenuPlanner.yesterdayPenalty }
+        if let before = yesterday.first(where: { $0.slot == slot }), let kind = byID[before.recipeID]?.tags.intersection(WeekMenuPlanner.kindTags),
+           !kind.isDisjoint(with: recipe.tags) {
+            total += WeekMenuPlanner.sameKindPenalty
+        }
         if cooksForTwo, !recipe.keepsWell { total += 0.5 }
         if let budget = request.budgetCents, let cents = recipe.costCentsPerServing {
             let mealBudget = max(Double(budget) * share / Double(days.count), 1)
             total += 0.5 * servings * Double(cents) / mealBudget
         }
-        return total + 0.2 * jitter(day: day, slot: slot, recipe: recipe.id)
+        return total
     }
 
     private func fittedServings(_ recipe: PlannerRecipe, slot: MealSlot) -> Double {
@@ -212,9 +251,12 @@ private struct Planner {
         for _ in dayMeals.indices where protein(dayMeals) < target {
             var best: (meals: [PlannedMeal], protein: Double, old: UUID, new: UUID)?
             for (index, meal) in dayMeals.enumerated() where !meal.isPinned && !meal.isLeftover {
+                // Not a recipe of the day before or after: the swap keeps the variety of the week.
+                let around = plannedMeals(on: meal.day.adding(-1)) + plannedMeals(on: meal.day.adding(1))
                 for candidate in candidates[meal.slot] ?? [] where density(candidate.id) > density(meal.recipeID) {
                     guard (uses[candidate.id] ?? 0) < WeekMenuPlanner.maxUsesPerRecipe,
-                          !dayMeals.contains(where: { $0.recipeID == candidate.id }) else { continue }
+                          !dayMeals.contains(where: { $0.recipeID == candidate.id }),
+                          !around.contains(where: { $0.recipeID == candidate.id }) else { continue }
                     var trial = dayMeals
                     trial[index].recipeID = candidate.id
                     trial[index].servings = fittedServings(candidate, slot: meal.slot)

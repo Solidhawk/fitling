@@ -73,13 +73,17 @@ public struct MenuRequest: Sendable {
     public var mealPrep: Bool
     /// Meals the user fixed; the planner keeps them as they are.
     public var pinned: [PlannedMeal]
+    /// Meals on other days that stay, such as the rest of the week when one day is planned again: they count for
+    /// variety (how often a recipe is on the menu, what was eaten the day before) but are not planned or returned.
+    public var alreadyPlanned: [PlannedMeal]
     /// A different seed gives a different menu from the same recipes.
     public var seed: UInt64
 
     public init(
         days: [Day], kcalTarget: Int, proteinTargetG: Int, slots: [MealSlot] = [.breakfast, .lunch, .dinner],
         excludedIngredientIDs: Set<UUID> = [], excludedTags: Set<String> = [], maxCookMinutes: Int? = nil,
-        budgetCents: Int? = nil, mealPrep: Bool = false, pinned: [PlannedMeal] = [], seed: UInt64 = 0
+        budgetCents: Int? = nil, mealPrep: Bool = false, pinned: [PlannedMeal] = [], alreadyPlanned: [PlannedMeal] = [],
+        seed: UInt64 = 0
     ) {
         self.days = days
         self.kcalTarget = kcalTarget
@@ -91,6 +95,7 @@ public struct MenuRequest: Sendable {
         self.budgetCents = budgetCents
         self.mealPrep = mealPrep
         self.pinned = pinned
+        self.alreadyPlanned = alreadyPlanned
         self.seed = seed
     }
 }
