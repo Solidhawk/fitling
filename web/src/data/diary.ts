@@ -169,12 +169,12 @@ export async function updateEntry(
   now: Date,
 ): Promise<void> {
   const logged = { kcal: entry.kcal, proteinG: entry.proteinG, carbsG: entry.carbsG, fatG: entry.fatG };
-  const { nutrients, problem } = core.entryEdit({ logged, quantity: entry.quantity, newQuantity: change.quantity });
-  if (!nutrients) throw new Error(problem === "tooLittle" ? "portion.tooLittle" : "portion.tooMuch");
+  const { quantity, nutrients, problem } = core.entryEdit({ logged, quantity: entry.quantity, newQuantity: change.quantity });
+  if (!nutrients || quantity === undefined) throw new Error(problem === "tooLittle" ? "portion.tooLittle" : "portion.tooMuch");
   const row = {
     id: entry.id,
     meal: change.meal,
-    quantity: Math.round(change.quantity * 10) / 10,
+    quantity,
     kcal: nutrients.kcal,
     protein_g: nutrients.proteinG ?? null,
     carbs_g: nutrients.carbsG ?? null,

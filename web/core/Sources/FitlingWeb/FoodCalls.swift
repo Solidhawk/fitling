@@ -171,6 +171,8 @@ struct EntryEditRequest: Decodable {
 }
 
 struct EntryEditAnswer: Encodable {
+    /// The amount the entry keeps, to one decimal as the database stores it; none when it cannot be saved.
+    let quantity: Double?
     /// What the entry holds at the new amount; none when it cannot be saved.
     let nutrients: NutrientsOutput?
     /// Why the new amount cannot be saved; none while the field is empty (Portion.rescaleProblem).
@@ -182,8 +184,10 @@ func entryEdit(_ request: EntryEditRequest) -> EntryEditAnswer {
     let logged = Nutrients(
         kcal: request.logged.kcal ?? 0, proteinG: request.logged.proteinG, carbsG: request.logged.carbsG, fatG: request.logged.fatG
     )
+    let nutrients = Portion.rescaled(logged, from: request.quantity, to: request.newQuantity)
     return EntryEditAnswer(
-        nutrients: Portion.rescaled(logged, from: request.quantity, to: request.newQuantity).map(NutrientsOutput.init),
+        quantity: nutrients == nil ? nil : request.newQuantity.map(FoodLog.storedQuantity),
+        nutrients: nutrients.map(NutrientsOutput.init),
         problem: Portion.rescaleProblem(logged, from: request.quantity, to: request.newQuantity)
     )
 }

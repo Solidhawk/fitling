@@ -10,7 +10,9 @@ struct MealChoice: Identifiable {
 struct DayView: View {
     @State private var viewModel: DayViewModel
     @State private var logging: MealChoice?
-    @State private var editing: FoodEntry?
+    /// The form for a tapped entry, made at the tap: the sheet never reads the entry itself, which a sync can delete
+    /// while the sheet is open (review of Fable 5.2 on PR #76).
+    @State private var editing: EntryEditViewModel?
     @Environment(\.scenePhase) private var scenePhase
     private let food: FoodServices
     private let sync: SyncEngine
@@ -72,8 +74,8 @@ struct DayView: View {
             .sheet(item: $editing, onDismiss: {
                 viewModel.reload()
                 partner.refresh()
-            }) { entry in
-                EntryEditView(viewModel: EntryEditViewModel(entry: entry, diary: FoodDiary(context: sync.context, userID: viewModel.userID))) {
+            }) { form in
+                EntryEditView(viewModel: form) {
                     editing = nil
                     Task { await sync.sync() }
                 }
@@ -157,7 +159,7 @@ struct DayView: View {
             ForEach(viewModel.entriesByMeal[meal] ?? []) { entry in
                 // Tapped, the entry takes another amount or meal (UNFORGET A6).
                 Button {
-                    editing = entry
+                    editing = EntryEditViewModel(entry: entry, diary: FoodDiary(context: sync.context, userID: viewModel.userID))
                 } label: {
                     EntryRow(entry: entry)
                 }

@@ -484,6 +484,8 @@ export interface FitlingCore {
   } | null;
   /** A logged entry at another amount, scaled from what it was logged with (Portion.rescaled); no nutrients when the row would be refused. */
   entryEdit(input: { logged: Nutrients; quantity: number; newQuantity?: number }): {
+    /** The amount the entry keeps, to one decimal as the database stores it. */
+    quantity?: number;
     nutrients?: Required<Pick<Nutrients, "kcal">> & Nutrients;
     problem?: "tooLittle" | "tooMuch";
   };

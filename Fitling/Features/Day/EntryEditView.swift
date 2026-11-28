@@ -60,7 +60,9 @@ struct EntryEditView: View {
 
                 Section {
                     SubmitButton(title: "common.save", isWorking: false) {
-                        if viewModel.save() { onSaved() }
+                        // Save is on only for an amount that can be stored: false means the entry is gone (deleted on
+                        // another device meanwhile), and the form has nothing left to change.
+                        if viewModel.save() { onSaved() } else { dismiss() }
                     }
                     .disabled(!viewModel.canSave)
                     .accessibilityIdentifier("entry.edit.save")
@@ -70,7 +72,7 @@ struct EntryEditView: View {
             .foregroundStyle(Color.ink)
             .groundBackground()
             .accessibilityIdentifier("entry.edit.form")
-            .navigationTitle(viewModel.entry.name)
+            .navigationTitle(viewModel.name)
             .navigationBarTitleDisplayMode(.inline)
             // VoiceOver hears why Save went off while typing, not only when it reaches the footer.
             .onChange(of: viewModel.problem) { _, problem in

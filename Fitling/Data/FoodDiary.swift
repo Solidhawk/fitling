@@ -74,6 +74,13 @@ struct FoodDiary {
         return entry
     }
 
+    /// A logged entry that is still there.
+    func entry(_ id: UUID) -> FoodEntry? {
+        var descriptor = FetchDescriptor<FoodEntry>(predicate: #Predicate<FoodEntry> { $0.id == id && $0.deletedAt == nil })
+        descriptor.fetchLimit = 1
+        return (try? context.fetch(descriptor))?.first
+    }
+
     /// Gives a logged entry another amount and meal (UNFORGET A6). What it holds scales from what it was logged with,
     /// so a product changed since does not change it. False, with nothing changed, when the row would be refused.
     @discardableResult

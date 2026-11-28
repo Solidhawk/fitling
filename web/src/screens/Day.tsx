@@ -117,6 +117,7 @@ export function Day({ userID, advance }: { userID: string; advance: Advance }) {
     const now = today();
     if (!followsToday.current || day === now) return false;
     setLogging(undefined);
+    setEditing(undefined);
     show(now);
     return true;
   }
