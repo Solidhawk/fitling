@@ -10,6 +10,7 @@ import { sessionKey, storedUser, supabase } from "./data/supabase";
 import { Home } from "./Home";
 import { t } from "./i18n";
 import { Alert } from "./ui/Alert";
+import { RulesLoading } from "./ui/RulesLoading";
 import { NeedsConnection } from "./screens/NeedsConnection";
 import { Onboarding } from "./screens/Onboarding";
 import { PartnerSetup } from "./screens/PartnerSetup";
@@ -102,6 +103,9 @@ export function App() {
   const needsRules = screen.kind === "onboarding" || screen.kind === "partnerSetup" || screen.kind === "home";
   const rules = useCoreFailure(needsRules);
 
+  // Signed in before the rules are there (a slow connection, the first time): how far they are, not a bare spinner.
+  const waitsForRules = needsRules && !rules.loaded && !rules.failed;
+
   return (
     <>
       {screen.kind === "loading" && (
@@ -109,6 +113,7 @@ export function App() {
           <span className="spinner" role="progressbar" aria-label={t("common.loading")} />
         </main>
       )}
+      <RulesLoading active={waitsForRules} />
       {screen.kind === "welcome" && <Welcome auth={auth} />}
       {screen.kind === "verifyEmail" && <VerifyEmail key={screen.email} auth={auth} email={screen.email} />}
       {(screen.kind === "needsConnection" || (needsRules && rules.failed)) && (

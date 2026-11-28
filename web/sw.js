@@ -12,11 +12,17 @@ const media = /\/(partners|exercises|recipes)\//;
 /** How long the page waits for the server before it opens from the device (wifi without internet). */
 const navigationTimeout = 4_000;
 
+/** A file whose address holds its version: the rules (?v=) and the bundle Vite names after its content. */
+const versioned = (file) => file.includes("?v=") || file.startsWith("assets/");
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
-      // Past the browser's own cache: a page from before a deploy would otherwise be kept as this build's page.
-      await (await caches.open(shellCache)).addAll(shell.map((file) => new Request(file, { cache: "reload" })));
+      // The page past the browser's own cache: one from before a deploy would otherwise be kept as this build's page.
+      // A file with its version in its address is the same wherever it comes from: the copy the page just downloaded
+      // is kept, not downloaded again (4 MB of rules, UNFORGET A14).
+      const requests = shell.map((file) => new Request(file, { cache: versioned(file) ? "force-cache" : "reload" }));
+      await (await caches.open(shellCache)).addAll(requests);
       await self.skipWaiting();
     })(),
   );
