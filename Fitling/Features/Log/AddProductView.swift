@@ -34,17 +34,17 @@ struct AddProductView: View {
                     Text("portion.unit.millilitre").tag(true)
                 }
                 .pickerStyle(.segmented)
-                numberField("product.add.kcal", value: $viewModel.kcal, identifier: "product.add.kcal")
-                numberField("product.add.protein", value: $viewModel.protein, identifier: "product.add.protein")
-                numberField("product.add.carbs", value: $viewModel.carbs, identifier: "product.add.carbs")
-                numberField("product.add.fat", value: $viewModel.fat, identifier: "product.add.fat")
+                NumberFieldRow(label: "product.add.kcal", value: $viewModel.kcal, identifier: "product.add.kcal")
+                NumberFieldRow(label: "product.add.protein", value: $viewModel.protein, identifier: "product.add.protein")
+                NumberFieldRow(label: "product.add.carbs", value: $viewModel.carbs, identifier: "product.add.carbs")
+                NumberFieldRow(label: "product.add.fat", value: $viewModel.fat, identifier: "product.add.fat")
             } header: {
                 Text("product.add.per100").foregroundStyle(Color.ink).textCase(nil)
             }
             .listRowBackground(Color.card)
 
             Section {
-                numberField("product.add.serving", value: $viewModel.servingSize, identifier: "product.add.serving")
+                NumberFieldRow(label: "product.add.serving", value: $viewModel.servingSize, identifier: "product.add.serving")
             } footer: {
                 Text("product.add.serving.footer").footerStyle()
             }
@@ -155,20 +155,5 @@ struct AddProductView: View {
     private var cameraRefused: Bool {
         let status = AVCaptureDevice.authorizationStatus(for: .video)
         return status == .denied || status == .restricted
-    }
-
-    /// The label stays next to the value, so filled in the numbers still say which is which (UNFORGET A12), as in the
-    /// recipe form.
-    private func numberField(_ key: LocalizedStringKey, value: Binding<Double?>, identifier: String) -> some View {
-        HStack {
-            Text(key)
-            Spacer()
-            TextField(key, value: value, format: .number)
-                .keyboardType(.decimalPad)
-                .multilineTextAlignment(.trailing)
-                .monospacedDigit()
-                .frame(maxWidth: 120)
-                .accessibilityIdentifier(identifier)
-        }
     }
 }
