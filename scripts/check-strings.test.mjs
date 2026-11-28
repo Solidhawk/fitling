@@ -144,6 +144,16 @@ test('treats accessibility identifiers as identifiers, not text keys', () => {
   assert.deepEqual(errors, []);
 });
 
+// A view that puts the identifier on its field itself takes it as an argument (NumberFieldRow, PR #73).
+test('treats an identifier argument as an identifier, not a text key', () => {
+  const root = makeProject({
+    swift: { 'Features/Menu/RecipeViews.swift': 'NumberFieldRow(label: "targets.fat", value: $fat, identifier: "menu.own.fat")' },
+    strings: { 'targets.fat': entry('Vet', 'Fat', 'Fett') },
+  });
+  const { errors } = checkStrings({ root });
+  assert.deepEqual(errors, []);
+});
+
 test('requires nl as source language', () => {
   const root = makeProject({
     swift: { 'App/RootView.swift': 'let x = 1' },
