@@ -293,6 +293,33 @@ import Testing
         #expect(average < 0.6, "on average \(average) of the menu stayed the same")
     }
 
+    // Memory across weeks (review of the week menu by Fable 5.2, 2026-11-28): a new menu did not know what was eaten the
+    // week before.
+
+    /// What was eaten in the days before the plan waits its turn: the breakfasts not eaten lately come first.
+    @Test func lastWeeksMealsWaitTheirTurn() {
+        let eaten = [(101, -6), (102, -5), (103, -4), (101, -3), (102, -2), (103, -1)].map {
+            PlannedMeal(day: week[0].adding($0.1), slot: .breakfast, recipeID: Self.id($0.0), servings: 1)
+        }
+        for seed in 1...10 {
+            var asked = request(slots: [.breakfast], seed: UInt64(seed))
+            asked.recentMeals = eaten
+            let firstTwo = WeekMenuPlanner.plan(asked, recipes: Self.pool).meals.prefix(2).map(\.recipeID)
+            #expect(Set(firstTwo) == [Self.id(104), Self.id(105)], "seed \(seed)")
+        }
+    }
+
+    /// Yesterday's meal, from before the plan, is not today's; also when it fits best.
+    @Test func yesterdaysMealBeforeThePlanIsNotTodays() {
+        let yesterday = PlannedMeal(day: week[0].adding(-1), slot: .breakfast, recipeID: Self.id(104), servings: 1)
+        for seed in 1...30 {
+            var asked = request(slots: [.breakfast], seed: UInt64(seed))
+            asked.recentMeals = [yesterday]
+            let first = WeekMenuPlanner.plan(asked, recipes: Self.pool).meals.first
+            #expect(first != nil && first?.recipeID != Self.id(104), "seed \(seed)")
+        }
+    }
+
     @Test func givesAnEmptyPlanWithoutDaysOrTarget() {
         var noDays = request()
         noDays.days = []

@@ -91,6 +91,21 @@ import Testing
         }
     }
 
+    /// A new menu remembers the two weeks before: yesterday's dinner is not today's (review of the week menu by Fable
+    /// 5.2, 2026-11-28).
+    @Test func aNewMenuRemembersYesterday() {
+        let all = recipes
+        let yesterday = entry(-1, "dinner", all[6])
+        for seed in 1...20 {
+            let change = book(all, [yesterday]).generate(days: 7, seed: UInt64(seed), targets: targets)
+            let todays = change.added.first { $0.day == today && $0.slot == .dinner }
+            #expect(todays != nil && todays?.recipeID != all[6].id, "seed \(seed)")
+            #expect(!change.removed.contains(yesterday.id))
+        }
+        let tooLongAgo = entry(-15, "lunch", all[3])
+        #expect(book(all, [tooLongAgo, yesterday, entry(0, "lunch", all[4])]).recentMeals().map(\.recipeID) == [all[6].id])
+    }
+
     @Test func aMenuCoversTheChosenDaysOnly() {
         let change = book(recipes, []).generate(days: 5, seed: 1, targets: targets)
         #expect(Set(change.added.map(\.day)) == Set((0..<5).map { today.adding($0) }))
