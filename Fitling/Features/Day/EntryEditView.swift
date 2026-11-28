@@ -35,7 +35,7 @@ struct EntryEditView: View {
                 .listRowBackground(Color.card)
 
                 Section {
-                    Picker("entry.edit.meal", selection: $viewModel.meal) {
+                    Picker("day.entry.meal", selection: $viewModel.meal) {
                         ForEach(MealSlot.allCases, id: \.self) { meal in
                             Text(meal.titleKey).tag(meal)
                         }
@@ -87,7 +87,7 @@ struct EntryEditView: View {
     @ViewBuilder
     private var unitText: some View {
         switch viewModel.unit {
-        case .serving: Text("entry.edit.servings")
+        case .serving: Text("day.entry.servings")
         case .millilitre: Text(verbatim: UnitVolume.milliliters.symbol)
         case .gram: Text(verbatim: UnitMass.grams.symbol)
         }

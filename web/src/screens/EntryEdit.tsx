@@ -21,7 +21,7 @@ export function EntryEdit({ core, entry, onClose, onSaved }: { core: FitlingCore
   const logged = { kcal: entry.kcal, proteinG: entry.proteinG, carbsG: entry.carbsG, fatG: entry.fatG };
   const { nutrients, problem } = core.entryEdit({ logged, quantity: entry.quantity, newQuantity: quantity });
   const problemText = problem && t(problem === "tooLittle" ? "portion.tooLittle" : "portion.tooMuch");
-  const unit = entry.quantityUnit === "serving" ? t("entry.edit.servings") : entry.quantityUnit === "ml" ? "ml" : "g";
+  const unit = entry.quantityUnit === "serving" ? t("day.entry.servings") : entry.quantityUnit === "ml" ? "ml" : "g";
 
   async function save() {
     if (!nutrients || quantity === undefined || saving) return;
@@ -73,7 +73,7 @@ export function EntryEdit({ core, entry, onClose, onSaved }: { core: FitlingCore
       </ListSection>
       <ListSection>
         <ListRow>
-          <Segmented label={t("entry.edit.meal")} value={meal} options={meals.map((option) => [option, t(`meal.${option}`)])} onChange={setMeal} />
+          <Segmented label={t("day.entry.meal")} value={meal} options={meals.map((option) => [option, t(`meal.${option}`)])} onChange={setMeal} />
         </ListRow>
       </ListSection>
       {nutrients && (

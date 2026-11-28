@@ -14497,7 +14497,7 @@
         }
       }
     },
-    "entry.edit.meal": {
+    "day.entry.meal": {
       "localizations": {
         "nl": {
           "stringUnit": {
@@ -14519,29 +14519,29 @@
         }
       }
     },
-    "entry.edit.servings": {
+    "day.entry.servings": {
       "localizations": {
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "porties"
+            "value": "× portie"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "servings"
+            "value": "× serving"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Portionen"
+            "value": "× Portion"
           }
         }
       }
     },
-    "entry.edit.hint": {
+    "day.entry.hint": {
       "localizations": {
         "nl": {
           "stringUnit": {

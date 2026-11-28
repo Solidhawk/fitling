@@ -185,6 +185,7 @@ import FitlingCore
         let edit = try answer("entryEdit", #"{"logged":{"kcal":87.5,"proteinG":3.5},"quantity":35,"newQuantity":70}"#)
         #expect(number((edit["nutrients"] as? [String: Any])?["kcal"]) == 175)
         #expect(number((edit["nutrients"] as? [String: Any])?["proteinG"]) == 7)
+        #expect(number(edit["quantity"]) == 70)
         #expect(edit["problem"] == nil)
         let tooLittle = try answer("entryEdit", #"{"logged":{"kcal":87.5},"quantity":35,"newQuantity":0.04}"#)
         #expect(tooLittle["nutrients"] == nil)

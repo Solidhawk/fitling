@@ -162,7 +162,7 @@ struct DayView: View {
                     EntryRow(entry: entry)
                 }
                 .tint(Color.ink)
-                .accessibilityHint("entry.edit.hint")
+                .accessibilityHint("day.entry.hint")
                 .accessibilityIdentifier("day.entry")
             }
             .onDelete { offsets in

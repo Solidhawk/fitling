@@ -620,6 +620,25 @@ struct FoodFixture {
         #expect(entry.needsPush)
     }
 
+    /// An entry deleted while its form is open (a sync brought the deletion from another device) is not written to: the
+    /// form keeps what it showed, and Save writes nothing (review of Fable 5.2 on PR #76).
+    @Test func anEntryGoneWhileItIsEditedIsNotWritten() throws {
+        let portion = fixture.portion(fixture.product("Brood"))
+        portion.unit = .gram
+        portion.quantity = 100
+        let entry = try #require(portion.save())
+        let edit = EntryEditViewModel(entry: entry, diary: fixture.diary)
+        fixture.context.delete(entry)
+        try fixture.context.save()
+
+        edit.quantity = 150
+        #expect(edit.name == "Brood")
+        #expect(edit.preview?.kcal == 375)
+        #expect(!edit.save())
+        let left = try fixture.context.fetchCount(FetchDescriptor<FoodEntry>())
+        #expect(left == 0)
+    }
+
     /// An amount the row cannot hold is said and not saved, as for a new portion.
     @Test func aChangedEntryTheDatabaseWouldRefuseIsNotSaved() throws {
         let portion = fixture.portion(fixture.product("Brood"))
