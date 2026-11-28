@@ -78,7 +78,7 @@ final class TrainingFlowTests: XCTestCase {
         XCTAssertTrue(app.collectionViews["workout.list"].waitForExistence(timeout: 5))
         let weight = app.textFields.matching(NSPredicate(format: "identifier BEGINSWITH %@", "workout.weight.")).firstMatch
         reveal(weight, inList: "workout.list", app)
-        weight.tap()
+        weight.focusForTyping(in: app)
         weight.typeText("60")
         let reps = app.textFields.matching(NSPredicate(format: "identifier BEGINSWITH %@", "workout.reps.")).firstMatch
         reps.tap()
