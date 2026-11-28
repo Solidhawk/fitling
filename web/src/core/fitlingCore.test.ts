@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test, vi } from "vitest";
-import { type DailyPlanInput, loadCore } from "./fitlingCore";
+import { type DailyPlanInput, loadCore, type MenuDiet } from "./fitlingCore";
 
 // Built by CI from web/core (swift build --swift-sdk wasm32-unknown-wasi).
 const file = await readFile(new URL("../../public/fitling-core.wasm", import.meta.url));
@@ -421,6 +421,15 @@ test("the week menu from the same MenuBook as the iPhone (web phase 5)", async (
   expect(core.ownRecipeComplete({ title: "Soep", servings: 2, cookMinutes: 30, kcal: 300, protein: 12, carbs: 30, fat: 10, mealSlots: ["lunch"] }).complete).toBe(true);
   expect(core.storedIngredientQuantity({ quantity: 250.004 })).toEqual({ quantity: 250 });
   expect(core.storedIngredientQuantity({ quantity: 0.004 })).toEqual({});
+});
+
+// One tap for vegetarian or vegan in the menu preferences (MenuDiet, review of the week menu by Fable 5.2).
+test("the diet of the menu preferences from the same MenuDiet as the iPhone", async () => {
+  const core = await loadCore(wasm);
+  expect(core.menuDiet({ excludedTags: ["fish", "meat", "gluten"] })).toEqual({ diet: "vegetarian", excludedTags: ["meat", "fish", "gluten"] });
+  expect(core.menuDiet({ excludedTags: ["dairy"], choose: "vegan" })).toEqual({ diet: "vegan", excludedTags: ["meat", "fish", "dairy", "egg"] });
+  expect(core.menuDiet({ excludedTags: ["meat", "fish", "dairy", "egg", "soy"], choose: "everything" })).toEqual({ diet: "everything", excludedTags: ["soy"] });
+  expect(() => core.menuDiet({ excludedTags: [], choose: "keto" as MenuDiet })).toThrow();
 });
 
 test("the shopping list from the same ShoppingBook as the iPhone (web phase 6)", async () => {
