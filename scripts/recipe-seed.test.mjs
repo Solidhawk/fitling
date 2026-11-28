@@ -73,6 +73,14 @@ test('elke voorkeur heeft genoeg recepten per maaltijd', () => {
   assert.deepEqual(short, []);
 });
 
+// Veganistisch laat vlees, vis, zuivel en ei weg; honing heeft geen eigen tag, dus een recept zonder die tags mag geen
+// honing hebben (review van Fable 5.2 op PR #82: de roerbak met tofu telde als veganistisch).
+test('een recept dat veganistisch telt heeft geen honing', () => {
+  const vegan = source.recipes.filter((recipe) => !recipe.tags.some((tag) => ['meat', 'fish', 'dairy', 'egg'].includes(tag)));
+  const withHoney = vegan.filter((recipe) => recipe.ingredients.some((ingredient) => /honing/i.test(ingredient.name.nl)));
+  assert.deepEqual(withHoney.map((recipe) => recipe.slug), []);
+});
+
 test('elke regel van de seed heeft een even aantal aanhalingstekens', () => {
   const sql = seedSQL(catalog(source, usda, photos));
   for (const line of sql.split('\n').filter((l) => !l.startsWith('--'))) {

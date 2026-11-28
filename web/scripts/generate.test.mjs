@@ -103,7 +103,9 @@ test("copiesEveryLayerOnTheRealResources", async () => {
   await generate({ resources, out });
   expect((await readdir(join(out, "public/partners"))).length).toBe(1344);
   expect((await readdir(join(out, "public/exercises"))).length).toBe(114);
-  expect((await readdir(join(out, "public/recipes"))).length).toBe(24);
+  // One photo per recipe of the catalog, no more and no less.
+  const recipes = JSON.parse(await readFile(join(resources, "RecipeCatalog.json"), "utf8")).recipes;
+  expect((await readdir(join(out, "public/recipes"))).sort()).toEqual(recipes.map((recipe) => `${recipe.id.toLowerCase()}.jpg`).sort());
 
 }, 60_000);
 
