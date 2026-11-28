@@ -131,7 +131,7 @@ export function Photos({ onBack }: { onBack: () => void }) {
     <div className="tab-page pushed" data-page="photos">
       <NavBar title={t("photos.title")} back={t("training.title")} onBack={onBack} large />
       <div className="photos">
-        <p className="footnote secondary">{t("photos.privacy")}</p>
+        <p className="footnote secondary">{t("photos.privacy.web")}</p>
         <button type="button" className="button button-secondary photos-add" onClick={() => picker.current?.click()}>
           <Plus aria-hidden="true" size={18} strokeWidth={2.4} />
           <span>{t("photos.add")}</span>

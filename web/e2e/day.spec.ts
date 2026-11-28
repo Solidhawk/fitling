@@ -92,6 +92,20 @@ test("aPartnerThatCannotBeFoldedDoesNotHoldUpTheDay", async ({ page }) => {
   await expect(page.getByTestId("day.progress")).not.toHaveClass(/day-card-partner/);
 });
 
+// A day that cannot be read offers to try again, instead of a spinner that never ends (UNFORGET A4).
+test("aDayThatCannotBeReadOffersToTryAgain", async ({ page }) => {
+  const user = await createUser({ profile: true, creature: true });
+  await page.route("**/rest/v1/food_entries*", (route) => route.fulfill({ status: 500, contentType: "application/json", body: "{}" }));
+  await signIn(page, user.email);
+  const retry = page.getByRole("button", { name: nl("common.connection.retry") });
+  await expect(retry).toBeVisible({ timeout: 15_000 });
+  // Read out when it replaces the spinner (review of Fable 5.2 on PR #71).
+  await expect(page.getByRole("alert")).toHaveText(nl("error.server"));
+  await page.unroute("**/rest/v1/food_entries*");
+  await retry.click();
+  await expect(page.getByTestId("day.progress")).toBeVisible();
+});
+
 test("waterAddsUp", async ({ page }) => {
   await start(page);
   await page.getByTestId("water.add").click();

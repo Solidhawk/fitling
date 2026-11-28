@@ -82,8 +82,11 @@ export async function productsByID(client: SupabaseClient, ids: string[]): Promi
   return ids.flatMap((id) => byID.get(id) ?? []);
 }
 
-/** Online results appear from this many characters on, so a single letter does not ask the server for everything. */
-export const onlineSearchMinimum = 3;
+/**
+ * Online results appear from this many characters on, so a single letter does not ask the server for everything. Two,
+ * because "ei" and "ui" are foods (UNFORGET A2).
+ */
+export const onlineSearchMinimum = 2;
 export const searchLimit = 30;
 
 /** The products that hold every word of `key`, each once, best first (FoodLog.bestMatches, as on the iPhone). */
@@ -96,7 +99,7 @@ function bestMatches(core: FitlingCore, key: string, products: Product[]): Produ
 
 /**
  * Searching by name, as LogFoodViewModel.runSearch: first the user's own products and those they logged or marked
- * before (on an iPhone: "on this device"), then shared products from three characters on, without doubles.
+ * before (on an iPhone: "on this device"), then shared products from two characters on, without doubles.
  */
 export async function searchProducts(
   client: SupabaseClient,

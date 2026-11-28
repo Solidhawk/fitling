@@ -12,7 +12,7 @@ woorden een woord beginnen. Daarna komen nagekeken producten (NEVO), en als laat
 ## Op het echte project zetten, vóór de merge
 
 De site op GitHub Pages wordt bij elke merge naar main gebouwd en praat met het echte project. Zonder de functie
-geeft elk zoeken van drie tekens of meer een fout op de site, en vindt de iPhone online niets. Daarom gaat het in deze
+geeft elk zoeken van twee tekens of meer een fout op de site, en vindt de iPhone online niets. Daarom gaat het in deze
 volgorde:
 
 1. Supabase → SQL Editor: plak de inhoud van `supabase/search-products.sql` en voer het uit. Het kan ook met
