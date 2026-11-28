@@ -94,6 +94,7 @@ export function RecipePicker({
   return (
     <FormSheet title={title} onSave={onCancel} onCancel={onCancel}>
       <SearchField query={query} onChange={setQuery} testID="menu.picker.search" />
+      {recipes.length === 0 && <ListSection footer={t("menu.recipes.empty")} />}
       <ListSection>
         {shown.map((recipe) => (
           <ListRow key={recipe.id} onClick={() => onPick(recipe.id)}>

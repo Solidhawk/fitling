@@ -72,7 +72,9 @@ final class LogFoodViewModel {
     }
 
     func recipe(_ id: UUID) -> Recipe? {
-        recipes().first { $0.id == id }
+        var descriptor = FetchDescriptor<Recipe>(predicate: #Predicate<Recipe> { $0.id == id && $0.deletedAt == nil })
+        descriptor.fetchLimit = 1
+        return (try? diary.context.fetch(descriptor))?.first
     }
 
     /// What was eaten then, logged again today.

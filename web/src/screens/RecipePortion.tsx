@@ -80,7 +80,10 @@ export function RecipePortion({
                   value={servingsText}
                   onChange={(event) => setServingsText(event.target.value)}
                 />
-                <span className="secondary">{t("day.entry.servings")}</span>
+                {/* Not part of the field's name: that is "Porties". */}
+                <span className="secondary" aria-hidden="true">
+                  {t("day.entry.servings")}
+                </span>
               </span>
             </label>
             {/* Always there, so a screen reader announces the line when it appears while typing. */}

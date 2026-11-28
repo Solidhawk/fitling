@@ -14870,6 +14870,28 @@
           }
         }
       }
+    },
+    "menu.recipes.empty": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog geen recepten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No recipes yet."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Rezepte."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

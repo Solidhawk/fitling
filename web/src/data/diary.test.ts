@@ -200,8 +200,6 @@ describe.skipIf(!url || !key || !serviceKey)("the food diary on the server", () 
     expect((await entriesOn(client, day))[0].quantity).toBe(35);
   });
 
-  // A meal from an earlier day is logged again as it was then: the same names and values, also when the product changed
-  // since, in the order it was logged (UNFORGET A7).
   // A recipe logged straight from the log sheet: its values per serving times the servings, under its title, as servings
   // (UNFORGET A7).
   test("aRecipeIsLoggedDirectly", async () => {
@@ -225,11 +223,17 @@ describe.skipIf(!url || !key || !serviceKey)("the food diary on the server", () 
     const [entry] = await entriesOn(client, day);
     expect(entry).toMatchObject({ recipeID: recipe.id, name: title, quantity: 2, quantityUnit: "serving", meal: "dinner" });
     expect(entry.kcal).toBe(Math.round(recipe.kcalPerServing * 2 * 10) / 10);
+    // An own recipe's title has no limit; the entry keeps the 200 characters a name may have (review of Fable 5.2 on #79).
+    await logRecipe(client, core, { userID: id, recipe, title: "Ovenschotel ".repeat(30), servings: 1, meal: "lunch", day, now: new Date() });
+    const lunch = (await entriesOn(client, day)).find((logged) => logged.meal === "lunch");
+    expect(Array.from(lunch?.name ?? "")).toHaveLength(200);
     await expect(logRecipe(client, core, { userID: id, recipe, title, servings: 0.04, meal: "dinner", day, now: new Date() })).rejects.toThrow(
       "portion.tooLittle",
     );
   });
 
+  // A meal from an earlier day is logged again as it was then: the same names and values, also when the product changed
+  // since, in the order it was logged (UNFORGET A7).
   test("aMealIsLoggedAgainAsItWasThen", async () => {
     const { id, client } = await user();
     const bread = await shared(`Brood ${crypto.randomUUID()}`);

@@ -255,7 +255,8 @@ export async function logRecipe(
     meal: entry.meal,
     product_id: null,
     recipe_id: recipe.id,
-    name: entry.title,
+    // At most the 200 characters a name may have, as FoodLog.storedName on the iPhone: an own recipe's title has no limit.
+    name: Array.from(entry.title).slice(0, 200).join(""),
     quantity,
     quantity_unit: "serving",
     kcal: nutrients.kcal,

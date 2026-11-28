@@ -107,14 +107,23 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
     };
   }, [core, meal, day]);
 
-  /** Shared and own recipes, as the menu orders them, to log one straight away (UNFORGET A7). */
+  /**
+   * Shared and own recipes, as the menu orders them, to log one straight away (UNFORGET A7). The row waits while they
+   * are read, and a screen opened meanwhile is not covered by the picker (review of Fable 5.2 on PR #79).
+   */
+  const [openingRecipes, setOpeningRecipes] = useState(false);
   async function openRecipes() {
+    if (openingRecipes) return;
+    setOpeningRecipes(true);
+    const depth = stack.length;
     try {
       const { steps: _, ...menu } = await loadMenu(supabase, today());
       const overview = core.menuOverview({ menu: { userID, today: today(), languages: [...navigator.languages], ...menu } });
-      push({ kind: "recipes", recipes: overview.recipes, rows: menu.recipes });
+      setStack((current) => (current.length === depth ? [...current, { kind: "recipes", recipes: overview.recipes, rows: menu.recipes }] : current));
     } catch (error) {
       setFailed(error instanceof Error ? error.message : "error.server");
+    } finally {
+      setOpeningRecipes(false);
     }
   }
 
@@ -295,7 +304,7 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
                     </span>
                   </ListRow>
                   {/* A recipe straight away, not only from the week menu (UNFORGET A7). */}
-                  <ListRow onClick={() => void openRecipes()}>
+                  <ListRow onClick={() => void openRecipes()} disabled={openingRecipes}>
                     <span className="inline-action" data-testid="log.recipe">
                       <CookingPot aria-hidden="true" size={20} strokeWidth={2.2} />
                       <span>{t("log.recipe")}</span>

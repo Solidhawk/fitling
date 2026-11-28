@@ -267,6 +267,11 @@ struct RecipePicker: View {
     var body: some View {
         NavigationStack {
             List {
+                // Before the first sync there are none on this device yet: a blank sheet would look broken.
+                if recipes.isEmpty {
+                    Text("menu.recipes.empty").footerStyle()
+                        .listRowBackground(Color.clear)
+                }
                 ForEach(recipes.filter { query.isEmpty || FoodDiary.searchKey($0.title.text(preferring: languages)).contains(FoodDiary.searchKey(query)) }) { recipe in
                     Button {
                         onPick(recipe)

@@ -14,6 +14,9 @@ struct LogFoodView: View {
     @State private var path: [LogStep] = []
     @State private var scanning = false
     @State private var pickingRecipe = false
+    @State private var recipesToPick: [Recipe] = []
+    /// The recipe picked, opened once the picker is gone: a push while the sheet is still going away can be lost.
+    @State private var pickedRecipe: UUID?
     @Environment(\.dismiss) private var dismiss
     private let onLogged: () -> Void
     private let sharing: any ProductSharing
@@ -46,14 +49,16 @@ struct LogFoodView: View {
                         } label: {
                             Label("log.ownProduct", systemImage: "square.and.pencil")
                         }
-                        // A recipe straight away, not only from the week menu (UNFORGET A7).
+                        .accessibilityIdentifier("log.ownProduct")
+                        // A recipe straight away, not only from the week menu (UNFORGET A7). The recipes are read once,
+                        // as the picker opens.
                         Button {
+                            recipesToPick = viewModel.recipes()
                             pickingRecipe = true
                         } label: {
                             Label("log.recipe", systemImage: "fork.knife")
                         }
                         .accessibilityIdentifier("log.recipe")
-                        .accessibilityIdentifier("log.ownProduct")
                     }
                     .listRowBackground(Color.card)
                     // Under scanning, as on the web.
@@ -146,9 +151,12 @@ struct LogFoodView: View {
                     }
                 }
             }
-            .sheet(isPresented: $pickingRecipe) {
-                RecipePicker(recipes: viewModel.recipes(), title: "log.recipe") { recipe in
-                    path.append(.recipe(recipe.id))
+            .sheet(isPresented: $pickingRecipe, onDismiss: {
+                if let pickedRecipe { path.append(.recipe(pickedRecipe)) }
+                pickedRecipe = nil
+            }) {
+                RecipePicker(recipes: recipesToPick, title: "log.recipe") { recipe in
+                    pickedRecipe = recipe.id
                 }
             }
             .sheet(isPresented: $scanning) {
