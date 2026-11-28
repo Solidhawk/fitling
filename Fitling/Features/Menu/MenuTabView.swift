@@ -145,10 +145,16 @@ struct MenuTabView: View {
     }
 
     /// "1 portie" but "1½ porties": the servings come as text, a fraction for a quarter (MenuBook.servingsText), so the
-    /// plural is chosen here.
-    private func detail(servings: Double, kcal: Int) -> Text {
-        let amount = MenuBook.servingsText(servings) ?? servings.formatted(.number.precision(.fractionLength(0...2)))
-        return servings <= 1 ? Text("menu.entry.detail.one \(amount) \(kcal)") : Text("menu.entry.detail.other \(amount) \(kcal)")
+    /// plural is chosen here. A fraction glyph is read differently per voice and language, so VoiceOver gets the number
+    /// (review of Fable 5.2 on PR #84).
+    private func detail(servings: Double, kcal: Int) -> some View {
+        let number = servings.formatted(.number.precision(.fractionLength(0...2)))
+        return detailText(servings: servings, amount: MenuBook.servingsText(servings) ?? number, kcal: kcal)
+            .accessibilityLabel(detailText(servings: servings, amount: number, kcal: kcal))
+    }
+
+    private func detailText(servings: Double, amount: String, kcal: Int) -> Text {
+        servings <= 1 ? Text("menu.entry.detail.one \(amount) \(kcal)") : Text("menu.entry.detail.other \(amount) \(kcal)")
     }
 
     private func entryRow(_ entry: MealPlanEntry) -> some View {
