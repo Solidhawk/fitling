@@ -234,10 +234,13 @@ import Testing
     // Variety (review of the week menu by Fable 5.2, 2026-11-28): with few recipes the same meal kept coming back, a new
     // menu was 85-98% the old one, and meals with less protein never got a turn.
 
-    /// A recipe does not come back the day after while others fit.
+    /// One breakfast that fits clearly best: before, it came on two days in a row and then again as soon as it could.
+    static let bestBreakfast = recipe(109, .breakfast, kcal: 550, protein: 60, minutes: 5, cents: 100)
+
+    /// A recipe does not come back the day after while others fit, also the one that fits best.
     @Test func aRecipeDoesNotComeBackTheNextDay() {
         for seed in 1...10 {
-            let meals = WeekMenuPlanner.plan(request(seed: UInt64(seed)), recipes: Self.pool).meals
+            let meals = WeekMenuPlanner.plan(request(seed: UInt64(seed)), recipes: Self.pool + [Self.bestBreakfast]).meals
             for meal in meals {
                 let next = meals.first { $0.day == meal.day.adding(1) && $0.slot == meal.slot }
                 #expect(next?.recipeID != meal.recipeID, "seed \(seed): \(meal.slot) on \(meal.day.isoString) and the day after")
@@ -245,9 +248,9 @@ import Testing
         }
     }
 
-    /// With too few recipes the least used one comes back, not the same one every day.
+    /// With too few recipes the least used one comes back, not the one that fits best every day.
     @Test func withTooFewRecipesTheLeastUsedComesBack() {
-        let meals = WeekMenuPlanner.plan(request(slots: [.breakfast]), recipes: Array(Self.breakfasts.prefix(2))).meals
+        let meals = WeekMenuPlanner.plan(request(slots: [.breakfast]), recipes: [Self.bestBreakfast, Self.breakfasts[0]]).meals
         let counts = Dictionary(grouping: meals, by: \.recipeID).mapValues(\.count).values.sorted()
         #expect(meals.count == 7)
         #expect(counts == [3, 4])

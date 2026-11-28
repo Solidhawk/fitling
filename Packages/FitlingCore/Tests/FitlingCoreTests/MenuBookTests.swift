@@ -71,6 +71,24 @@ import Testing
         #expect(dinners.first?.recipeID != best.id)
     }
 
+    /// Nor the dinner of the day after: a renewed day sits between two planned ones (review of Fable 5.2 on PR #81).
+    @Test func aRenewedDayLeavesTomorrowsDinnerToTomorrow() {
+        func dinner(_ protein: Double) -> MenuRecipe {
+            MenuRecipe(
+                id: UUID(), ownerID: nil, title: LocalizedText(["nl": "Diner \(protein)"]), servings: 2, cookMinutes: 20,
+                kcalPerServing: 800, proteinGPerServing: protein, carbsGPerServing: 70, fatGPerServing: 20, mealSlots: ["dinner"]
+            )
+        }
+        let best = dinner(60)
+        let other = dinner(30)
+        let all = recipes.filter { !$0.mealSlots.contains("dinner") } + [best, other, dinner(31)]
+        let week = [entry(2, "dinner", other), entry(3, "dinner", best)]
+        let change = book(all, week).renew(today.adding(2), seed: 4, targets: targets)
+        let dinners = change.added.filter { $0.slot == .dinner }
+        #expect(dinners.count == 1)
+        #expect(dinners.first?.recipeID != best.id)
+    }
+
     @Test func aMenuCoversTheChosenDaysOnly() {
         let change = book(recipes, []).generate(days: 5, seed: 1, targets: targets)
         #expect(Set(change.added.map(\.day)) == Set((0..<5).map { today.adding($0) }))
