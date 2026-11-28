@@ -217,6 +217,10 @@ test("the rules for Vandaag and logging (web phase 2)", async () => {
     nutrients: { kcal: 87.6, proteinG: 3.5 },
   });
   expect(core.logEntry({ name: "x", quantity: 2, unit: "serving", per100: { kcal: 250 } })).toBeNull();
+  // A logged entry at another amount scales from what it was logged with (Portion.rescaled, UNFORGET A6).
+  expect(core.entryEdit({ logged: { kcal: 87.5, proteinG: 3.5 }, quantity: 35, newQuantity: 70.04 })).toEqual({ quantity: 70, nutrients: { kcal: 175, proteinG: 7 } });
+  expect(core.entryEdit({ logged: { kcal: 87.5 }, quantity: 35, newQuantity: 0.04 })).toEqual({ problem: "tooLittle" });
+  expect(core.entryEdit({ logged: { kcal: 87.5 }, quantity: 35 })).toEqual({});
   // The same meal again: the latest day before that had it, a week back at most (FoodLog.againDay, UNFORGET A7).
   const logged = [
     { day: "2026-11-25", meal: "breakfast" as const },

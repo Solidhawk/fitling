@@ -1596,6 +1596,18 @@ input.picker[type="date"] {
   font-variant-numeric: tabular-nums;
 }
 
+/* One glass less and a glass more, side by side at the end of the water row. */
+.water-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.water-actions .inline-action:disabled {
+  color: var(--ink-soft);
+  cursor: default;
+}
+
 /* A meal's header: its name and its kcal, heavy and in ink. */
 .meal-header {
   display: flex;

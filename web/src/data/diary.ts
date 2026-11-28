@@ -148,8 +148,9 @@ export async function workoutDaysBetween(client: SupabaseClient, first: IsoDay, 
 /** Water is added in glasses of this size (DayViewModel.glassMl). */
 export const glassMl = 250;
 
-export async function waterOn(client: SupabaseClient, day: IsoDay): Promise<number> {
-  const rows = await rowsBetween("water_entries", day, day, async () => {
+/** The glasses of a day, with what this browser logged or took back since and has not sent yet. */
+function glassesOn(client: SupabaseClient, day: IsoDay): Promise<KeptRow[]> {
+  return rowsBetween("water_entries", day, day, async () => {
     const { data, error } = await client
       .from("water_entries")
       .select("id, consumed_on, amount_ml, updated_at")
@@ -158,7 +159,25 @@ export async function waterOn(client: SupabaseClient, day: IsoDay): Promise<numb
     if (error) throw failure(error);
     return data as KeptRow[];
   });
-  return rows.reduce((total, row) => total + Number(row.amount_ml), 0);
+}
+
+export async function waterOn(client: SupabaseClient, day: IsoDay): Promise<number> {
+  return (await glassesOn(client, day)).reduce((total, row) => total + Number(row.amount_ml), 0);
+}
+
+/**
+ * Takes the newest glass of the day back, as a deletion marker (FoodDiary.removeLastWater); a day without water stays
+ * as it is. Without a connection it waits, as a glass does.
+ */
+export async function removeLastWater(client: SupabaseClient, day: IsoDay, now: Date): Promise<void> {
+  const glasses = await glassesOn(client, day);
+  const last = glasses.reduce<KeptRow | undefined>(
+    (newest, row) => (!newest || Date.parse(row.updated_at as string) > Date.parse(newest.updated_at as string) ? row : newest),
+    undefined,
+  );
+  if (!last) return;
+  const moment = now.toISOString();
+  await send(client, { table: "water_entries", kind: "update", row: { id: last.id, deleted_at: moment, updated_at: moment } });
 }
 
 /**
@@ -177,6 +196,34 @@ export async function addWater(client: SupabaseClient, userID: string, day: IsoD
 export async function deleteEntry(client: SupabaseClient, id: string, now: Date): Promise<void> {
   const moment = now.toISOString();
   await send(client, { table: "food_entries", kind: "update", row: { id, deleted_at: moment, updated_at: moment } });
+}
+
+/**
+ * Gives a logged entry another amount and meal (FoodDiary.update, UNFORGET A6). What it holds scales from what it was
+ * logged with, so a product changed since does not change it. Throws the text key of the reason when the row would be
+ * refused; without a connection the change waits, as a log does.
+ */
+export async function updateEntry(
+  client: SupabaseClient,
+  core: FitlingCore,
+  entry: FoodEntry,
+  change: { quantity: number; meal: Meal },
+  now: Date,
+): Promise<void> {
+  const logged = { kcal: entry.kcal, proteinG: entry.proteinG, carbsG: entry.carbsG, fatG: entry.fatG };
+  const { quantity, nutrients, problem } = core.entryEdit({ logged, quantity: entry.quantity, newQuantity: change.quantity });
+  if (!nutrients || quantity === undefined) throw new Error(problem === "tooLittle" ? "portion.tooLittle" : "portion.tooMuch");
+  const row = {
+    id: entry.id,
+    meal: change.meal,
+    quantity,
+    kcal: nutrients.kcal,
+    protein_g: nutrients.proteinG ?? null,
+    carbs_g: nutrients.carbsG ?? null,
+    fat_g: nutrients.fatG ?? null,
+    updated_at: now.toISOString(),
+  };
+  await send(client, { table: "food_entries", kind: "update", row });
 }
 
 /**

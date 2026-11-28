@@ -162,6 +162,36 @@ func logEntry(_ request: LogEntryRequest) -> LogEntryAnswer? {
     return LogEntryAnswer(name: FoodLog.storedName(request.name), quantity: FoodLog.storedQuantity(request.quantity), nutrients: NutrientsOutput(nutrients))
 }
 
+struct EntryEditRequest: Decodable {
+    /// What the entry holds now, as it was logged.
+    let logged: Per100Input
+    let quantity: Double
+    /// Missing while the field is empty.
+    let newQuantity: Double?
+}
+
+struct EntryEditAnswer: Encodable {
+    /// The amount the entry keeps, to one decimal as the database stores it; none when it cannot be saved.
+    let quantity: Double?
+    /// What the entry holds at the new amount; none when it cannot be saved.
+    let nutrients: NutrientsOutput?
+    /// Why the new amount cannot be saved; none while the field is empty (Portion.rescaleProblem).
+    let problem: Portion.Problem?
+}
+
+/// A logged entry at another amount, as EntryEditViewModel on iOS (UNFORGET A6).
+func entryEdit(_ request: EntryEditRequest) -> EntryEditAnswer {
+    let logged = Nutrients(
+        kcal: request.logged.kcal ?? 0, proteinG: request.logged.proteinG, carbsG: request.logged.carbsG, fatG: request.logged.fatG
+    )
+    let nutrients = Portion.rescaled(logged, from: request.quantity, to: request.newQuantity)
+    return EntryEditAnswer(
+        quantity: nutrients == nil ? nil : request.newQuantity.map(FoodLog.storedQuantity),
+        nutrients: nutrients.map(NutrientsOutput.init),
+        problem: Portion.rescaleProblem(logged, from: request.quantity, to: request.newQuantity)
+    )
+}
+
 struct AgainDayRequest: Decodable {
     struct Logged: Decodable {
         let day: String

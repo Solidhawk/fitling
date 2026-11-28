@@ -69,7 +69,8 @@ final class FoodFlowTests: XCTestCase {
         // Saving closes the log sheet; the entry is then on the day itself.
         XCTAssertTrue(app.collectionViews["portion.form"].waitForNonExistence(timeout: 10))
         XCTAssertTrue(app.navigationBars["Vandaag"].waitForExistence(timeout: 5))
-        let entry = app.collectionViews["day.list"].staticTexts["Double Caramel"]
+        // A logged entry is a button that opens it to change (UNFORGET A6).
+        let entry = app.collectionViews["day.list"].buttons.matching(NSPredicate(format: "label CONTAINS %@", "Double Caramel")).firstMatch
         reveal(entry, inList: "day.list", app)
         keepScreenshot(app, named: "\(prefix)-5-vandaag-gelogd")
     }
@@ -91,6 +92,41 @@ final class FoodFlowTests: XCTestCase {
         app.tabBars.buttons["Partner"].tap()
         XCTAssertTrue(app.descendants(matching: .any)["partner.hero"].waitForExistence(timeout: 5))
         keepScreenshot(app, named: "voeding-licht-7-partner")
+    }
+
+    /// Tapped, a logged entry opens with its amount; another amount is what the day then counts. A glass tapped by
+    /// mistake comes off again (UNFORGET A6).
+    @MainActor
+    func testALoggedEntryCanBeChanged() {
+        let app = launch()
+        logScannedProduct(app, prefix: "voeding-aanpassen")
+        let entry = app.collectionViews["day.list"].buttons.matching(NSPredicate(format: "label CONTAINS %@", "Double Caramel")).firstMatch
+        reveal(entry, inList: "day.list", app)
+        entry.tap()
+
+        // One serving of 88 ml at 338 kcal per 100 ml; two are 595 kcal.
+        let quantity = app.textFields["entry.edit.quantity"]
+        XCTAssertTrue(quantity.waitForExistence(timeout: 5))
+        XCTAssertEqual(quantity.value as? String, "1")
+        quantity.tap()
+        quantity.typeText(XCUIKeyboardKey.delete.rawValue)
+        quantity.typeText("2")
+        keepScreenshot(app, named: "voeding-aanpassen-6-item")
+        let save = app.buttons["entry.edit.save"]
+        reveal(save, inList: "entry.edit.form", app)
+        XCTAssertTrue(save.isEnabled)
+        save.tap()
+        XCTAssertTrue(app.collectionViews["entry.edit.form"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.collectionViews["day.list"].staticTexts["595 kcal"].waitForExistence(timeout: 5))
+
+        app.collectionViews["day.list"].swipeDown(velocity: .fast)
+        let water = app.buttons["water.add"]
+        reveal(water, inList: "day.list", app)
+        XCTAssertFalse(app.buttons["water.remove"].isEnabled)
+        water.tap()
+        XCTAssertTrue(app.staticTexts["250 ml"].waitForExistence(timeout: 5))
+        app.buttons["water.remove"].tap()
+        XCTAssertTrue(app.staticTexts["0 ml"].waitForExistence(timeout: 5))
     }
 
     @MainActor

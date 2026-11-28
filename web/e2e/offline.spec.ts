@@ -70,18 +70,18 @@ test("offlineLogArrivesOnce", async ({ page, context, browserName }) => {
   // Logged once with a connection, so it is among the recent products this browser keeps.
   await page.getByTestId("day.add.breakfast").click();
   await page.getByTestId("log.search").fill(product.name);
-  await page.getByRole("button", { name: new RegExp(product.name) }).click();
+  await page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).click();
   await page.getByTestId("portion.save").click();
   await expect(page.getByTestId("day.kcal.breakfast")).toHaveText(/250\s?kcal/);
   await page.getByTestId("day.add.breakfast").click();
-  await expect(page.getByRole("button", { name: new RegExp(product.name) })).toBeVisible();
+  await expect(page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) })).toBeVisible();
   await page.getByRole("button", { name: nl("common.cancel") }).click();
 
   await context.setOffline(true);
   await page.reload();
   await expect(page.getByTestId("day.kcal.breakfast")).toHaveText(/250\s?kcal/, { timeout: 15_000 });
   await page.getByTestId("day.add.breakfast").click();
-  await page.getByRole("button", { name: new RegExp(product.name) }).click();
+  await page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).click();
   await page.getByTestId("portion.save").click();
   await expect(page.getByTestId("day.kcal.breakfast")).toHaveText(/500\s?kcal/);
   await page.getByTestId("water.add").click();

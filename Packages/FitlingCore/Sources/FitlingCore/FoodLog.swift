@@ -119,12 +119,45 @@ public struct Portion: Sendable, Equatable {
     public static func preview(per100: NutrientsPer100, quantity: Double?, unit: QuantityUnit, servingSize: Double?) -> Nutrients? {
         guard let quantity, FoodLog.storedQuantity(quantity) > 0, quantity <= Limits.foodQuantity.upperBound,
               let nutrients = FoodMath.nutrients(per100: per100, quantity: quantity, unit: unit, servingSize: servingSize),
-              nutrients.kcal <= Limits.entryKcal,
-              (nutrients.proteinG ?? 0) <= Limits.entryProteinG,
-              (nutrients.carbsG ?? 0) <= Limits.entryCarbsG,
-              (nutrients.fatG ?? 0) <= Limits.entryFatG
+              fitsOneEntry(nutrients)
         else { return nil }
         return nutrients
+    }
+
+    /// True when one row of `food_entries` holds these values.
+    static func fitsOneEntry(_ nutrients: Nutrients) -> Bool {
+        nutrients.kcal <= Limits.entryKcal
+            && (nutrients.proteinG ?? 0) <= Limits.entryProteinG
+            && (nutrients.carbsG ?? 0) <= Limits.entryCarbsG
+            && (nutrients.fatG ?? 0) <= Limits.entryFatG
+    }
+
+    /// A logged entry at another amount (UNFORGET A6). What it holds scales from the values it was logged with, not
+    /// from the product as it is now: an entry keeps what the product was when it was logged. Nil while the amount is
+    /// missing or the row would be refused, as `preview`.
+    public static func rescaled(_ logged: Nutrients, from quantity: Double, to newQuantity: Double?) -> Nutrients? {
+        guard let newQuantity, quantity > 0 else { return nil }
+        let stored = FoodLog.storedQuantity(newQuantity)
+        guard stored > 0, newQuantity <= Limits.foodQuantity.upperBound else { return nil }
+        let factor = stored / quantity
+        func scaled(_ value: Double) -> Double {
+            (value * factor * 10).rounded() / 10
+        }
+        let nutrients = Nutrients(
+            kcal: scaled(logged.kcal),
+            proteinG: logged.proteinG.map(scaled),
+            carbsG: logged.carbsG.map(scaled),
+            fatG: logged.fatG.map(scaled)
+        )
+        return fitsOneEntry(nutrients) ? nutrients : nil
+    }
+
+    /// Why a logged entry cannot take the new amount, for the line under it; nil while the field is empty or the
+    /// amount can be saved.
+    public static func rescaleProblem(_ logged: Nutrients, from quantity: Double, to newQuantity: Double?) -> Problem? {
+        guard let newQuantity else { return nil }
+        guard FoodLog.storedQuantity(newQuantity) > 0 else { return .tooLittle }
+        return rescaled(logged, from: quantity, to: newQuantity) == nil ? .tooMuch : nil
     }
 
     /// Why an amount cannot be logged, for the line under it: Save alone being off looks broken.

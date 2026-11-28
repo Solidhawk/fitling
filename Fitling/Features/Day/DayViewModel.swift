@@ -80,6 +80,16 @@ final class DayViewModel {
         reload()
     }
 
+    /// A glass tapped by mistake comes off again (UNFORGET A6).
+    var canRemoveGlass: Bool {
+        waterMl > 0
+    }
+
+    func removeGlass() {
+        diary.removeLastWater(on: day)
+        reload()
+    }
+
     func delete(_ entry: FoodEntry) {
         diary.delete(entry)
         reload()

@@ -12,7 +12,9 @@ import {
   logProduct,
   mealAgain,
   recentProducts,
+  removeLastWater,
   setFavorite,
+  updateEntry,
   waterOn,
 } from "./diary";
 import { type Product, productFromRow, searchProducts } from "./products";
@@ -161,6 +163,40 @@ describe.skipIf(!url || !key || !serviceKey)("the food diary on the server", () 
     const { id, client } = await user();
     await Promise.all([addWater(client, id, day, new Date()), addWater(client, id, day, new Date())]);
     expect(await waterOn(client, day)).toBe(500);
+  });
+
+  // The last glass of the day comes off, the newest first; another day keeps its water (UNFORGET A6).
+  test("theLastGlassOfTheDayCanBeTakenBack", async () => {
+    const { id, client } = await user();
+    await addWater(client, id, day, new Date(Date.UTC(2026, 10, 24, 9)));
+    await addWater(client, id, day, new Date(Date.UTC(2026, 10, 24, 10)), 500);
+    await addWater(client, id, "2026-11-25", new Date(Date.UTC(2026, 10, 25, 11)));
+    await removeLastWater(client, day, new Date());
+    expect(await waterOn(client, day)).toBe(250);
+    await removeLastWater(client, day, new Date());
+    await removeLastWater(client, day, new Date());
+    expect(await waterOn(client, day)).toBe(0);
+    expect(await waterOn(client, "2026-11-25")).toBe(250);
+  });
+
+  // A logged entry takes another amount and meal; what it holds scales from what it was logged with, not from the
+  // product as it is now (UNFORGET A6).
+  test("aLoggedEntryCanBeChanged", async () => {
+    const { id, client } = await user();
+    const product = await shared(`Brood ${crypto.randomUUID()}`);
+    const entry = await logProduct(client, core, { userID: id, product, quantity: 35, unit: "g", meal: "breakfast", day, now: new Date() });
+    await admin.from("products").update({ kcal_100: 999 }).eq("id", product.id);
+    await updateEntry(client, core, entry, { quantity: 70, meal: "lunch" }, new Date());
+    const [changed] = await entriesOn(client, day);
+    expect(changed).toMatchObject({ id: entry.id, quantity: 70, meal: "lunch", kcal: 175, proteinG: 7, carbsG: 21, fatG: 5.6 });
+  });
+
+  test("anAmountTheDatabaseWouldRefuseIsNotSent", async () => {
+    const { id, client } = await user();
+    const product = await shared(`Kaas ${crypto.randomUUID()}`);
+    const entry = await logProduct(client, core, { userID: id, product, quantity: 35, unit: "g", meal: "lunch", day, now: new Date() });
+    await expect(updateEntry(client, core, entry, { quantity: 0.04, meal: "lunch" }, new Date())).rejects.toThrow("portion.tooLittle");
+    expect((await entriesOn(client, day))[0].quantity).toBe(35);
   });
 
   // A meal from an earlier day is logged again as it was then: the same names and values, also when the product changed

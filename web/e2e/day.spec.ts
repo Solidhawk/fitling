@@ -154,6 +154,44 @@ test("aDeletionWithoutAConnectionWaits", async ({ page }) => {
     .not.toBeNull();
 });
 
+// Tapped, a logged entry opens with its amount and meal; what it holds scales from what it was logged with, not from
+// the product as it is now (UNFORGET A6).
+test("aLoggedEntryCanBeChanged", async ({ page }, info) => {
+  const user = await start(page);
+  await foodEntry(user.id, { consumed_on: localDay(), meal: "breakfast", name: "Havermout", quantity: 50, kcal: 185, protein_g: 6.5, carbs_g: 30, fat_g: 3.5 });
+  await page.reload();
+  await page.getByTestId("day.entry").filter({ hasText: "Havermout" }).click({ timeout: 15_000 });
+  const sheet = page.getByRole("dialog", { name: "Havermout" });
+  await expect(sheet.getByTestId("entry.edit.quantity")).toHaveValue("50");
+  await expect(sheet.getByRole("radio", { name: nl("meal.breakfast") })).toHaveAttribute("aria-checked", "true");
+  await sheet.getByTestId("entry.edit.quantity").fill("100");
+  await expect(sheet.getByTestId("entry.edit.energy")).toHaveText(/370\s?kcal/);
+  await sheet.getByRole("radio", { name: nl("meal.lunch") }).click();
+  await page.screenshot({ path: `test-results/screens/${info.project.name}-item-aanpassen.png` });
+  await sheet.getByRole("button", { name: nl("common.save") }).click();
+  await expect(sheet).toHaveCount(0);
+  await expect(page.getByTestId("day.kcal.lunch")).toHaveText(/370\s?kcal/);
+  await expect(page.getByTestId("day.kcal.breakfast")).toHaveText(/0\s?kcal/);
+  await expect
+    .poll(async () => (await admin.from("food_entries").select("quantity, meal, kcal, protein_g, carbs_g, fat_g").eq("user_id", user.id).single()).data)
+    .toEqual({ quantity: 100, meal: "lunch", kcal: 370, protein_g: 13, carbs_g: 60, fat_g: 7 });
+});
+
+// An amount the row cannot hold says why and cannot be saved; Cancel leaves the entry as it was.
+test("aChangeTheDatabaseWouldRefuseSaysWhy", async ({ page }) => {
+  const user = await start(page);
+  await foodEntry(user.id, { consumed_on: localDay(), meal: "breakfast", name: "Rozijnen", quantity: 30, kcal: 90 });
+  await page.reload();
+  await page.getByTestId("day.entry").filter({ hasText: "Rozijnen" }).click({ timeout: 15_000 });
+  const sheet = page.getByRole("dialog", { name: "Rozijnen" });
+  await sheet.getByTestId("entry.edit.quantity").fill("0,04");
+  await expect(sheet.getByTestId("entry.edit.problem")).toHaveText(nl("portion.tooLittle"));
+  await expect(sheet.getByRole("button", { name: nl("common.save") })).toBeDisabled();
+  await sheet.getByRole("button", { name: nl("common.cancel") }).click();
+  await expect(sheet).toHaveCount(0);
+  await expect(page.getByTestId("day.kcal.breakfast")).toHaveText(/90\s?kcal/);
+});
+
 test("swipingAnEntryLeftShowsDelete", async ({ page }) => {
   const user = await start(page);
   await foodEntry(user.id, { consumed_on: localDay(), meal: "snack", name: "Appel", kcal: 52 });
@@ -171,6 +209,23 @@ test("swipingAnEntryLeftShowsDelete", async ({ page }) => {
   await expect(page.getByRole("button", { name: nl("day.delete") })).toHaveAccessibleDescription(/Appel/);
   await page.getByRole("button", { name: nl("day.delete") }).click();
   await expect(page.getByText("Appel")).toHaveCount(0);
+});
+
+// A glass tapped by mistake comes off again; on a day without water there is nothing to take back (UNFORGET A6).
+test("aGlassCanBeTakenBack", async ({ page }, info) => {
+  const user = await start(page);
+  const remove = page.getByRole("button", { name: nl("water.remove") });
+  await expect(remove).toBeDisabled();
+  await page.getByTestId("water.add").click();
+  await expect(page.getByTestId("water.amount")).toHaveText(/250\s?ml/);
+  await page.getByTestId("water.add").click();
+  await expect(page.getByTestId("water.amount")).toHaveText(/500\s?ml/);
+  await page.screenshot({ path: `test-results/screens/${info.project.name}-water.png` });
+  await remove.click();
+  await expect(page.getByTestId("water.amount")).toHaveText(/250\s?ml/);
+  await expect
+    .poll(async () => (await admin.from("water_entries").select("id").eq("user_id", user.id).is("deleted_at", null)).data?.length)
+    .toBe(1);
 });
 
 test("theFutureCannotBeShown", async ({ page }) => {

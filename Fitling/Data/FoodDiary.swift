@@ -36,6 +36,22 @@ struct FoodDiary {
         try? context.save()
     }
 
+    /// Takes the newest glass of the day back, as a deletion marker until the server has it; a day without water stays
+    /// as it is (UNFORGET A6).
+    func removeLastWater(on day: Day) {
+        let dayString = day.isoString
+        var descriptor = FetchDescriptor<WaterEntry>(
+            predicate: #Predicate<WaterEntry> { $0.consumedOn == dayString && $0.deletedAt == nil },
+            sortBy: [SortDescriptor(\.updatedAt, order: .reverse)]
+        )
+        descriptor.fetchLimit = 1
+        guard let last = (try? context.fetch(descriptor))?.first else { return }
+        last.deletedAt = now()
+        last.updatedAt = now()
+        last.needsPush = true
+        try? context.save()
+    }
+
     /// Stores what `quantity` of the product adds to the day, as it is now: changing the product
     /// later does not change this entry. Nil when the product has no kcal or the amount cannot be
     /// worked out (servings of a product without a serving size).
@@ -56,6 +72,31 @@ struct FoodDiary {
         context.insert(entry)
         try? context.save()
         return entry
+    }
+
+    /// A logged entry that is still there.
+    func entry(_ id: UUID) -> FoodEntry? {
+        var descriptor = FetchDescriptor<FoodEntry>(predicate: #Predicate<FoodEntry> { $0.id == id && $0.deletedAt == nil })
+        descriptor.fetchLimit = 1
+        return (try? context.fetch(descriptor))?.first
+    }
+
+    /// Gives a logged entry another amount and meal (UNFORGET A6). What it holds scales from what it was logged with,
+    /// so a product changed since does not change it. False, with nothing changed, when the row would be refused.
+    @discardableResult
+    func update(_ entry: FoodEntry, quantity: Double, meal: MealSlot) -> Bool {
+        let logged = Nutrients(kcal: entry.kcal, proteinG: entry.proteinG, carbsG: entry.carbsG, fatG: entry.fatG)
+        guard let nutrients = Portion.rescaled(logged, from: entry.quantity, to: quantity) else { return false }
+        entry.quantity = FoodLog.storedQuantity(quantity)
+        entry.meal = meal.rawValue
+        entry.kcal = nutrients.kcal
+        entry.proteinG = nutrients.proteinG
+        entry.carbsG = nutrients.carbsG
+        entry.fatG = nutrients.fatG
+        entry.updatedAt = now()
+        entry.needsPush = true
+        try? context.save()
+        return true
     }
 
     /// The meal to log again (UNFORGET A7): the latest day within six days before `day` that had it, with what was eaten

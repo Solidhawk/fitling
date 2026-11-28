@@ -484,7 +484,14 @@ export interface FitlingCore {
     quantity: number;
     nutrients: Required<Pick<Nutrients, "kcal">> & Nutrients;
   } | null;
-  /** The latest day before `day`, a week back at most, that had `meal`: the meal to log again (FoodLog.againDay). */
+  /** A logged entry at another amount, scaled from what it was logged with (Portion.rescaled); no nutrients when the row would be refused. */
+  entryEdit(input: { logged: Nutrients; quantity: number; newQuantity?: number }): {
+    /** The amount the entry keeps, to one decimal as the database stores it. */
+    quantity?: number;
+    nutrients?: Required<Pick<Nutrients, "kcal">> & Nutrients;
+    problem?: "tooLittle" | "tooMuch";
+  };
+  /** The latest day before `day`, six days back at most, that had `meal`: the meal to log again (FoodLog.againDay); none when `day` has it. */
   againDay(input: { meal: "breakfast" | "lunch" | "dinner" | "snack"; day: IsoDay; logged: { day: IsoDay; meal: "breakfast" | "lunch" | "dinner" | "snack" }[] }): {
     day?: IsoDay;
   };
@@ -652,6 +659,7 @@ export async function loadCore(wasm: ArrayBuffer): Promise<FitlingCore> {
     recentProducts: (input) => call("recentProducts", input) as ReturnType<FitlingCore["recentProducts"]>,
     portion: (input) => call("portion", input) as PortionAnswer,
     logEntry: (input) => call("logEntry", input) as ReturnType<FitlingCore["logEntry"]>,
+    entryEdit: (input) => call("entryEdit", input) as ReturnType<FitlingCore["entryEdit"]>,
     againDay: (input) => call("againDay", input) as ReturnType<FitlingCore["againDay"]>,
     ownProduct: (input) => call("ownProduct", input) as ReturnType<FitlingCore["ownProduct"]>,
     dayTotals: (input) => call("dayTotals", input) as DayTotals,
