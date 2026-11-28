@@ -22,7 +22,7 @@ public enum WeekMenuPlanner {
     static let proteinShortfallCap = 0.5
     /// Each time a recipe is already on the menu.
     static let usePenalty = 0.35
-    /// The same recipe as the day before, in any meal.
+    /// The same recipe as the day before or after, in any meal.
     static let yesterdayPenalty = 1.0
     /// The same kind (meat or fish) as yesterday in this meal.
     static let sameKindPenalty = 0.15
