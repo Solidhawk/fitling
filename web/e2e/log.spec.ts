@@ -264,19 +264,20 @@ test("recentShowsEachProductOnce", async ({ page }) => {
   await expect(page.getByRole("button", { name: new RegExp(product.name) })).toHaveCount(1);
 });
 
-// Two letters search the user's own products, not the shared ones. Checked once the search is done (review of web phase
-// 2: before, the test passed in the pause before the app searched at all).
+// One letter searches the user's own products, not the shared ones, and asks to type on instead of "Niets gevonden"
+// (UNFORGET A2). Checked once the search is done (review of web phase 2: before, the test passed in the pause before the
+// app searched at all). Shared products come from the function search_products since PR #67.
 test("aShortQueryStaysLocal", async ({ page }) => {
   await start(page);
-  await sharedProduct("ab");
   const shared: string[] = [];
   page.on("request", (request) => {
-    if (/\/rest\/v1\/products\?.*owner_id=is\.null/.test(request.url())) shared.push(request.url());
+    if (/\/rest\/v1\/rpc\/search_products/.test(request.url())) shared.push(request.url());
   });
   const own = page.waitForResponse((response) => /\/rest\/v1\/products\?.*owner_id=not\.is\.null/.test(response.url()));
-  await search(page, "ab");
+  await search(page, "a");
   await own;
-  await expect(page.getByText(nl("log.results.none"))).toBeVisible();
+  await expect(page.getByText(nl("log.results.typeMore"))).toBeVisible();
+  await expect(page.getByText(nl("log.results.none"))).toHaveCount(0);
   await expect(page.getByRole("heading", { name: nl("log.results.online") })).toHaveCount(0);
   expect(shared).toEqual([]);
 });
@@ -295,6 +296,14 @@ test("theOwnProductFormKeepsItsLabels", async ({ page }) => {
     await page.getByTestId(field).fill(value);
     await expect(page.locator('[data-page="addProduct"]').getByText(nl(key), { exact: true })).toBeVisible();
   }
+});
+
+// "ei" and "ui" are foods: two letters search all products (A2).
+test("twoLettersSearchAllProducts", async ({ page }) => {
+  const product = await sharedProduct("Ei");
+  await start(page);
+  await search(page, "ei");
+  await expect(page.getByRole("button", { name: new RegExp(product.name) })).toBeVisible({ timeout: 10_000 });
 });
 
 test("addAnOwnProductAndLogIt", async ({ page }, info) => {

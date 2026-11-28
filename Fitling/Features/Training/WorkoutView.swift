@@ -136,6 +136,10 @@ struct WorkoutView: View {
                 Text(verbatim: records.joined(separator: "\n"))
             }
         }
+        // In the gym the phone lies down between sets: the screen stays on during a workout (UNFORGET A9). On the
+        // navigation stack, so an exercise pushed on top does not let it sleep (review of Fable 5.2 on PR #72).
+        .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
     }
 
     private func setRow(_ set: WorkoutSet, number: Int) -> some View {
@@ -283,6 +287,8 @@ private struct RestTimer: View {
                     .fontWeight(.bold)
             }
             .foregroundStyle(Color.card)
+            // The end of the rest is felt with the phone lying down between sets (UNFORGET A9).
+            .sensoryFeedback(.success, trigger: remaining == 0) { _, done in done }
         }
         .accessibilityIdentifier("workout.rest")
     }

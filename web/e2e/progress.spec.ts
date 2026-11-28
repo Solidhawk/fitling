@@ -118,6 +118,8 @@ test("photosStayOnThisDevice", async ({ page }, info) => {
   });
   await page.getByRole("button", { name: nl("photos.title") }).click();
   await expect(page.getByText(nl("photos.empty"))).toBeVisible();
+  // Not "op deze iPhone ... iCloud": in this browser, which can clear them outside the home screen (UNFORGET A5).
+  await expect(page.getByText(nl("photos.privacy.web"))).toBeVisible();
   await page.getByTestId("photos.picker").setInputFiles({ name: "voortgang.png", mimeType: "image/png", buffer: png() });
   await expect(page.getByTestId("photos.tile")).toHaveCount(1);
   await page.screenshot({ path: `test-results/screens/${info.project.name}-fotos.png` });
