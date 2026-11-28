@@ -18,6 +18,7 @@ struct ShoppingListView: View {
             Section {
                 HStack {
                     TextField("shopping.add.placeholder", text: $newItem)
+                        .accessibilityLabel(Text("shopping.add.placeholder"))
                         .submitLabel(.done)
                         .onSubmit(add)
                         .accessibilityIdentifier("shopping.add.field")
@@ -260,9 +261,11 @@ private struct JoinListSheet: View {
             List {
                 Section {
                     TextField("shopping.join.code", text: $code)
+                        .accessibilityLabel(Text("shopping.join.code"))
                         .textInputAutocapitalization(.characters)
                         .autocorrectionDisabled()
                     TextField("shopping.join.name", text: $name)
+                        .accessibilityLabel(Text("shopping.join.name"))
                 } footer: {
                     Text(viewModel.joinProblem?.messageKey ?? "shopping.join.footer").footerStyle()
                 }

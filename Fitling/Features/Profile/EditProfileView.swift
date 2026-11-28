@@ -103,6 +103,7 @@ struct EditProfileView: View {
     private func numberRow(_ label: LocalizedStringKey, value: Binding<Double?>, unit: String) -> some View {
         HStack {
             TextField(label, value: value, format: .number)
+                .accessibilityLabel(Text(label))
                 .keyboardType(.decimalPad)
             Text(verbatim: unit).foregroundStyle(Color.inkSoft)
         }
@@ -140,10 +141,10 @@ struct EditTargetsView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("profile.targets.kcal", value: $kcal, format: .number).keyboardType(.numberPad)
-                    TextField("profile.targets.protein", value: $protein, format: .number).keyboardType(.numberPad)
-                    TextField("profile.targets.carbs", value: $carbs, format: .number).keyboardType(.numberPad)
-                    TextField("profile.targets.fat", value: $fat, format: .number).keyboardType(.numberPad)
+                    TextField("profile.targets.kcal", value: $kcal, format: .number).keyboardType(.numberPad).accessibilityLabel(Text("profile.targets.kcal"))
+                    TextField("profile.targets.protein", value: $protein, format: .number).keyboardType(.numberPad).accessibilityLabel(Text("profile.targets.protein"))
+                    TextField("profile.targets.carbs", value: $carbs, format: .number).keyboardType(.numberPad).accessibilityLabel(Text("profile.targets.carbs"))
+                    TextField("profile.targets.fat", value: $fat, format: .number).keyboardType(.numberPad).accessibilityLabel(Text("profile.targets.fat"))
                 } footer: {
                     if showsRangeError { Text("profile.targets.outOfRange").foregroundStyle(Color.ink) }
                 }

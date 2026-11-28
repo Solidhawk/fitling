@@ -41,6 +41,7 @@ struct PortionView: View {
                     .pickerStyle(.segmented)
                 }
                 TextField("portion.quantity", value: $viewModel.quantity, format: .number)
+                    .accessibilityLabel(Text("portion.quantity"))
                     .keyboardType(.decimalPad)
                     .font(.title3.weight(.semibold))
                     .monospacedDigit()
@@ -65,6 +66,7 @@ struct PortionView: View {
             if viewModel.needsKcal {
                 Section {
                     TextField(kcalFieldKey, value: $viewModel.kcalOnPackage, format: .number)
+                        .accessibilityLabel(Text(kcalFieldKey))
                         .keyboardType(.decimalPad)
                         .accessibilityIdentifier("portion.kcal")
                 } footer: {

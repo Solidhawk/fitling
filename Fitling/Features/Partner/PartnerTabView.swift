@@ -270,6 +270,7 @@ private struct PartnerEditView: View {
             List {
                 Section {
                     TextField("partner.setup.name", text: $name)
+                        .accessibilityLabel(Text("partner.setup.name"))
                         .textInputAutocapitalization(.words)
                         .onChange(of: name) { _, value in
                             let limited = PartnerSetupViewModel.limited(value)
