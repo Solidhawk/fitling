@@ -413,10 +413,17 @@
     "author": "Renee Comet (Photographer)"
   },
   "edamame": {
-    "file": "Edamame - Massachusetts.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Edamame_-_Massachusetts.jpg",
+    "file": "Shelled edamame beans.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Shelled_edamame_beans.jpg",
     "licence": "CC0",
     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "author": "Daderot"
+    "author": "Fumikas Sagisavas"
+  },
+  "tofu-scramble": {
+    "file": "Tofu Scramble in New Orleans.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tofu_Scramble_in_New_Orleans.jpg",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Bart Everson"
   }
 }
