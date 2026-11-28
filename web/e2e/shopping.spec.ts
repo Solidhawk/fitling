@@ -20,6 +20,29 @@ test("theListShowsWhenTheOffersCannotBeRead", async ({ page }) => {
   await expect(page.getByTestId("shopping.item.Melk")).toBeVisible({ timeout: 15_000 });
 });
 
+// Two people shopping at once see each other's changes while the screen stays on, not only after switching apps
+// (UNFORGET A11).
+test("theListFollowsAnotherDeviceWhileItIsOpen", async ({ page }) => {
+  await page.clock.install();
+  const user = await openShopping(page);
+  await page.getByTestId("shopping.add.field").fill("Melk");
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("shopping.item.Melk")).toBeVisible({ timeout: 15_000 });
+  const { data: member } = await admin.from("shopping_list_members").select("list_id").eq("user_id", user.id).single();
+  const { error } = await admin.from("shopping_items").insert({
+    id: crypto.randomUUID(),
+    list_id: member!.list_id,
+    name: "Kaas",
+    aisle: "other",
+    source: "manual",
+    updated_by: user.id,
+    updated_at: new Date().toISOString(),
+  });
+  expect(error).toBeNull();
+  await page.clock.fastForward("00:30");
+  await expect(page.getByTestId("shopping.item.Kaas")).toBeVisible();
+});
+
 /** Signed in, on the menu tab, before the shopping list is opened. */
 async function beforeShopping(page: Page) {
   const user = await createUser({ profile: true, creature: true });

@@ -51,6 +51,18 @@ import Testing
         #expect(viewModel.email == " a@example.test ")
     }
 
+    /// Signing in after "account exists" fails for another reason, such as the network: that reason is told, not "there
+    /// is an account" (review of Fable 5.2 on PR #70).
+    @Test func aSignInThatFailsForAnotherReasonSaysThatReason() async {
+        let auth = FakeAuthProvider()
+        auth.nextError["signUp"] = .userExists
+        auth.nextError["signIn"] = .network
+        let viewModel = makeViewModel(.signUp, auth: auth)
+        await viewModel.submit()
+        #expect(viewModel.messageKey == "error.network")
+        #expect(viewModel.mode == .signUp)
+    }
+
     @Test func unconfirmedEmailShowsNoErrorBecauseVerificationTakesOver() async {
         let auth = FakeAuthProvider()
         auth.nextError["signIn"] = .emailNotConfirmed
