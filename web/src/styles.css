@@ -1751,6 +1751,14 @@ input.picker[type="date"] {
   gap: var(--space-m);
 }
 
+/* The names of a meal to log again: two lines at most, however long the meal. */
+.again-names {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
 .thumbnail {
   flex: none;
   object-fit: cover;

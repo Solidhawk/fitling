@@ -32,6 +32,17 @@ final class LogFoodViewModel {
     private(set) var isSearchingOnline = false
     private(set) var recent: [Product] = []
     private(set) var favorites: [Product] = []
+    /// The same meal as on an earlier day, to log again with one tap (UNFORGET A7).
+    private(set) var again: MealAgain?
+
+    struct MealAgain {
+        let day: Day
+        let entries: [FoodEntry]
+
+        var kcal: Double {
+            entries.reduce(0) { $0 + $1.kcal }
+        }
+    }
     private(set) var scanOutcome: ScanOutcome?
 
     let diary: FoodDiary
@@ -51,6 +62,13 @@ final class LogFoodViewModel {
     func reloadLists() {
         recent = diary.recentProducts()
         favorites = diary.favoriteProducts()
+        again = diary.mealAgain(meal, before: day).map { MealAgain(day: $0.day, entries: $0.entries) }
+    }
+
+    /// What was eaten then, logged again today.
+    func logAgain() {
+        guard let again else { return }
+        diary.logAgain(again.entries, meal: meal, on: day)
     }
 
     /// Local results at once; online results after them, without the products already shown.
