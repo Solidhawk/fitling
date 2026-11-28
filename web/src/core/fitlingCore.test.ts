@@ -423,6 +423,41 @@ test("the week menu from the same MenuBook as the iPhone (web phase 5)", async (
   expect(core.storedIngredientQuantity({ quantity: 0.004 })).toEqual({});
 });
 
+// Planned servings as people say them, 1¾ and not 1,75 (review of the week menu by Fable 5.2, 2026-11-28).
+test("planned servings come as a fraction", async () => {
+  const core = await loadCore(wasm);
+  const recipe = {
+    id: "00000000-0000-4000-8000-000000000201",
+    title: { nl: "Soep" },
+    servings: 2,
+    cookMinutes: 20,
+    kcalPerServing: 400,
+    proteinGPerServing: 20,
+    carbsGPerServing: 40,
+    fatGPerServing: 10,
+    keepsWell: false,
+    mealSlots: ["lunch"],
+    tags: [],
+    productIDs: [],
+  };
+  const entry = (id: string, day: string, servings: number) => ({ id, plannedOn: day, meal: "lunch", recipeID: recipe.id, servings, isLeftover: false, isPinned: false });
+  const overview = core.menuOverview({
+    menu: {
+      userID: "00000000-0000-4000-8000-0000000000ff",
+      today: "2026-11-18",
+      languages: ["nl"],
+      recipes: [recipe],
+      removedRecipes: [],
+      entries: [entry("00000000-0000-4000-8000-000000000301", "2026-11-18", 1.75), entry("00000000-0000-4000-8000-000000000302", "2026-11-19", 1.3)],
+      settings: { excludedTags: [], mealPrep: false, mealSlots: ["lunch"] },
+      excludedProductIDs: [],
+    },
+  });
+  expect(overview.days[0].entries[0]).toMatchObject({ servings: 1.75, servingsText: "1¾", kcal: 700 });
+  // Not a quarter: the screen shows the number.
+  expect(overview.days[1].entries[0].servingsText).toBeUndefined();
+});
+
 test("the shopping list from the same ShoppingBook as the iPhone (web phase 6)", async () => {
   const core = await loadCore(wasm);
   const overview = core.shoppingOverview({
