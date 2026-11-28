@@ -95,6 +95,7 @@ struct DayView: View {
                         lookup: ProductLookup(context: sync.context, source: food.source),
                         search: food.search
                     ),
+                    sharing: food.sharing,
                     onLogged: {
                         logging = nil
                         Task { await sync.sync() }

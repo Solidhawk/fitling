@@ -50,11 +50,24 @@ struct AddProductView: View {
             }
             .listRowBackground(Color.card)
 
-            Section {
-                SubmitButton(title: "product.add.save", isWorking: false) {
-                    if let product = viewModel.save() { onSaved(product) }
+            if viewModel.canShare {
+                Section {
+                    Toggle("product.add.share", isOn: $viewModel.shares)
+                        .tint(Color.ink)
+                        .accessibilityIdentifier("product.add.share")
+                } footer: {
+                    Text(shareFooter).footerStyle()
                 }
-                .disabled(!viewModel.canSave)
+                .listRowBackground(Color.card)
+            }
+
+            Section {
+                SubmitButton(title: "product.add.save", isWorking: viewModel.isSaving) {
+                    Task {
+                        if let product = await viewModel.save() { onSaved(product) }
+                    }
+                }
+                .disabled(!viewModel.canSave || viewModel.isSaving)
                 .accessibilityIdentifier("product.add.save")
                 .buttonRow()
             } footer: {
@@ -125,6 +138,16 @@ struct AddProductView: View {
         case .check: "product.label.check"
         case .nothing: "product.label.none"
         case .unreadable: "product.label.unreadable"
+        }
+    }
+
+    /// What sharing means, or why the last share did not work.
+    private var shareFooter: LocalizedStringResource {
+        switch viewModel.shareFailure {
+        case nil: "product.add.share.footer"
+        case .network: "error.network"
+        case .rateLimited: "product.share.rateLimited"
+        case .rejected: "product.share.failed"
         }
     }
 

@@ -14,6 +14,11 @@ final class PortionViewModel {
     /// Only used while the product has no kcal.
     var kcalOnPackage: Double?
 
+    /// A shared row from a user was never checked by us: compare it with the package (ARCHITECTURE §5, step 3).
+    var asksToCheckValues: Bool {
+        product.source == "user" && product.ownerID == nil
+    }
+
     private let diary: FoodDiary
     private let meal: MealSlot
     private let day: Day

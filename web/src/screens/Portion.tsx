@@ -130,7 +130,8 @@ export function Portion({
         }
       />
       <List>
-        <ListSection>
+        {/* A shared row from a user was never checked by us: compare it with the package (ARCHITECTURE §5, step 3). */}
+        <ListSection footer={product.source === "user" && product.ownerID === null ? t("portion.shared.check") : undefined}>
           <ListRow>
             <span className="product-header">
               <ProductThumbnail imageURL={product.imageURL} name={name} size={64} />

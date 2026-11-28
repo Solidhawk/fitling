@@ -24,6 +24,10 @@ struct PortionView: View {
                         }
                     }
                 }
+            } footer: {
+                if viewModel.asksToCheckValues {
+                    Text("portion.shared.check").footerStyle()
+                }
             }
             .listRowBackground(Color.card)
 

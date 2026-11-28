@@ -31,15 +31,22 @@ final class AddProductViewModel {
 
     private(set) var labelNote: LabelNote?
     private(set) var isReadingLabel = false
+    /// Share with everyone for the barcode (UNFORGET S14). Off unless the user turns it on: privacy is the default.
+    var shares = false
+    /// Why the last share did not work; the form stays open with it.
+    private(set) var shareFailure: ShareFailure?
+    private(set) var isSaving = false
     /// What the last photo put in the form. A next photo may replace those values while the user leaves them as they
     /// are; what the user typed or changed stays.
     private var fromLabel = NutritionLabel()
 
     private let diary: FoodDiary
+    private let sharing: any ProductSharing
 
-    init(diary: FoodDiary, gtin: String?) {
+    init(diary: FoodDiary, gtin: String?, sharing: any ProductSharing) {
         self.diary = diary
         self.gtin = gtin ?? ""
+        self.sharing = sharing
     }
 
     private var draft: OwnProductDraft {
@@ -112,10 +119,28 @@ final class AddProductViewModel {
         fields != nil
     }
 
-    func save() -> Product? {
+    /// Only a product with a barcode can be shared: the barcode is what others find it by.
+    var canShare: Bool {
+        fields?.gtin != nil
+    }
+
+    /// Shares first when asked, and saves the private copy only when that worked: a share that fails leaves nothing
+    /// half done, and the form stays open to try again or to switch sharing off.
+    func save() async -> Product? {
         guard let fields else { return nil }
         // Stored under the user's own language; other languages fall back to it (`LocalizedText`).
         let language = Locale.preferredLanguages.first.map { String($0.prefix { $0 != "-" && $0 != "_" }) } ?? "nl"
+        if shares, fields.gtin != nil {
+            isSaving = true
+            defer { isSaving = false }
+            shareFailure = nil
+            do {
+                try await sharing.share(fields, language: language)
+            } catch {
+                shareFailure = (error as? ShareFailure) ?? .rejected
+                return nil
+            }
+        }
         let product = Product(
             id: UUID(), ownerID: diary.userID, source: "user", name: LocalizedText([language: fields.name]),
             quantityUnit: fields.quantityUnit, updatedAt: diary.now()

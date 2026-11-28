@@ -1,4 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import { FunctionsFetchError, FunctionsHttpError, type SupabaseClient } from "@supabase/supabase-js";
 import type { FitlingCore, OwnProductFields } from "../core/fitlingCore";
 import { failure } from "./failure";
 import { noNetwork } from "./offline";
@@ -155,6 +155,32 @@ export async function addOwnProduct(client: SupabaseClient, userID: string, fiel
   const { error } = await client.from("products").insert(row);
   if (error) throw failure(error);
   return productFromRow(row);
+}
+
+/**
+ * Shares a product the user typed in with everyone, for its barcode (UNFORGET S14, ProductSharing.swift): the Edge
+ * Function submit-product, with only the fields it reads. Throws an Error whose message is the text key to show.
+ */
+export async function shareProduct(client: SupabaseClient, fields: OwnProductFields, language: string): Promise<void> {
+  const body = {
+    gtin: fields.gtin,
+    name: fields.name,
+    brand: fields.brand,
+    language,
+    quantityUnit: fields.quantityUnit,
+    servingSize: fields.servingSize,
+    kcal: fields.kcal100,
+    protein: fields.protein100,
+    carbs: fields.carbs100,
+    fat: fields.fat100,
+  };
+  // Without the fields that have no value, as the iPhone sends it.
+  const sent = Object.fromEntries(Object.entries(body).filter(([, value]) => value !== undefined));
+  const { error } = await client.functions.invoke("submit-product", { body: sent });
+  if (!error) return;
+  if (error instanceof FunctionsHttpError && (error.context as Response).status === 429) throw new Error("product.share.rateLimited");
+  if (error instanceof FunctionsFetchError || noNetwork()) throw new Error("error.network");
+  throw new Error("product.share.failed");
 }
 
 /** The row of the user's own copy of a product: every value of the package, with the kcal the user read on it. */
