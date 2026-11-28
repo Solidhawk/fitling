@@ -4,6 +4,7 @@ import { failure } from "./failure";
 import { keep, kept, keptAnswer, rowsBetween, send } from "./offline";
 import { allRows, type Keyset } from "./pages";
 import { type Product, productName, productsByID } from "./products";
+import { addDays } from "../day";
 
 export type Meal = "breakfast" | "lunch" | "dinner" | "snack";
 export const meals: Meal[] = ["breakfast", "lunch", "dinner", "snack"];
@@ -14,6 +15,7 @@ export interface FoodEntry {
   consumedOn: IsoDay;
   meal: Meal;
   productID?: string;
+  recipeID?: string;
   name: string;
   quantity: number;
   quantityUnit: QuantityUnit;
@@ -37,6 +39,7 @@ function entryFromRow(row: Row): FoodEntry {
     consumedOn: row.consumed_on as string,
     meal: row.meal as Meal,
     productID: (row.product_id as string | null) ?? undefined,
+    recipeID: (row.recipe_id as string | null) ?? undefined,
     name: row.name as string,
     quantity: Number(row.quantity),
     quantityUnit: row.quantity_unit as QuantityUnit,
@@ -86,6 +89,45 @@ export async function entriesBetween(client: SupabaseClient, first: IsoDay, last
       )) as KeptRow[],
   );
   return inOrder(rows);
+}
+
+/**
+ * The meal to log again (LogFoodViewModel.again, UNFORGET A7): the latest day within a week before `day` that had it,
+ * with what was eaten then, in the order it was logged.
+ */
+export async function mealAgain(client: SupabaseClient, core: FitlingCore, meal: Meal, day: IsoDay): Promise<{ day: IsoDay; entries: FoodEntry[] } | undefined> {
+  // The week FoodLog.againDays looks back over.
+  const entries = await entriesBetween(client, addDays(day, -7), addDays(day, -1));
+  const found = core.againDay({ meal, day, logged: entries.map((entry) => ({ day: entry.consumedOn, meal: entry.meal })) }).day;
+  if (!found) return undefined;
+  return { day: found, entries: entries.filter((entry) => entry.consumedOn === found && entry.meal === meal) };
+}
+
+/**
+ * Logs what was eaten then once more, as it was then (FoodDiary.logAgain): the same names and values, also when a
+ * product changed since, in the same order. Without a connection it waits, as a log does.
+ */
+export async function logAgain(client: SupabaseClient, userID: string, entries: FoodEntry[], meal: Meal, day: IsoDay, now: Date): Promise<void> {
+  for (const [index, entry] of entries.entries()) {
+    const row = {
+      id: crypto.randomUUID(),
+      user_id: userID,
+      consumed_on: day,
+      meal,
+      product_id: entry.productID ?? null,
+      recipe_id: entry.recipeID ?? null,
+      name: entry.name,
+      quantity: entry.quantity,
+      quantity_unit: entry.quantityUnit,
+      kcal: entry.kcal,
+      protein_g: entry.proteinG ?? null,
+      carbs_g: entry.carbsG ?? null,
+      fat_g: entry.fatG ?? null,
+      // A millisecond apart, so the day lists them in the order they were logged then.
+      updated_at: new Date(now.getTime() + index).toISOString(),
+    };
+    await send(client, { table: "food_entries", kind: "insert", row });
+  }
 }
 
 /** Days with a finished workout from `first` through `last`. */

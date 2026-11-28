@@ -32,6 +32,27 @@ struct LogFoodView: View {
         NavigationStack(path: $path) {
             List {
                 if viewModel.query.isEmpty {
+                    if let again = viewModel.again {
+                        Section {
+                            Button {
+                                viewModel.logAgain()
+                                onLogged()
+                            } label: {
+                                Label {
+                                    VStack(alignment: .leading, spacing: Spacing.xs) {
+                                        Text(againTitle(again.day))
+                                        Text(verbatim: "\(again.entries.map(\.name).joined(separator: ", ")) · \(kcalText(again.kcal))")
+                                            .font(.footnote)
+                                            .foregroundStyle(Color.inkSoft)
+                                    }
+                                } icon: {
+                                    Image(systemName: "arrow.clockwise")
+                                }
+                            }
+                            .accessibilityIdentifier("log.again")
+                        }
+                        .listRowBackground(Color.card)
+                    }
                     Section {
                         Button {
                             scanning = true
@@ -172,6 +193,16 @@ struct LogFoodView: View {
             }
             .listRowBackground(Color.card)
         }
+    }
+
+    /// "Hetzelfde als gisteren", or the weekday of an earlier day (UNFORGET A7).
+    private func againTitle(_ day: Day) -> String {
+        if day == viewModel.day.adding(-1) { return String(localized: "log.again.yesterday") }
+        return String(localized: "log.again.day \(day.startDate.formatted(.dateTime.weekday(.wide)))")
+    }
+
+    private func kcalText(_ kcal: Double) -> String {
+        Measurement(value: kcal.rounded(), unit: UnitEnergy.kilocalories).formatted(.measurement(width: .abbreviated, usage: .asProvided))
     }
 }
 

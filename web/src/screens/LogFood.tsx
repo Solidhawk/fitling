@@ -1,12 +1,14 @@
-import { ScanBarcode, Search, SquarePen } from "lucide-react";
+import { Repeat, ScanBarcode, Search, SquarePen } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { FitlingCore } from "../core/fitlingCore";
-import { favoriteProducts, type Meal, recentProducts } from "../data/diary";
+import type { FitlingCore, IsoDay } from "../core/fitlingCore";
+import { favoriteProducts, type FoodEntry, logAgain, type Meal, mealAgain, recentProducts } from "../data/diary";
 import { lookUp } from "../data/lookup";
 import { onlineSearchMinimum, type Product, productName, searchProducts } from "../data/products";
 import { supabase } from "../data/supabase";
 import { useHistoryStack } from "../historyStack";
-import { t } from "../i18n";
+import { addDays } from "../day";
+import { kcal } from "../format";
+import { language, t } from "../i18n";
 import { Alert } from "../ui/Alert";
 import { useDialogFocus } from "../ui/dialogFocus";
 import { List, ListRow, ListSection } from "../ui/List";
@@ -30,6 +32,9 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
   const [query, setQuery] = useState("");
   const [recent, setRecent] = useState<Product[]>([]);
   const [favorites, setFavorites] = useState<Product[]>([]);
+  /** The same meal as on an earlier day, to log again with one tap (UNFORGET A7). */
+  const [again, setAgain] = useState<{ day: IsoDay; entries: FoodEntry[] }>();
+  const [logging, setLogging] = useState(false);
   // Both lists were read: "Nog niets gelogd" is then true when both are empty.
   const [listsRead, setListsRead] = useState(false);
   const [results, setResults] = useState<{ own: Product[]; online: Product[] }>({ own: [], online: [] });
@@ -81,6 +86,36 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
       (error: unknown) => setFailed(error instanceof Error ? error.message : "error.server"),
     );
   }, [core]);
+
+  // Nothing to offer when it cannot be read: the rest of the sheet works without it.
+  useEffect(() => {
+    let current = true;
+    mealAgain(supabase, core, meal, day).then(
+      (found) => current && setAgain(found),
+      () => undefined,
+    );
+    return () => {
+      current = false;
+    };
+  }, [core, meal, day]);
+
+  async function repeat() {
+    if (!again || logging) return;
+    setLogging(true);
+    try {
+      await logAgain(supabase, userID, again.entries, meal, day, new Date());
+      close();
+    } catch (error) {
+      setFailed(error instanceof Error ? error.message : "error.server");
+      setLogging(false);
+    }
+  }
+
+  const againTitle =
+    again &&
+    (again.day === addDays(day, -1)
+      ? t("log.again.yesterday")
+      : t("log.again.day %@", new Intl.DateTimeFormat(language(), { weekday: "long" }).format(new Date(`${again.day}T12:00:00`))));
 
   // Waits for a pause in typing, so every keystroke does not search online; an answer to an older term is dropped.
   useEffect(() => {
@@ -200,6 +235,21 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
           <List>
             {query.trim() === "" ? (
               <>
+                {again && againTitle && (
+                  <ListSection>
+                    <ListRow onClick={() => void repeat()} disabled={logging}>
+                      <span className="product-row">
+                        <Repeat aria-hidden="true" size={20} strokeWidth={2.2} />
+                        <span className="entry-text">
+                          <span>{againTitle}</span>
+                          <span className="footnote secondary">
+                            {again.entries.map((entry) => entry.name).join(", ")} · {kcal(again.entries.reduce((total, entry) => total + entry.kcal, 0))}
+                          </span>
+                        </span>
+                      </span>
+                    </ListRow>
+                  </ListSection>
+                )}
                 <ListSection>
                   <ListRow onClick={() => setScanning(true)}>
                     <span className="inline-action" data-testid="log.scan">

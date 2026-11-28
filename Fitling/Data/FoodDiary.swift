@@ -58,6 +58,45 @@ struct FoodDiary {
         return entry
     }
 
+    /// The meal to log again (UNFORGET A7): the latest day within a week before `day` that had it, with what was eaten
+    /// then, in the order it was logged.
+    func mealAgain(_ meal: MealSlot, before day: Day) -> (day: Day, entries: [FoodEntry])? {
+        let days = (1...FoodLog.againDays).map { day.adding(-$0).isoString }
+        let descriptor = FetchDescriptor<FoodEntry>(
+            predicate: #Predicate<FoodEntry> { days.contains($0.consumedOn) && $0.deletedAt == nil },
+            sortBy: [SortDescriptor(\.updatedAt)]
+        )
+        let entries = (try? context.fetch(descriptor)) ?? []
+        let logged = entries.compactMap { entry in
+            Day(isoString: entry.consumedOn).map { (day: $0, meal: MealSlot(rawValue: entry.meal) ?? .snack) }
+        }
+        guard let found = FoodLog.againDay(for: meal, before: day, logged: logged) else { return nil }
+        return (found, entries.filter { $0.consumedOn == found.isoString && $0.meal == meal.rawValue })
+    }
+
+    /// Logs what was eaten then once more, as it was then: the same names and values, also when a product changed
+    /// since, in the same order (UNFORGET A7).
+    @discardableResult
+    func logAgain(_ entries: [FoodEntry], meal: MealSlot, on day: Day) -> [FoodEntry] {
+        let moment = now()
+        let copies = entries.enumerated().map { index, entry in
+            // A millisecond apart, so the day lists them in the order they were logged then.
+            let copy = FoodEntry(
+                id: UUID(), userID: userID, consumedOn: day, meal: meal, name: entry.name, quantity: entry.quantity,
+                quantityUnit: entry.quantityUnit, kcal: entry.kcal, updatedAt: moment.addingTimeInterval(Double(index) / 1000)
+            )
+            copy.productID = entry.productID
+            copy.recipeID = entry.recipeID
+            copy.proteinG = entry.proteinG
+            copy.carbsG = entry.carbsG
+            copy.fatG = entry.fatG
+            context.insert(copy)
+            return copy
+        }
+        try? context.save()
+        return copies
+    }
+
     /// A deletion is a marker until the server has it; then the sync removes the row.
     func delete(_ entry: FoodEntry) {
         entry.deletedAt = now()

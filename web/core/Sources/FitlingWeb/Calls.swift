@@ -27,6 +27,7 @@ public func handle(_ request: Data) -> Data {
         case "recentProducts": return try encode(recentProducts(try input(request)))
         case "portion": return try encode(portion(try input(request)))
         case "logEntry": return try encode(logEntry(try input(request)))
+        case "againDay": return try encode(againDay(try input(request)))
         case "ownProduct": return try encode(ownProduct(try input(request)))
         case "dayTotals": return try encode(dayTotals(try input(request)))
         case "partnerSnapshot": return try encode(partnerSnapshot(try input(request)))
