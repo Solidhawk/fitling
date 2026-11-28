@@ -73,6 +73,8 @@ export function Workout({
     let gone = false;
     const take = async () => {
       if (gone || document.visibilityState !== "visible" || !("wakeLock" in navigator)) return;
+      // One lock at a time: a second request while the first is held would leave the first unreleased.
+      if (lock && !lock.released) return;
       try {
         lock = await navigator.wakeLock.request("screen");
       } catch {

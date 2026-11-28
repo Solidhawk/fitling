@@ -88,9 +88,6 @@ struct WorkoutView: View {
             }
             .navigationTitle(viewModel.title.map { Text(verbatim: $0.text(preferring: languages)) } ?? Text("training.session.free"))
             .navigationBarTitleDisplayMode(.inline)
-            // In the gym the phone lies down between sets: the screen stays on during a workout (UNFORGET A9).
-            .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
-            .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Menu {
@@ -139,6 +136,10 @@ struct WorkoutView: View {
                 Text(verbatim: records.joined(separator: "\n"))
             }
         }
+        // In the gym the phone lies down between sets: the screen stays on during a workout (UNFORGET A9). On the
+        // navigation stack, so an exercise pushed on top does not let it sleep (review of Fable 5.2 on PR #72).
+        .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
+        .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
     }
 
     private func setRow(_ set: WorkoutSet, number: Int) -> some View {
