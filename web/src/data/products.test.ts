@@ -1,7 +1,7 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import { FunctionsFetchError, FunctionsHttpError, type SupabaseClient } from "@supabase/supabase-js";
 import { expect, test, vi } from "vitest";
-import type { FitlingCore } from "../core/fitlingCore";
-import { ownCopyRow, productFromRow, productsByID, searchProducts } from "./products";
+import type { FitlingCore, OwnProductFields } from "../core/fitlingCore";
+import { ownCopyRow, productFromRow, productsByID, searchProducts, shareProduct } from "./products";
 
 // FoodDiary.ownCopy: every value of the package comes along, only the kcal are the user's.
 test("anOwnCopyKeepsEveryNutrient", () => {
@@ -141,4 +141,44 @@ test("aFailedSearchKeepsWhatWasFound", async () => {
   const withoutOwn = await searchProducts(failing("own"), core, "appel", known);
   expect(withoutOwn.own.map((product) => product.id)).toEqual(["known"]);
   expect(withoutOwn.failed).toBe("error.server");
+});
+
+const appeltaart: OwnProductFields = {
+  name: "Oma's appeltaart",
+  brand: "Bakkerij Jansen",
+  gtin: "8712100849084",
+  quantityUnit: "g",
+  servingSize: 120,
+  kcal100: 280.4,
+  protein100: 3.2,
+  carbs100: 38,
+  searchName: "oma's appeltaart bakkerij jansen",
+};
+
+// Shared with everyone for its barcode (UNFORGET S14): only the fields submit-product reads (its handler.ts).
+test("sharingSendsTheFieldsSubmitProductReads", async () => {
+  const sent: unknown[] = [];
+  const client = {
+    functions: {
+      invoke: async (name: string, options: { body: unknown }) => {
+        sent.push([name, options.body]);
+        return { data: { productID: "p1", created: true }, error: null };
+      },
+    },
+  } as unknown as SupabaseClient;
+  await shareProduct(client, appeltaart, "nl");
+  expect(sent).toEqual([
+    [
+      "submit-product",
+      { gtin: "8712100849084", name: "Oma's appeltaart", brand: "Bakkerij Jansen", language: "nl", quantityUnit: "g", servingSize: 120, kcal: 280.4, protein: 3.2, carbs: 38 },
+    ],
+  ]);
+});
+
+// The form says why a share did not work, so the user can try again or switch sharing off.
+test("aShareThatFailsSaysWhy", async () => {
+  const failing = (error: unknown) => ({ functions: { invoke: async () => ({ data: null, error }) } }) as unknown as SupabaseClient;
+  await expect(shareProduct(failing(new FunctionsHttpError(new Response(null, { status: 429 }))), appeltaart, "nl")).rejects.toThrow("product.share.rateLimited");
+  await expect(shareProduct(failing(new FunctionsFetchError(new TypeError("offline"))), appeltaart, "nl")).rejects.toThrow("product.share.offline");
+  await expect(shareProduct(failing(new FunctionsHttpError(new Response(null, { status: 500 }))), appeltaart, "nl")).rejects.toThrow("product.share.failed");
 });

@@ -7970,6 +7970,138 @@
         }
       }
     },
+    "product.add.share": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delen met iedereen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share with everyone"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit allen teilen"
+          }
+        }
+      }
+    },
+    "product.add.share.footer": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie deze barcode scant, vindt dan jouw product. Alleen de naam, het merk en de voedingswaarden gaan mee; niemand ziet dat het van jou komt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anyone who scans this barcode then finds your product. Only the name, the brand and the nutrition values go along; nobody sees that it comes from you."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wer diesen Barcode scannt, findet dann dein Produkt. Nur Name, Marke und Nährwerte werden geteilt; niemand sieht, dass es von dir kommt."
+          }
+        }
+      }
+    },
+    "product.share.failed": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delen lukte niet. Probeer het opnieuw, of zet delen uit om het product alleen voor jezelf te bewaren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sharing didn’t work. Try again, or turn sharing off to keep the product just for yourself."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Teilen hat nicht geklappt. Versuche es noch einmal, oder schalte das Teilen aus, um das Produkt nur für dich zu speichern."
+          }
+        }
+      }
+    },
+    "product.share.offline": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen verbinding om te delen. Zet delen uit om het product nu alleen voor jezelf te bewaren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No connection to share. Turn sharing off to keep the product just for yourself now."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Verbindung zum Teilen. Schalte das Teilen aus, um das Produkt jetzt nur für dich zu speichern."
+          }
+        }
+      }
+    },
+    "product.share.rateLimited": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je hebt dit uur al veel producten gedeeld. Probeer het later opnieuw, of zet delen uit."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You’ve shared a lot of products this hour. Try again later, or turn sharing off."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast in dieser Stunde schon viele Produkte geteilt. Versuche es später noch einmal, oder schalte das Teilen aus."
+          }
+        }
+      }
+    },
+    "portion.shared.check": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gedeeld door een gebruiker van Fitling. Controleer de waarden met de verpakking."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shared by a Fitling user. Check the values against the package."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von einer Person bei Fitling geteilt. Prüfe die Werte mit der Verpackung."
+          }
+        }
+      }
+    },
     "product.add.title": {
       "localizations": {
         "nl": {

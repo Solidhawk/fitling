@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FitlingCore } from "../core/fitlingCore";
-import { addOwnProduct, type Product } from "../data/products";
+import { addOwnProduct, type Product, shareProduct } from "../data/products";
 import { supabase } from "../data/supabase";
 import { parseNumber } from "../format";
 import { language, t } from "../i18n";
@@ -36,6 +36,8 @@ export function AddProduct({
   const [isMillilitre, setIsMillilitre] = useState(false);
   const [numbers, setNumbers] = useState<Record<Field, string>>({ kcal: "", protein: "", carbs: "", fat: "", servingSize: "" });
   const [saving, setSaving] = useState(false);
+  // Off unless the user turns it on: privacy is the default (UNFORGET S14).
+  const [shares, setShares] = useState(false);
   const [failed, setFailed] = useState<string>();
 
   const { fields } = core.ownProduct({
@@ -50,11 +52,21 @@ export function AddProduct({
     servingSize: parseNumber(numbers.servingSize),
   });
 
+  // Without a barcode there is nothing to share it under: the switch goes off, so another barcode does not come back
+  // already shared (review of Fable 5.2 on PR #69).
+  const canShare = fields?.gtin !== undefined;
+  useEffect(() => {
+    if (!canShare) setShares(false);
+  }, [canShare]);
+
   async function save() {
     if (!fields) return;
     setSaving(true);
     setFailed(undefined);
     try {
+      // Shared first, and the own copy only when that worked: a share that fails leaves nothing half done, and the
+      // form stays open to try again or to switch sharing off (AddProductViewModel.save).
+      if (shares && fields.gtin) await shareProduct(supabase, fields, language());
       onSaved(await addOwnProduct(supabase, userID, fields, language(), new Date()));
     } catch (error) {
       setFailed(error instanceof Error ? error.message : "error.server");
@@ -116,7 +128,29 @@ export function AddProduct({
           {numberRow("fat", "product.add.fat", "product.add.fat")}
         </ListSection>
         <ListSection footer={t("product.add.serving.footer")}>{numberRow("servingSize", "product.add.serving", "product.add.serving")}</ListSection>
-        <ListSection footer={failed ? <span className="message">{t(failed)}</span> : t("product.add.rules")}>
+        {/* Only with a barcode: that is what others find it by. */}
+        {fields?.gtin && (
+          <ListSection footer={t("product.add.share.footer")}>
+            <ListRow>
+              <label className="toggle-row">
+                <span>{t("product.add.share")}</span>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  className="switch"
+                  data-testid="product.add.share"
+                  checked={shares}
+                  onChange={(event) => {
+                    setShares(event.target.checked);
+                    // Switched off, the product is saved for the user alone: a reason for a failed share no longer applies.
+                    if (!event.target.checked) setFailed(undefined);
+                  }}
+                />
+              </label>
+            </ListRow>
+          </ListSection>
+        )}
+        <ListSection footer={failed ? <span className="message" role="alert">{t(failed)}</span> : t("product.add.rules")}>
           <div className="button-row">
             <PrimaryButton disabled={!fields || saving} data-testid="product.add.save" onClick={() => void save()}>
               {t("product.add.save")}

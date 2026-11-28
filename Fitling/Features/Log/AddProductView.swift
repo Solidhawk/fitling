@@ -50,11 +50,29 @@ struct AddProductView: View {
             }
             .listRowBackground(Color.card)
 
-            Section {
-                SubmitButton(title: "product.add.save", isWorking: false) {
-                    if let product = viewModel.save() { onSaved(product) }
+            if viewModel.canShare {
+                Section {
+                    Toggle("product.add.share", isOn: $viewModel.shares)
+                        .tint(Color.ink)
+                        .accessibilityIdentifier("product.add.share")
+                } footer: {
+                    Text(shareFooter).footerStyle()
                 }
-                .disabled(!viewModel.canSave)
+                .listRowBackground(Color.card)
+            }
+
+            Section {
+                SubmitButton(title: "product.add.save", isWorking: viewModel.isSaving) {
+                    Task {
+                        if let product = await viewModel.save() {
+                            onSaved(product)
+                        } else if let key = viewModel.shareFailureKey {
+                            // Read out: focus stays on Save, and the reason is in a footer further up.
+                            AccessibilityNotification.Announcement(String(localized: String.LocalizationValue(key))).post()
+                        }
+                    }
+                }
+                .disabled(!viewModel.canSave || viewModel.isSaving)
                 .accessibilityIdentifier("product.add.save")
                 .buttonRow()
             } footer: {
@@ -126,6 +144,11 @@ struct AddProductView: View {
         case .nothing: "product.label.none"
         case .unreadable: "product.label.unreadable"
         }
+    }
+
+    /// What sharing means, or why the last share did not work.
+    private var shareFooter: LocalizedStringResource {
+        LocalizedStringResource(String.LocalizationValue(viewModel.shareFailureKey ?? "product.add.share.footer"))
     }
 
     private var cameraRefused: Bool {

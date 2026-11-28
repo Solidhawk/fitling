@@ -6,6 +6,7 @@ import FitlingCore
 struct FoodServices {
     let source: any ProductSource
     let search: any ProductSearching
+    let sharing: any ProductSharing
 }
 
 struct LogFoodView: View {
@@ -14,14 +15,16 @@ struct LogFoodView: View {
     @State private var scanning = false
     @Environment(\.dismiss) private var dismiss
     private let onLogged: () -> Void
+    private let sharing: any ProductSharing
 
     enum LogStep: Hashable {
         case portion(UUID)
         case addProduct(gtin: String?)
     }
 
-    init(viewModel: LogFoodViewModel, onLogged: @escaping () -> Void) {
+    init(viewModel: LogFoodViewModel, sharing: any ProductSharing, onLogged: @escaping () -> Void) {
         _viewModel = State(initialValue: viewModel)
+        self.sharing = sharing
         self.onLogged = onLogged
     }
 
@@ -92,7 +95,7 @@ struct LogFoodView: View {
                         )
                     }
                 case let .addProduct(gtin):
-                    AddProductView(viewModel: AddProductViewModel(diary: viewModel.diary, gtin: gtin)) { product in
+                    AddProductView(viewModel: AddProductViewModel(diary: viewModel.diary, gtin: gtin, sharing: sharing)) { product in
                         path.removeLast()
                         path.append(.portion(product.id))
                     }
