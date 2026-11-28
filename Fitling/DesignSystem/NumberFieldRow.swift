@@ -29,6 +29,9 @@ struct NumberFieldRow: View {
                     .multilineTextAlignment(stacked ? .leading : .trailing)
                     .monospacedDigit()
                     .frame(maxWidth: stacked ? .infinity : fieldWidth)
+                    // The title of a TextField is only its placeholder: without one the field would have no name for
+                    // VoiceOver (CI run 46161419704).
+                    .accessibilityLabel(Text(label))
                     .accessibilityIdentifier(identifier)
                 if let unit {
                     Text(verbatim: unit).foregroundStyle(Color.inkSoft)
