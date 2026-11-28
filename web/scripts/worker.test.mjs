@@ -88,13 +88,26 @@ function worker({ files = ["./", "assets/index-new.js"], earlier = {}, media = "
 }
 
 test("installKeepsFreshCopiesOfThisBuild", async () => {
-  const sw = worker();
+  const sw = worker({ files: ["./", "assets/index-new.js", "fitling-core.wasm.gz?v=abc"] });
   await sw.fire("install");
-  // Past the browser's own cache: a page from before a deploy would otherwise be kept as this build's page.
+  // The page past the browser's own cache: one from before a deploy would otherwise be kept as this build's page. A
+  // file with its version in its address may come from that cache: the page has just downloaded it (UNFORGET A14).
   expect(sw.fetched).toEqual([
     { url: scope, cache: "reload" },
-    { url: `${scope}assets/index-new.js`, cache: "reload" },
+    { url: `${scope}assets/index-new.js`, cache: "force-cache" },
+    { url: `${scope}fitling-core.wasm.gz?v=abc`, cache: "force-cache" },
   ]);
+});
+
+// The rules of a new build that did not change them are on the device already: taken over from the build before,
+// not downloaded again (4 MB, review of Fable 5.2 on PR #74).
+test("anUnchangedVersionedFileComesFromTheBuildBefore", async () => {
+  const files = ["./", "assets/index-new.js", "fitling-core.wasm.gz?v=abc"];
+  const sw = worker({ files, earlier: { "fitling-shell-old": ["fitling-core.wasm.gz?v=abc"] } });
+  await sw.fire("install");
+  expect(sw.fetched.map((request) => request.url)).toEqual([scope, `${scope}assets/index-new.js`]);
+  const [, shell] = [...sw.stores].find(([name]) => name.startsWith("fitling-shell-") && name !== "fitling-shell-old");
+  expect(shell.get(`${scope}fitling-core.wasm.gz?v=abc`)).toBe("fitling-shell-old fitling-core.wasm.gz?v=abc");
 });
 
 test("thePageComesFreshFromTheServerAndFromTheDeviceWithoutIt", async () => {

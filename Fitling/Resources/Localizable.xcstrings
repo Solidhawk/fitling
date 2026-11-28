@@ -14584,6 +14584,50 @@
           }
         }
       }
+    },
+    "app.loadingRules": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitling wordt klaargezet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting Fitling ready"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitling wird vorbereitet"
+          }
+        }
+      }
+    },
+    "app.loadingRules.once": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen de eerste keer. Daarna start Fitling meteen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the first time. After that, Fitling starts right away."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur beim ersten Mal. Danach startet Fitling sofort."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
