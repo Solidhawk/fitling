@@ -83,10 +83,12 @@ import Testing
         let other = dinner(30)
         let all = recipes.filter { !$0.mealSlots.contains("dinner") } + [best, other, dinner(31)]
         let week = [entry(2, "dinner", other), entry(3, "dinner", best)]
-        let change = book(all, week).renew(today.adding(2), seed: 4, targets: targets)
-        let dinners = change.added.filter { $0.slot == .dinner }
-        #expect(dinners.count == 1)
-        #expect(dinners.first?.recipeID != best.id)
+        for seed in 1...10 {
+            let change = book(all, week).renew(today.adding(2), seed: UInt64(seed), targets: targets)
+            let dinners = change.added.filter { $0.slot == .dinner }
+            #expect(dinners.count == 1)
+            #expect(dinners.first?.recipeID != best.id, "seed \(seed)")
+        }
     }
 
     @Test func aMenuCoversTheChosenDaysOnly() {
