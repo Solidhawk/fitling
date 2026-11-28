@@ -3102,6 +3102,94 @@
         }
       }
     },
+    "log.results.typeMore": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typ nog een letter om alle producten te doorzoeken."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type one more letter to search all products."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe noch einen Buchstaben, um alle Produkte zu durchsuchen."
+          }
+        }
+      }
+    },
+    "scan.manual.invalid": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit is geen geldige barcode. Kijk de cijfers nog eens na."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That’s not a valid barcode. Check the digits."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das ist kein gültiger Barcode. Prüfe die Ziffern noch einmal."
+          }
+        }
+      }
+    },
+    "scan.lookingUp": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Product opzoeken…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking up the product…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Produkt wird gesucht…"
+          }
+        }
+      }
+    },
+    "photos.privacy.web": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je foto's staan alleen in deze browser, niet op onze server. Zet Fitling op je beginscherm: anders kan de browser ze wissen als je de app een tijd niet opent."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your photos are only in this browser, not on our server. Add Fitling to your home screen: otherwise the browser may clear them when you haven’t opened the app for a while."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Fotos sind nur in diesem Browser, nicht auf unserem Server. Lege Fitling auf deinen Home-Bildschirm: sonst kann der Browser sie löschen, wenn du die App eine Weile nicht öffnest."
+          }
+        }
+      }
+    },
     "log.results.none": {
       "localizations": {
         "nl": {

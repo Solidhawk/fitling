@@ -12,6 +12,7 @@ import { addDays, today } from "../day";
 import { decimal, kcal, millilitres } from "../format";
 import { language, t } from "../i18n";
 import { Alert } from "../ui/Alert";
+import { SecondaryButton } from "../ui/Buttons";
 import { DayCard } from "../ui/DayCard";
 import { List, ListRow, ListSection } from "../ui/List";
 import { SwipeRow } from "../ui/SwipeRow";
@@ -104,6 +105,7 @@ export function Day({ userID, advance }: { userID: string; advance: Advance }) {
   function show(next: string) {
     followsToday.current = next >= today();
     setShown(undefined);
+    setFailed(undefined);
     setDay(next);
   }
 
@@ -174,7 +176,20 @@ export function Day({ userID, advance }: { userID: string; advance: Advance }) {
         </button>
       </div>
       <h1 className="large-title">{title(day)}</h1>
-      {!shown || !core ? (
+      {!shown && failed ? (
+        // Nothing to show: say so with a way to try again, instead of a spinner that never ends (UNFORGET A4).
+        <div className="unavailable stack-l">
+          <p>{t(failed)}</p>
+          <SecondaryButton
+            onClick={() => {
+              setFailed(undefined);
+              void reload();
+            }}
+          >
+            {t("common.connection.retry")}
+          </SecondaryButton>
+        </div>
+      ) : !shown || !core ? (
         <div className="loading tab-loading" aria-busy="true">
           <span className="spinner" role="progressbar" aria-label={t("common.loading")} />
         </div>
@@ -262,7 +277,7 @@ export function Day({ userID, advance }: { userID: string; advance: Advance }) {
           }}
         />
       )}
-      {failed && <Alert title={t(failed)} onClose={() => setFailed(undefined)} />}
+      {failed && shown && <Alert title={t(failed)} onClose={() => setFailed(undefined)} />}
     </div>
   );
 }

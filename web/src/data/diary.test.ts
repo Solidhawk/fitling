@@ -139,8 +139,8 @@ describe.skipIf(!url || !key || !serviceKey)("the food diary on the server", () 
 
   test("aShortQueryStaysLocal", async () => {
     const { client } = await user();
-    await shared("ab gedeeld kort");
-    expect((await searchProducts(client, core, "ab", [])).online).toEqual([]);
+    await shared("a gedeeld kort");
+    expect((await searchProducts(client, core, "a", [])).online).toEqual([]);
   });
 
   test("aSearchTermIsTakenLiterally", async () => {

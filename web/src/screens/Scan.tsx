@@ -10,11 +10,24 @@ import { NavBar } from "../ui/NavBar";
  * The camera looks for EAN-13, EAN-8 and UPC barcodes. Where scanning is not possible (no camera, no permission), the
  * barcode can be typed in (ScanSheet.swift). A misread does nothing: the camera keeps looking.
  */
-export function Scan({ onCode, onCancel }: { onCode: (code: string) => void; onCancel: () => void }) {
+export function Scan({
+  isBarcode,
+  isLookingUp,
+  onCode,
+  onCancel,
+}: {
+  /** Whether a typed code is a barcode at all (FitlingCore Barcode); a wrong one is told, not looked up (UNFORGET A3). */
+  isBarcode: (code: string) => boolean;
+  /** A code is being looked up: said here, so the camera does not seem dead (A3). */
+  isLookingUp: boolean;
+  onCode: (code: string) => void;
+  onCancel: () => void;
+}) {
   const video = useRef<HTMLVideoElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const [canScan, setCanScan] = useState(true);
   const [typed, setTyped] = useState("");
+  const [typedIsInvalid, setTypedIsInvalid] = useState(false);
   const latest = useRef(onCode);
   latest.current = onCode;
   useDialogFocus(sheet, onCancel);
@@ -54,7 +67,10 @@ export function Scan({ onCode, onCancel }: { onCode: (code: string) => void; onC
           className="scan-manual"
           onSubmit={(event) => {
             event.preventDefault();
-            if (typed !== "") onCode(typed);
+            if (typed === "") return;
+            const valid = isBarcode(typed);
+            setTypedIsInvalid(!valid);
+            if (valid) onCode(typed);
           }}
         >
           <input
@@ -64,12 +80,21 @@ export function Scan({ onCode, onCancel }: { onCode: (code: string) => void; onC
             aria-label={t("scan.manual.field")}
             data-testid="scan.manual"
             value={typed}
-            onChange={(event) => setTyped(event.target.value)}
+            onChange={(event) => {
+              setTyped(event.target.value);
+              setTypedIsInvalid(false);
+            }}
           />
           <SecondaryButton type="submit" disabled={typed === ""} data-testid="scan.manual.submit">
             {t("scan.manual.submit")}
           </SecondaryButton>
         </form>
+        {typedIsInvalid && <p className="footnote">{t("scan.manual.invalid")}</p>}
+        {isLookingUp && (
+          <p className="footnote" role="status">
+            <span className="spinner" aria-hidden="true" /> {t("scan.lookingUp")}
+          </p>
+        )}
       </div>
     </div>
   );

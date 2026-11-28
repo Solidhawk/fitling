@@ -56,6 +56,11 @@ struct LogFoodView: View {
                     productSection("log.results.online", viewModel.onlineResults)
                     if viewModel.isSearchingOnline {
                         ProgressView().frame(maxWidth: .infinity).listRowBackground(Color.clear)
+                    } else if viewModel.asksToTypeMore {
+                        Section {
+                            Text("log.results.typeMore").footerStyle()
+                        }
+                        .listRowBackground(Color.card)
                     } else if viewModel.localResults.isEmpty && viewModel.onlineResults.isEmpty {
                         Section {
                             Text("log.results.none").footerStyle()
@@ -99,8 +104,10 @@ struct LogFoodView: View {
                 }
             }
             .sheet(isPresented: $scanning) {
-                ScanSheet { code in
+                ScanSheet(isLookingUp: viewModel.isLookingUp, typedCodeIsInvalid: viewModel.typedCodeIsInvalid) { code in
                     Task { await viewModel.handleScan(code) }
+                } onTyped: { code in
+                    Task { await viewModel.handleTyped(code) }
                 }
             }
             .onChange(of: viewModel.scanOutcome) { _, outcome in

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { FitlingCore } from "../core/fitlingCore";
 import { favoriteProducts, type Meal, recentProducts } from "../data/diary";
 import { lookUp } from "../data/lookup";
-import { type Product, productName, searchProducts } from "../data/products";
+import { onlineSearchMinimum, type Product, productName, searchProducts } from "../data/products";
 import { supabase } from "../data/supabase";
 import { useHistoryStack } from "../historyStack";
 import { t } from "../i18n";
@@ -39,6 +39,8 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
   const [failed, setFailed] = useState<string>();
   const sheet = useRef<HTMLDivElement>(null);
   const lookingUp = useRef(false);
+  // Shown in the scan sheet while a code is looked up, so the camera does not seem dead (UNFORGET A3).
+  const [isLookingUp, setIsLookingUp] = useState(false);
   const step = stack[stack.length - 1];
   // Cancel, Escape and saving close the sheet through the history as well, so its screens leave nothing behind there;
   // once, or a second press would go back past the page under the sheet.
@@ -111,6 +113,7 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
     // While an alert about the last code is open, the camera waits too.
     if (lookingUp.current || scanAlert) return;
     lookingUp.current = true;
+    setIsLookingUp(true);
     try {
       const result = await lookUp(supabase, core, code, new Date());
       if (result.kind === "found") {
@@ -125,6 +128,7 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
       setFailed(error instanceof Error ? error.message : "error.server");
     } finally {
       lookingUp.current = false;
+      setIsLookingUp(false);
     }
   }
 
@@ -224,18 +228,30 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
                   </div>
                 ) : (
                   results.own.length === 0 &&
-                  results.online.length === 0 && (
+                  results.online.length === 0 &&
+                  // One letter only searches what this browser and the user's own products hold: say to type on,
+                  // not "nothing found" (UNFORGET A2).
+                  (core.searchKey({ text: query }).key.length < onlineSearchMinimum ? (
+                    <ListSection footer={t("log.results.typeMore")} />
+                  ) : (
                     <ListSection footer={t("log.results.none")}>
                       <ListRow onClick={() => push({ kind: "addProduct" })}>{t("log.ownProduct")}</ListRow>
                     </ListSection>
-                  )
+                  ))
                 )}
               </>
             )}
           </List>
         </>
       )}
-      {scanning && <Scan onCode={(code) => void handleScan(code)} onCancel={() => setScanning(false)} />}
+      {scanning && (
+        <Scan
+          isBarcode={(code) => core.barcode({ text: code }).gtin !== undefined}
+          isLookingUp={isLookingUp}
+          onCode={(code) => void handleScan(code)}
+          onCancel={() => setScanning(false)}
+        />
+      )}
       {scanAlert?.kind === "unknown" && (
         <Alert
           title={t("scan.unknown.title")}

@@ -5,7 +5,14 @@ import VisionKit
 /// The camera looks for EAN-13, EAN-8 and UPC barcodes. Where scanning is not possible (no
 /// camera, no permission, the simulator), the barcode can be typed in.
 struct ScanSheet: View {
+    /// A code is being looked up (UNFORGET A3).
+    let isLookingUp: Bool
+    /// The last typed code was no barcode (A3).
+    let typedCodeIsInvalid: Bool
+    /// A code the camera read; a misread is ignored, so the camera keeps looking.
     let onCode: @MainActor (String) -> Void
+    /// A code typed in; a wrong one is told.
+    let onTyped: @MainActor (String) -> Void
     @State private var typed = ""
     @Environment(\.dismiss) private var dismiss
 
@@ -30,11 +37,21 @@ struct ScanSheet: View {
                         .keyboardType(.numberPad)
                         .textFieldStyle(.roundedBorder)
                         .accessibilityIdentifier("scan.manual")
-                    Button("scan.manual.submit") { onCode(typed) }
+                    Button("scan.manual.submit") { onTyped(typed) }
                         .buttonStyle(SecondaryButtonStyle())
                         .fixedSize()
                         .disabled(typed.isEmpty)
                         .accessibilityIdentifier("scan.manual.submit")
+                }
+                if typedCodeIsInvalid {
+                    Text("scan.manual.invalid")
+                        .font(.footnote)
+                        .foregroundStyle(Color.ink)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                if isLookingUp {
+                    ProgressView("scan.lookingUp")
+                        .foregroundStyle(Color.ink)
                 }
             }
             .padding(Spacing.l)

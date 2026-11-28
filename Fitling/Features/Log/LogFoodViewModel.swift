@@ -20,7 +20,8 @@ final class LogFoodViewModel {
 
     /// Online results appear from this many characters on, so a single letter does not ask the
     /// server for everything.
-    static let onlineSearchMinimum = 3
+    /// "ei" and "ui" are foods, so two letters already search all products (UNFORGET A2); one letter stays on the device.
+    static let onlineSearchMinimum = 2
     static let onlineSearchLimit = 30
 
     let meal: MealSlot
@@ -67,8 +68,31 @@ final class LogFoodViewModel {
         onlineResults = records.filter { !shown.contains($0.id) }.map(store)
     }
 
+    /// One letter only searches this device: the list says to type on instead of "nothing found" (A2).
+    var asksToTypeMore: Bool {
+        let term = FoodDiary.searchKey(query)
+        return !term.isEmpty && term.count < Self.onlineSearchMinimum && localResults.isEmpty
+    }
+
+    /// A typed code that is no barcode (UNFORGET A3): the scan sheet says so, and nothing is asked.
+    private(set) var typedCodeIsInvalid = false
+    /// While a code is looked up, the scan sheet says so: the camera would otherwise seem to do nothing (A3).
+    private(set) var isLookingUp = false
+
+    /// A code typed in the scan sheet. Unlike a misread from the camera, a wrong one is told.
+    func handleTyped(_ code: String) async {
+        guard Barcode.normalized(code) != nil else {
+            typedCodeIsInvalid = true
+            return
+        }
+        typedCodeIsInvalid = false
+        await handleScan(code)
+    }
+
     /// A barcode from the camera or typed in. A misread does nothing: the scanner keeps looking.
     func handleScan(_ code: String) async {
+        isLookingUp = true
+        defer { isLookingUp = false }
         switch await lookup.lookUp(scanned: code) {
         case let .found(id):
             scanOutcome = .product(id)
