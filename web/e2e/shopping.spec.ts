@@ -43,6 +43,30 @@ test("theListFollowsAnotherDeviceWhileItIsOpen", async ({ page }) => {
   await expect(page.getByTestId("shopping.item.Kaas")).toBeVisible();
 });
 
+// A read every 15 seconds does not undo a tick that is still being saved (review of Fable 5.2 on PR #72).
+test("aReadInTheBackgroundDoesNotUndoATickBeingSaved", async ({ page }) => {
+  await page.clock.install();
+  await openShopping(page);
+  await page.getByTestId("shopping.add.field").fill("Melk");
+  await page.keyboard.press("Enter");
+  const item = page.getByTestId("shopping.item.Melk");
+  await expect(item).toBeVisible({ timeout: 15_000 });
+  let release = () => undefined as void;
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/rest/v1/shopping_items*", async (route) => {
+    if (route.request().method() !== "GET") await held;
+    await route.continue();
+  });
+  await item.click();
+  await expect(item).toHaveAttribute("aria-pressed", "true");
+  await page.clock.fastForward("00:20");
+  // Time for a read in the background to come back with the list from before the tick.
+  await page.waitForTimeout(2_000);
+  await expect(item).toHaveAttribute("aria-pressed", "true");
+  release();
+  await expect(item).toHaveAttribute("aria-pressed", "true");
+});
+
 /** Signed in, on the menu tab, before the shopping list is opened. */
 async function beforeShopping(page: Page) {
   const user = await createUser({ profile: true, creature: true });
