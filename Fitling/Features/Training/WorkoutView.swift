@@ -88,6 +88,9 @@ struct WorkoutView: View {
             }
             .navigationTitle(viewModel.title.map { Text(verbatim: $0.text(preferring: languages)) } ?? Text("training.session.free"))
             .navigationBarTitleDisplayMode(.inline)
+            // In the gym the phone lies down between sets: the screen stays on during a workout (UNFORGET A9).
+            .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
+            .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Menu {
@@ -283,6 +286,8 @@ private struct RestTimer: View {
                     .fontWeight(.bold)
             }
             .foregroundStyle(Color.card)
+            // The end of the rest is felt with the phone lying down between sets (UNFORGET A9).
+            .sensoryFeedback(.success, trigger: remaining == 0) { _, done in done }
         }
         .accessibilityIdentifier("workout.rest")
     }

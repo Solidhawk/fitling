@@ -19,6 +19,7 @@ import {
   toggleItem,
 } from "../data/shopping";
 import { supabase } from "../data/supabase";
+import { noNetwork } from "../data/offline";
 import { today } from "../day";
 import { t } from "../i18n";
 import { amountText } from "../menu/texts";
@@ -78,14 +79,15 @@ export function Shopping({ core, userID, menu, onBack }: { core: FitlingCore; us
 
   /** The list again; which list it is is asked again only when it may have changed (opening, joining, leaving). */
   const reloadList = useCallback(
-    async (findAgain = false) => {
+    async (findAgain = false, quietly = false) => {
       const read = ++reads.current;
       try {
         const id = findAgain || !listID.current ? await findList() : listID.current;
         const rows = await loadList(supabase, id);
         if (read === reads.current) setList(rows);
       } catch (error) {
-        setFailed(error instanceof Error ? error.message : "error.server");
+        // A read in the background that fails is not worth a message; the next one tries again.
+        if (!quietly) setFailed(error instanceof Error ? error.message : "error.server");
       }
     },
     [findList],
@@ -112,7 +114,14 @@ export function Shopping({ core, userID, menu, onBack }: { core: FitlingCore; us
       void reloadOffers();
     };
     document.addEventListener("visibilitychange", again);
-    return () => document.removeEventListener("visibilitychange", again);
+    // Two people shopping at once see each other's changes while the screen stays on (UNFORGET A11).
+    const follow = setInterval(() => {
+      if (document.visibilityState === "visible" && !noNetwork()) void reloadList(false, true);
+    }, 15_000);
+    return () => {
+      document.removeEventListener("visibilitychange", again);
+      clearInterval(follow);
+    };
   }, [reloadList, reloadOffers]);
 
   const overview = useMemo(
