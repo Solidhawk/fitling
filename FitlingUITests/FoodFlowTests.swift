@@ -56,10 +56,13 @@ final class FoodFlowTests: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 5))
         field.tap()
         field.typeText("8712100849084")
+        // Filled in, the field still says what it is for VoiceOver: its title is only a placeholder (UNFORGET A18).
+        XCTAssertEqual(field.label, "Barcode")
         keepScreenshot(app, named: "\(prefix)-3-scannen")
         app.buttons["scan.manual.submit"].tap()
 
         XCTAssertTrue(app.collectionViews["portion.form"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.textFields["portion.quantity"].label, "Hoeveelheid")
         keepScreenshot(app, named: "\(prefix)-4-portie")
         let save = app.buttons["portion.save"]
         reveal(save, inList: "portion.form", app)

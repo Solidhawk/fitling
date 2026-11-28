@@ -36,6 +36,7 @@ struct ScanSheet: View {
                 }
                 HStack(spacing: Spacing.s) {
                     TextField("scan.manual.field", text: $typed)
+                        .accessibilityLabel(Text("scan.manual.field"))
                         .keyboardType(.numberPad)
                         .textFieldStyle(.roundedBorder)
                         .accessibilityIdentifier("scan.manual")

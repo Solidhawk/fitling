@@ -41,6 +41,8 @@ struct PartnerSetupView: View {
                         }
                         .font(.title3.weight(.semibold))
                         .textInputAutocapitalization(.words)
+                        // The label of a TextField is not its name for VoiceOver either (UNFORGET A18).
+                        .accessibilityLabel(Text("partner.setup.name"))
                         .accessibilityIdentifier("partner.setup.name")
                         .onChange(of: viewModel.name) { _, name in
                             let limited = PartnerSetupViewModel.limited(name)

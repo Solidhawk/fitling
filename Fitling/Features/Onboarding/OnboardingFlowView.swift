@@ -177,6 +177,7 @@ struct OnboardingFlowView: View {
     private func numberRow(_ label: LocalizedStringKey, value: Binding<Double?>, unit: String, identifier: String) -> some View {
         HStack {
             TextField(label, value: value, format: .number)
+                .accessibilityLabel(Text(label))
                 .keyboardType(.decimalPad)
                 .font(.title3.weight(.semibold))
                 .monospacedDigit()

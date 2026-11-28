@@ -15,6 +15,7 @@ struct ForgotPasswordView: View {
         Form {
             Section {
                 TextField("auth.email.field", text: $viewModel.email)
+                    .accessibilityLabel(Text("auth.email.field"))
                     .textContentType(.username)
                     .keyboardType(.emailAddress)
                     .textInputAutocapitalization(.never)
@@ -59,6 +60,7 @@ struct ResetPasswordView: View {
             Form {
                 Section {
                     SecureField("auth.reset.field", text: $viewModel.password)
+                        .accessibilityLabel(Text("auth.reset.field"))
                         .textContentType(.newPassword)
                 } footer: {
                     Text("auth.password.hint").footerStyle()

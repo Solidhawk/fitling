@@ -21,9 +21,12 @@ struct AddProductView: View {
 
             Section {
                 TextField("product.add.name", text: $viewModel.name)
+                    .accessibilityLabel(Text("product.add.name"))
                     .accessibilityIdentifier("product.add.name")
                 TextField("product.add.brand", text: $viewModel.brand)
+                    .accessibilityLabel(Text("product.add.brand"))
                 TextField("product.add.barcode", text: $viewModel.gtin)
+                    .accessibilityLabel(Text("product.add.barcode"))
                     .keyboardType(.numberPad)
             }
             .listRowBackground(Color.card)

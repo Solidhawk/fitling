@@ -18,6 +18,7 @@ struct EntryEditView: View {
                 Section {
                     HStack(spacing: Spacing.s) {
                         TextField("portion.quantity", value: $viewModel.quantity, format: .number)
+                            .accessibilityLabel(Text("portion.quantity"))
                             .keyboardType(.decimalPad)
                             .font(.title3.weight(.semibold))
                             .monospacedDigit()
