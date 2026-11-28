@@ -404,6 +404,20 @@ struct FlowFixture {
         #expect(viewModel.targetsAfterWeighing(90) == nil)
     }
 
+    /// A little more or less on the scale follows quietly, as editing the profile does: nothing is asked, the weight and
+    /// the targets that follow the plan move.
+    @Test func aSmallNewWeightFollowsQuietly() throws {
+        let profile = fixture.insertProfile()
+        let viewModel = makeViewModel(profile)
+        let weight = try #require(profile.bodyProfile).weightKg + 0.4
+        #expect(viewModel.targetsAfterWeighing(weight) == nil)
+        viewModel.takeWeight(weight)
+        #expect(profile.weightKg == weight)
+        var body = try #require(profile.bodyProfile)
+        body.weightKg = weight
+        #expect(profile.targets == NutritionEngine.plan(for: body, on: fixture.today).targets)
+    }
+
     /// Targets set by hand are the user's: a new weight asks nothing and leaves them, and goes into the profile alone.
     @Test func aNewWeightKeepsTargetsSetByHand() throws {
         let profile = fixture.insertProfile(manualTargets: true)

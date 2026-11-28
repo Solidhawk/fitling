@@ -132,6 +132,7 @@ import FitlingCore
     /// What Dagdoel shows of how the target is built, and the ranges a typed target may take.
     @Test func profileRulesAreTheRulesOwn() throws {
         let rules = try answer("profileRules", "{}")
+        #expect(number(rules["weighInAskKcal"]) == 50)
         let activity = try #require(rules["activityFactors"] as? [String: Any])
         #expect(number(activity["sedentary"]) == 1.2)
         #expect(number(activity["moderate"]) == 1.55)
