@@ -29,12 +29,12 @@ export function ForgotPassword({
     setMessageKey(null);
     try {
       await auth.sendPasswordReset(normalizedEmail(email));
-      setMessageKey("auth.reset.sent");
+      setMessageKey("auth.reset.sent.web");
     } catch (error) {
       const key = error instanceof Error ? error.message : "";
       if (key === "auth.error.rateLimited") setMessageKey("auth.reset.rateLimited");
       else if (key === "error.network") setMessageKey("error.network");
-      else setMessageKey("auth.reset.sent");
+      else setMessageKey("auth.reset.sent.web");
     } finally {
       setWorking(false);
     }
