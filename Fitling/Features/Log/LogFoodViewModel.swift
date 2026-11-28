@@ -3,8 +3,8 @@ import Observation
 import SwiftData
 import FitlingCore
 
-/// Choosing what to log: search by name (on the device first, then online), recent products,
-/// favourites, or a scanned barcode.
+/// Choosing what to log: search by name (on the device first, then online), what is usual at this
+/// meal, recent products, favourites, or a scanned barcode.
 @Observable
 @MainActor
 final class LogFoodViewModel {
@@ -30,6 +30,8 @@ final class LogFoodViewModel {
     private(set) var localResults: [Product] = []
     private(set) var onlineResults: [Product] = []
     private(set) var isSearchingOnline = false
+    /// What the user usually eats at this meal (FoodDiary.usualProducts); not under `recent` as well.
+    private(set) var usual: [Product] = []
     private(set) var recent: [Product] = []
     private(set) var favorites: [Product] = []
     /// The same meal as on an earlier day, to log again with one tap (UNFORGET A7).
@@ -60,7 +62,9 @@ final class LogFoodViewModel {
     }
 
     func reloadLists() {
-        recent = diary.recentProducts()
+        usual = diary.usualProducts(at: meal)
+        let usualIDs = Set(usual.map(\.id))
+        recent = diary.recentProducts().filter { !usualIDs.contains($0.id) }
         favorites = diary.favoriteProducts()
         again = diary.mealAgain(meal, before: day).map { MealAgain(day: $0.day, entries: $0.entries) }
     }

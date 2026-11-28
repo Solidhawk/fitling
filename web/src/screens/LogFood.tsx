@@ -1,7 +1,7 @@
 import { CookingPot, Repeat, ScanBarcode, Search, SquarePen } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { FitlingCore, IsoDay, MenuRecipe, RecipeSummary } from "../core/fitlingCore";
-import { favoriteProducts, type FoodEntry, logAgain, type Meal, mealAgain, recentProducts } from "../data/diary";
+import { favoriteProducts, type FoodEntry, logAgain, type Meal, mealAgain, recentProducts, usualProducts } from "../data/diary";
 import { lookUp } from "../data/lookup";
 import { loadMenu } from "../data/menu";
 import { onlineSearchMinimum, type Product, productName, searchProducts } from "../data/products";
@@ -39,6 +39,8 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
   const [stack, setStack] = useState<Step[]>([{ kind: "list" }]);
   const [query, setQuery] = useState("");
   const [recent, setRecent] = useState<Product[]>([]);
+  // What the user usually eats at this meal (FoodDiary.usualProducts); not under Recent as well.
+  const [usual, setUsual] = useState<Product[]>([]);
   const [favorites, setFavorites] = useState<Product[]>([]);
   /** The same meal as on an earlier day, to log again with one tap (UNFORGET A7). */
   const [again, setAgain] = useState<{ day: IsoDay; entries: FoodEntry[] }>();
@@ -89,11 +91,16 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
   useEffect(() => {
     // Each list shows as it comes, and one that cannot be read does not hide the other. "Nog niets gelogd" only once
     // both were read: after a failed read it would not be true.
-    void Promise.all([recentProducts(supabase, core).then(setRecent), favoriteProducts(supabase).then(setFavorites)]).then(
+    void Promise.all([
+      usualProducts(supabase, core, meal).then(setUsual),
+      recentProducts(supabase, core).then(setRecent),
+      favoriteProducts(supabase).then(setFavorites),
+    ]).then(
       () => setListsRead(true),
       (error: unknown) => setFailed(error instanceof Error ? error.message : "error.server"),
     );
-  }, [core]);
+  }, [core, meal]);
+  const recentNotUsual = recent.filter((product) => !usual.some((other) => other.id === product.id));
 
   // Nothing to offer when it cannot be read: the rest of the sheet works without it.
   useEffect(() => {
@@ -328,9 +335,10 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
                     </ListRow>
                   </ListSection>
                 )}
+                {productSection(`log.usual.${meal}`, usual)}
                 {productSection("log.favorites", favorites)}
-                {productSection("log.recent", recent)}
-                {listsRead && favorites.length === 0 && recent.length === 0 && <ListSection footer={t("log.empty")} />}
+                {productSection("log.recent", recentNotUsual)}
+                {listsRead && usual.length === 0 && favorites.length === 0 && recent.length === 0 && <ListSection footer={t("log.empty")} />}
               </>
             ) : (
               <>

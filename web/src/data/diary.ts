@@ -332,6 +332,29 @@ async function recentFromServer(client: SupabaseClient, core: FitlingCore): Prom
   return (await productsByID(client, ids)).slice(0, limit);
 }
 
+/** What the user usually eats at this meal, from the newest 200 entries of that meal (FoodDiary.usualProducts). */
+export async function usualProducts(client: SupabaseClient, core: FitlingCore, meal: Meal): Promise<Product[]> {
+  return kept(`usual.${meal}`, async () => {
+    const { data, error } = await client
+      .from("food_entries")
+      .select("product_id, consumed_on, updated_at")
+      .eq("meal", meal)
+      .not("product_id", "is", null)
+      .is("deleted_at", null)
+      .order("updated_at", { ascending: false })
+      .limit(200);
+    if (error) throw failure(error);
+    const { ids } = core.usualProducts({
+      logged: (data as Row[]).map((row) => ({
+        productID: row.product_id as string,
+        day: row.consumed_on as string,
+        updatedAtMs: Date.parse(row.updated_at as string),
+      })),
+    });
+    return productsByID(client, ids);
+  });
+}
+
 async function favoriteRows(client: SupabaseClient, productID?: string): Promise<Row[]> {
   const query = client.from("favorite_products").select("id, product_id").is("deleted_at", null);
   const { data, error } = await (productID ? query.eq("product_id", productID) : query);

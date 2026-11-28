@@ -84,9 +84,10 @@ struct LogFoodView: View {
                         }
                         .listRowBackground(Color.card)
                     }
+                    productSection(usualKey(viewModel.meal), viewModel.usual)
                     productSection("log.favorites", viewModel.favorites)
                     productSection("log.recent", viewModel.recent)
-                    if viewModel.favorites.isEmpty && viewModel.recent.isEmpty {
+                    if viewModel.usual.isEmpty && viewModel.favorites.isEmpty && viewModel.recent.isEmpty {
                         Section {
                             Text("log.empty").footerStyle()
                         }
@@ -228,6 +229,15 @@ struct LogFoodView: View {
     }
 
     /// "Hetzelfde als gisteren", or the weekday of an earlier day (UNFORGET A7).
+    private func usualKey(_ meal: MealSlot) -> LocalizedStringKey {
+        switch meal {
+        case .breakfast: "log.usual.breakfast"
+        case .lunch: "log.usual.lunch"
+        case .dinner: "log.usual.dinner"
+        case .snack: "log.usual.snack"
+        }
+    }
+
     private func againTitle(_ day: Day) -> String {
         // Yesterday as the user lives it, not the day before the one shown (review of Fable 5.2 on PR #77).
         if day == Day(.now, timeZone: .current).adding(-1) { return String(localized: "log.again.yesterday") }

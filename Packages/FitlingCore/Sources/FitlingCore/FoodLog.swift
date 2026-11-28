@@ -5,10 +5,14 @@ import Foundation
 #endif
 
 /// The rules for logging food that the app and the web share (D-24): how a search term is matched, which products
-/// count as recent, and what an entry stores.
+/// count as recent or as usual for a meal, and what an entry stores.
 public enum FoodLog {
     /// How many products "recent" shows (ARCHITECTURE: the last 20 different products).
     public static let recentLimit = 20
+    /// A product logged at one meal on at least this many different days is usual there.
+    public static let usualMinimumDays = 3
+    /// At most this many usual products per meal.
+    public static let usualLimit = 5
     /// The database keeps at most this many characters of a name.
     public static let nameLimit = 200
     /// How many days back "the same as" looks for a meal to log again (UNFORGET A7): six, so a weekday never names the
@@ -85,6 +89,24 @@ public enum FoodLog {
         return logged.sorted { $0.updatedAt > $1.updatedAt }.compactMap { entry in
             seen.insert(entry.productID).inserted ? entry.productID : nil
         }
+    }
+
+    /// What someone usually eats at a meal, from the entries of that meal: the products logged on at least
+    /// `usualMinimumDays` different days, the most days first, then the most recently logged; at most `usualLimit`
+    /// (review of the app by Fable 5.2, 2026-11-28).
+    public static func usualProductIDs(_ logged: [(productID: UUID, day: Day, updatedAt: Date)]) -> [UUID] {
+        var products: [UUID: (days: Set<Day>, newest: Date)] = [:]
+        for entry in logged {
+            var product = products[entry.productID] ?? (days: [], newest: entry.updatedAt)
+            product.days.insert(entry.day)
+            product.newest = max(product.newest, entry.updatedAt)
+            products[entry.productID] = product
+        }
+        let usual = products.filter { $0.value.days.count >= usualMinimumDays }
+            .map { (id: $0.key, days: $0.value.days.count, newest: $0.value.newest) }
+        // The id last, so equal products come in the same order on every device.
+        return usual.sorted { ($0.days, $0.newest, $1.id.uuidString) > ($1.days, $1.newest, $0.id.uuidString) }
+            .prefix(usualLimit).map(\.id)
     }
 
     /// The name an entry keeps: what the product was called when it was logged, at most 200 characters as the database

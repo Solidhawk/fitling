@@ -25,6 +25,7 @@ public func handle(_ request: Data) -> Data {
         case "searchMatches": return try encode(searchMatches(try input(request)))
         case "barcode": return try encode(barcode(try input(request)))
         case "recentProducts": return try encode(recentProducts(try input(request)))
+        case "usualProducts": return try encode(usualProducts(try input(request)))
         case "portion": return try encode(portion(try input(request)))
         case "logEntry": return try encode(logEntry(try input(request)))
         case "entryEdit": return try encode(entryEdit(try input(request)))
