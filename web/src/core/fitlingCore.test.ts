@@ -423,6 +423,17 @@ test("the week menu from the same MenuBook as the iPhone (web phase 5)", async (
   expect(core.storedIngredientQuantity({ quantity: 0.004 })).toEqual({});
 });
 
+// What someone usually eats at a meal (FoodLog.usualProductIDs, review of Fable 5.2 on PR #85): every product of three
+// days or more, in lower case, and the limit to keep after the products are found.
+test("the usual products of a meal from the same FoodLog as the iPhone", async () => {
+  const core = await loadCore(wasm);
+  const oats = "00000000-0000-4000-8000-00000000000A";
+  const logged = (days: string[]) => days.map((day, index) => ({ productID: oats, day, updatedAtMs: Date.UTC(2026, 10, 1 + index) }));
+  expect(core.usualProducts({ logged: logged(["2026-11-01", "2026-11-02", "2026-11-03"]) })).toEqual({ ids: [oats.toLowerCase()], limit: 5 });
+  expect(core.usualProducts({ logged: logged(["2026-11-01", "2026-11-02", "2026-11-02"]) })).toEqual({ ids: [], limit: 5 });
+  expect(() => core.usualProducts({ logged: logged(["1 november"]) })).toThrow();
+});
+
 test("the shopping list from the same ShoppingBook as the iPhone (web phase 6)", async () => {
   const core = await loadCore(wasm);
   const overview = core.shoppingOverview({

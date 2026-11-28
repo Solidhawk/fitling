@@ -46,6 +46,25 @@ test("theEmptyLogSheetWaitsForItsLists", async ({ page }) => {
   await expect(page.getByText(nl("log.empty"))).toHaveCount(0);
 });
 
+// What is usual at a meal is an extra: when it cannot be read the sheet opens as before, without an error (review of
+// Fable 5.2 on PR #85: without a connection, a meal whose sheet was not opened before showed an error).
+test("theUsualListIsNotNeededToLog", async ({ page }) => {
+  const user = await createUser({ profile: true, creature: true });
+  const product = await sharedProduct("Krentenbol");
+  await admin.from("favorite_products").insert({ user_id: user.id, product_id: product.id, updated_at: new Date().toISOString() });
+  const usual = (url: string) => url.includes("meal=eq.breakfast") && url.includes("consumed_on") && url.includes("product_id");
+  await page.route("**/rest/v1/food_entries*", (route) =>
+    route.request().method() === "GET" && usual(route.request().url()) ? route.abort("internetdisconnected") : route.continue(),
+  );
+  await signIn(page, user.email);
+  const failed = page.waitForEvent("requestfailed", (request) => usual(request.url()));
+  await page.getByTestId("day.add.breakfast").click({ timeout: 15_000 });
+  await failed;
+  await expect(page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) })).toBeVisible({ timeout: 10_000 });
+  await settle(page);
+  await expect(page.getByRole("alertdialog")).toHaveCount(0);
+});
+
 // FoodLogTests and testLogAScannedProduct on iOS.
 // The same meal as on an earlier day comes back with one tap: what was eaten then, logged again today (UNFORGET A7).
 test("aMealIsLoggedAgainWithOneTap", async ({ page }, info) => {

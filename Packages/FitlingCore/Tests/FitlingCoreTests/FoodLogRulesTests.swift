@@ -48,15 +48,28 @@ import Testing
         #expect(FoodLog.usualProductIDs([]) == [])
     }
 
-    @Test func atMostFiveUsualProducts() {
+    /// Every usual product, most days first: the screen keeps `usualLimit` of those it still finds, so a removed product
+    /// does not take a place (review of Fable 5.2 on PR #85).
+    @Test func everyUsualProductMostDaysFirst() {
         let products = (0..<7).map { _ in UUID() }
         let logged = products.enumerated().flatMap { index, product in
             (0..<(3 + index)).map { day in
                 (productID: product, day: Day(isoString: "2026-11-01")!.adding(day), updatedAt: Date(timeIntervalSince1970: TimeInterval(index * 100 + day)))
             }
         }
-        #expect(FoodLog.usualProductIDs(logged) == Array(products.reversed().prefix(FoodLog.usualLimit)))
+        #expect(FoodLog.usualProductIDs(logged) == products.reversed())
         #expect(FoodLog.usualLimit == 5 && FoodLog.usualMinimumDays == 3)
+    }
+
+    /// Equal days and equally new: the id decides, so every device shows the same order.
+    @Test func equalUsualProductsComeInTheOrderOfTheirIDs() {
+        let first = UUID(uuidString: "00000000-0000-0000-0000-000000000001")!
+        let second = UUID(uuidString: "00000000-0000-0000-0000-000000000002")!
+        let same = Date(timeIntervalSince1970: 9)
+        let logged = (0..<3).flatMap { day in
+            [second, first].map { (productID: $0, day: Day(isoString: "2026-11-01")!.adding(day), updatedAt: same) }
+        }
+        #expect(FoodLog.usualProductIDs(logged) == [first, second])
     }
 
     /// The server searches with a regular expression: every character of the term counts as itself, a "*" too
