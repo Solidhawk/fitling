@@ -449,6 +449,8 @@ export interface ProfileRules {
   proteinPerKg: Record<Goal, number>;
   /** Lowest and highest value of each target the user may type. */
   targetLimits: Record<keyof Targets, [number, number]>;
+  /** How far a new weight moves the daily target before the user is asked about it (NutritionEngine.asksAfterWeighing). */
+  weighInAskKcal: number;
 }
 
 /** The rules of FitlingCore, the same code as in the iOS app (D-24). */

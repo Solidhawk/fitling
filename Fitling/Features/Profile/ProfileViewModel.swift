@@ -59,6 +59,23 @@ final class ProfileViewModel {
         return profile.targetsAreManual ? .askRecalculate : .saved
     }
 
+    /// The targets a new weight leads to, to ask about first (UNFORGET A8): only when they follow the plan and move
+    /// noticeably (NutritionEngine.asksAfterWeighing). Targets set by hand are the user's, and a weight the profile
+    /// cannot hold changes nothing.
+    func targetsAfterWeighing(_ weightKg: Double) -> NutritionTargets? {
+        guard !profile.targetsAreManual, Limits.weightKg.contains(weightKg), var body = profile.bodyProfile else { return nil }
+        body.weightKg = weightKg
+        let targets = NutritionEngine.plan(for: body, on: today).targets
+        return NutritionEngine.asksAfterWeighing(from: profile.targets, to: targets) ? targets : nil
+    }
+
+    /// The new weight into the profile: targets that follow the plan move with it, targets set by hand stay.
+    func takeWeight(_ weightKg: Double) {
+        guard Limits.weightKg.contains(weightKg), var body = profile.bodyProfile else { return }
+        body.weightKg = weightKg
+        _ = saveProfile(body)
+    }
+
     func recalculateTargets() {
         guard let plan else { return }
         setTargets(plan.targets)

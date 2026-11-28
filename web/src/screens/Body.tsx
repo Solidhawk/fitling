@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { FitlingCore, MeasurementKind } from "../core/fitlingCore";
+import type { FitlingCore, IsoDay, MeasurementKind, Targets } from "../core/fitlingCore";
 import { addMeasurement, deleteMeasurement, loadMeasurements, type Measurement, measurementKinds } from "../data/body";
+import { editedProfile, loadProfile, type Profile, saveProfile } from "../data/profileStore";
 import { supabase } from "../data/supabase";
 import { today } from "../day";
-import { parseNumber } from "../format";
+import { kcal, parseNumber } from "../format";
 import { language, t } from "../i18n";
 import { usesMetric } from "../units";
 import { Alert } from "../ui/Alert";
@@ -26,6 +27,8 @@ export function Body({ core, userID, onBack }: { core: FitlingCore; userID: stri
   // with the screen still open (UNFORGET S53). A day the user picked stays.
   const [picked, setPicked] = useState<string>();
   const [failed, setFailed] = useState<string>();
+  /** A new weight whose daily target the user is asked about (UNFORGET A8). */
+  const [weighing, setWeighing] = useState<{ profile: Profile; newTargets: Targets; weightKg: number; before: number }>();
   const symbol = kind === "weight" ? (metric ? "kg" : "lb") : metric ? "cm" : "in";
   const shown = (measurement: Measurement) => core.measurementShown({ value: measurement.value, kind: measurement.kind, usesMetric: metric }).value ?? measurement.value;
   const typed = parseNumber(value);
@@ -56,14 +59,37 @@ export function Body({ core, userID, onBack }: { core: FitlingCore; userID: stri
     await reload();
   }
 
+  /**
+   * Only the newest weight is the weight now: one for an earlier day leaves the profile as it is (ProfileViewModel
+   * .targetsAfterWeighing). Targets that follow the plan and move noticeably are asked about; otherwise the weight goes
+   * into the profile at once, targets that follow the plan with it and targets set by hand stay.
+   */
+  async function weighed(weightKg: number, day: IsoDay, earlier: Measurement[]) {
+    if (earlier.some((measurement) => measurement.measuredOn > day)) return;
+    const profile = await loadProfile(supabase, userID);
+    // A weight the profile cannot hold would be refused there.
+    if (!core.bodyInput({ usesMetric: true, stored: { heightCm: profile.body.heightCm, weightKg } }).weightValid) return;
+    const body = { ...profile.body, weightKg };
+    const edit = editedProfile(profile, body, core.dailyPlan({ ...body, today: today() }).targets);
+    // A little more or less on the scale follows quietly, as editing the profile does: weighing every day would
+    // otherwise ask every day (NutritionEngine.asksAfterWeighing).
+    const asks = edit.newTargets !== undefined && Math.abs(edit.newTargets.kcal - profile.targets.kcal) >= core.profileRules().weighInAskKcal;
+    if (asks && edit.newTargets) setWeighing({ profile: edit.profile, newTargets: edit.newTargets, weightKg, before: profile.targets.kcal });
+    else await saveProfile(supabase, edit.profile, { newTargets: edit.newTargets, today: today(), now: new Date() });
+  }
+
   // One measurement at a time: a double tap stores it once.
   const adding = useRef(false);
   function add() {
     if (stored === undefined || adding.current) return;
     adding.current = true;
+    const earlier = measurements;
     void act(async () => {
       const now = today();
-      if (await addMeasurement(supabase, userID, { kind, value: stored, day: picked ?? now, today: now }, new Date())) setValue("");
+      const day = picked ?? now;
+      if (!(await addMeasurement(supabase, userID, { kind, value: stored, day, today: now }, new Date()))) return;
+      setValue("");
+      if (kind === "weight") await weighed(stored, day, earlier);
     }).finally(() => {
       adding.current = false;
     });
@@ -135,6 +161,29 @@ export function Body({ core, userID, onBack }: { core: FitlingCore; userID: stri
           </ListSection>
         )}
       </List>
+      {weighing && (
+        <Alert
+          title={t("body.targets.title")}
+          message={t(
+            "body.targets.message %@ %@ %@",
+            `${number.format(core.measurementShown({ value: weighing.weightKg, kind: "weight", usesMetric: metric }).value ?? weighing.weightKg)} ${metric ? "kg" : "lb"}`,
+            kcal(weighing.newTargets.kcal),
+            kcal(weighing.before),
+          )}
+          actions={[
+            {
+              label: t("body.targets.update"),
+              onSelect: () => {
+                const { profile, newTargets } = weighing;
+                setWeighing(undefined);
+                void act(() => saveProfile(supabase, profile, { newTargets, today: today(), now: new Date() }));
+              },
+            },
+          ]}
+          cancelLabel={t("body.targets.later")}
+          onClose={() => setWeighing(undefined)}
+        />
+      )}
       {failed && <Alert title={t(failed)} onClose={() => setFailed(undefined)} />}
     </div>
   );
