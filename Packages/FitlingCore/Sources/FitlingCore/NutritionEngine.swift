@@ -6,6 +6,15 @@ import Foundation
 
 /// Energy and macro targets from fixed formulas. Nothing here is estimated or tuned per user.
 public enum NutritionEngine {
+    /// A new weight that moves a daily target following the plan by at least this much is asked about first (UNFORGET
+    /// A8); less follows quietly, as editing the profile does, so weighing every day does not ask every day.
+    public static let weighInAskKcal = 50
+
+    /// Whether the targets a new weight leads to are worth asking about before they are taken.
+    public static func asksAfterWeighing(from current: NutritionTargets, to new: NutritionTargets) -> Bool {
+        abs(new.kcal - current.kcal) >= weighInAskKcal
+    }
+
     /// A proposed kcal target never goes under this share of the BMR.
     public static let floorFactor = 1.1
     /// A manual target more than this share under the total expenditure gets a warning.

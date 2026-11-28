@@ -54,6 +54,68 @@ test("measurementsAreAddedAndShown", async ({ page }, info) => {
   expect(data).toEqual([{ kind: "weight", value: 80.4 }]);
 });
 
+// After weighing, targets that follow the plan are offered for the new weight; Bijwerken takes them from today on
+// (UNFORGET A8).
+test("aNewWeightOffersTheDailyTargetItLeadsTo", async ({ page }) => {
+  const user = await openTraining(page);
+  await page.getByRole("button", { name: nl("body.title") }).click();
+  await page.getByTestId("body.value").fill("72");
+  await page.getByRole("button", { name: nl("body.add") }).click();
+  const ask = page.getByRole("alertdialog", { name: nl("body.targets.title") });
+  await expect(ask).toBeVisible();
+  await ask.getByRole("button", { name: nl("body.targets.update") }).click();
+  await expect(ask).toHaveCount(0);
+  await expect.poll(async () => (await admin.from("profiles").select("weight_kg").eq("id", user.id).single()).data?.weight_kg).toBe(72);
+  const { data } = await admin.from("profiles").select("kcal_target").eq("id", user.id).single();
+  expect(data?.kcal_target).toBeLessThan(2760);
+  const periods = await admin.from("target_history").select("kcal_target").eq("user_id", user.id).is("deleted_at", null);
+  expect(periods.data?.map((period) => period.kcal_target)).toContain(data?.kcal_target);
+});
+
+// "Niet nu" leaves the profile as it was.
+test("aNewWeightCanLeaveTheDailyTarget", async ({ page }) => {
+  const user = await openTraining(page);
+  await page.getByRole("button", { name: nl("body.title") }).click();
+  await page.getByTestId("body.value").fill("72");
+  await page.getByRole("button", { name: nl("body.add") }).click();
+  const ask = page.getByRole("alertdialog", { name: nl("body.targets.title") });
+  await ask.getByRole("button", { name: nl("body.targets.later") }).click();
+  await expect(ask).toHaveCount(0);
+  await expect(page.getByTestId("body.measurement")).toContainText(/72\s?kg/);
+  const { data } = await admin.from("profiles").select("weight_kg, kcal_target").eq("id", user.id).single();
+  expect(data).toEqual({ weight_kg: 80, kcal_target: 2760 });
+});
+
+// Targets set by hand are the user's: a new weight asks nothing and goes into the profile alone.
+test("aNewWeightKeepsTargetsSetByHand", async ({ page }) => {
+  const user = await openTraining(page);
+  await admin.from("profiles").update({ targets_are_manual: true, kcal_target: 2500 }).eq("id", user.id);
+  await page.getByRole("button", { name: nl("body.title") }).click();
+  await page.getByTestId("body.value").fill("72");
+  await page.getByRole("button", { name: nl("body.add") }).click();
+  await expect(page.getByTestId("body.measurement")).toContainText(/72\s?kg/);
+  await expect.poll(async () => (await admin.from("profiles").select("weight_kg").eq("id", user.id).single()).data?.weight_kg).toBe(72);
+  await expect(page.getByRole("alertdialog")).toHaveCount(0);
+  const { data } = await admin.from("profiles").select("kcal_target, targets_are_manual").eq("id", user.id).single();
+  expect(data).toEqual({ kcal_target: 2500, targets_are_manual: true });
+});
+
+// A weight that came in from another device while Lichaam was open is newer than one added for an earlier day here:
+// the profile keeps the newer one (review of Fable 5.2 on PR #75).
+test("aWeightForAnEarlierDayLeavesANewerOneFromAnotherDevice", async ({ page }) => {
+  const user = await openTraining(page);
+  await page.getByRole("button", { name: nl("body.title") }).click();
+  await expect(page.getByTestId("body.value")).toBeVisible();
+  await admin.from("body_measurements").insert({ id: crypto.randomUUID(), user_id: user.id, measured_on: daysBefore(0), kind: "weight", value: 80, updated_at: new Date().toISOString() });
+  await page.getByTestId("body.value").fill("72");
+  await page.getByLabel(nl("body.date")).fill(daysBefore(2));
+  await page.getByRole("button", { name: nl("body.add") }).click();
+  await expect(page.getByTestId("body.measurement")).toHaveCount(2, { timeout: 15_000 });
+  await expect(page.getByRole("alertdialog")).toHaveCount(0);
+  const { data } = await admin.from("profiles").select("weight_kg, kcal_target").eq("id", user.id).single();
+  expect(data).toEqual({ weight_kg: 80, kcal_target: 2760 });
+});
+
 test.describe("around midnight in Tokyo", () => {
   test.use({ timezoneId: "Asia/Tokyo" });
 
@@ -95,6 +157,8 @@ test("anEmptyDateFieldMeansTodayAndAPickedDayStays", async ({ page }) => {
     { measured_on: daysBefore(1), value: 80.9 },
     { measured_on: daysBefore(0), value: 80.4 },
   ]);
+  // The weight of today is the weight now; the one for yesterday leaves the profile on it (A8).
+  await expect.poll(async () => (await admin.from("profiles").select("weight_kg").eq("id", user.id).single()).data?.weight_kg).toBe(80.4);
 });
 
 // A double tap stores one measurement, not two (UNFORGET S42).

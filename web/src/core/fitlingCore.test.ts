@@ -168,6 +168,8 @@ test("the rules Dagdoel shows and the ranges of typed targets", async () => {
   expect(rules.activityFactors.moderate).toBe(1.55);
   expect(rules.proteinPerKg.maintain).toBe(1.6);
   expect(rules.targetLimits).toEqual({ kcal: [1, 20000], proteinG: [0, 1000], carbsG: [0, 5000], fatG: [0, 2000] });
+  // A new weight that moves the daily target this much is asked about first (NutritionEngine.asksAfterWeighing, A8).
+  expect(rules.weighInAskKcal).toBe(50);
 });
 
 // NEVO turns names around ("Melk halfvolle") and has many matches: every word counts, best first (FoodLog.bestMatches).
