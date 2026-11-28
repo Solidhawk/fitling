@@ -217,12 +217,14 @@ struct WorkoutView: View {
             fields {
                 numberField("training.set.weight", unit: Text(verbatim: viewModel.unit.symbol), focusing: .weight(entry.id)) {
                     TextField("training.set.weight", value: draftBinding(entry, \.weight), format: .number)
+                        .accessibilityLabel(Text("training.set.weight"))
                         .keyboardType(.decimalPad)
                         .focused($focus, equals: .weight(entry.id))
                         .accessibilityIdentifier("workout.weight.\(entry.exercise.id.uuidString)")
                 }
                 numberField("training.set.reps", unit: Text("training.set.repsUnit"), focusing: .reps(entry.id)) {
                     TextField("training.set.reps", value: draftBinding(entry, \.reps), format: .number)
+                        .accessibilityLabel(Text("training.set.reps"))
                         .keyboardType(.numberPad)
                         .focused($focus, equals: .reps(entry.id))
                         .accessibilityIdentifier("workout.reps.\(entry.exercise.id.uuidString)")

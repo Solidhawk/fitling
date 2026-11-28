@@ -173,6 +173,7 @@ struct OwnRecipeForm: View {
             List {
                 Section {
                     TextField("menu.own.title", text: $recipe.title)
+                        .accessibilityLabel(Text("menu.own.title"))
                         .accessibilityIdentifier("menu.own.title")
                     Stepper(value: $recipe.servings, in: 1...20) { Text("menu.own.servings \(recipe.servings)") }
                     Stepper(value: $recipe.cookMinutes, in: 0...600, step: 5) { Text("menu.own.minutes \(recipe.cookMinutes)") }
@@ -206,7 +207,9 @@ struct OwnRecipeForm: View {
                     .onDelete { recipe.ingredients.remove(atOffsets: $0) }
                     HStack {
                         TextField("menu.own.ingredient", text: $ingredientName)
+                            .accessibilityLabel(Text("menu.own.ingredient"))
                         TextField("menu.own.quantity", value: $ingredientQuantity, format: .number)
+                            .accessibilityLabel(Text("menu.own.quantity"))
                             .keyboardType(.decimalPad)
                             .frame(maxWidth: 72)
                         Picker("menu.own.unit", selection: $ingredientUnit) {

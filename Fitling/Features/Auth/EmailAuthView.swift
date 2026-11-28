@@ -18,11 +18,13 @@ struct EmailAuthView: View {
         Form {
             Section {
                 TextField("auth.email.field", text: $viewModel.email)
+                    .accessibilityLabel(Text("auth.email.field"))
                     .textContentType(.username)
                     .keyboardType(.emailAddress)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                 SecureField("auth.password.field", text: $viewModel.password)
+                    .accessibilityLabel(Text("auth.password.field"))
                     .textContentType(isSignUp ? .newPassword : .password)
             } footer: {
                 if isSignUp { Text("auth.password.hint").footerStyle() }

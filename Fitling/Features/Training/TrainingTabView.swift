@@ -283,6 +283,7 @@ struct NewProgramSheet: View {
             List {
                 Section {
                     TextField("training.program.name", text: $name)
+                        .accessibilityLabel(Text("training.program.name"))
                         .accessibilityIdentifier("training.program.name")
                     Stepper(value: $days, in: 1...7) {
                         Text("training.program.days \(days)")
