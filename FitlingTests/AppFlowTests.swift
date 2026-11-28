@@ -385,6 +385,60 @@ struct FlowFixture {
         #expect(profile.kcalTarget != 2760)
     }
 
+    /// After weighing (UNFORGET A8): targets that follow the plan are offered for the new weight and taken only when the
+    /// user says so; once taken, the same weight offers nothing more.
+    @Test func aNewWeightOffersTheTargetsItLeadsTo() throws {
+        let profile = fixture.insertProfile()
+        let viewModel = makeViewModel(profile)
+        var body = try #require(profile.bodyProfile)
+        body.weightKg = 90
+        let offered = try #require(viewModel.targetsAfterWeighing(90))
+        #expect(offered == NutritionEngine.plan(for: body, on: fixture.today).targets)
+        #expect(profile.weightKg != 90)
+
+        viewModel.takeWeight(90)
+        #expect(profile.weightKg == 90)
+        #expect(profile.targets == offered)
+        #expect(profile.needsPush)
+        #expect(try periods().count == 1)
+        #expect(viewModel.targetsAfterWeighing(90) == nil)
+    }
+
+    /// A little more or less on the scale follows quietly, as editing the profile does: nothing is asked, the weight and
+    /// the targets that follow the plan move.
+    @Test func aSmallNewWeightFollowsQuietly() throws {
+        let profile = fixture.insertProfile()
+        let viewModel = makeViewModel(profile)
+        let weight = try #require(profile.bodyProfile).weightKg + 0.4
+        #expect(viewModel.targetsAfterWeighing(weight) == nil)
+        viewModel.takeWeight(weight)
+        #expect(profile.weightKg == weight)
+        var body = try #require(profile.bodyProfile)
+        body.weightKg = weight
+        #expect(profile.targets == NutritionEngine.plan(for: body, on: fixture.today).targets)
+    }
+
+    /// The same weight again changes nothing, so nothing is sent (review of Fable 5.2 on PR #75).
+    @Test func theSameWeightSendsNothing() throws {
+        let profile = fixture.insertProfile()
+        let viewModel = makeViewModel(profile)
+        viewModel.takeWeight(try #require(profile.bodyProfile).weightKg)
+        #expect(!profile.needsPush)
+        #expect(try periods().isEmpty)
+    }
+
+    /// Targets set by hand are the user's: a new weight asks nothing and leaves them, and goes into the profile alone.
+    @Test func aNewWeightKeepsTargetsSetByHand() throws {
+        let profile = fixture.insertProfile(manualTargets: true)
+        let viewModel = makeViewModel(profile)
+        #expect(viewModel.targetsAfterWeighing(90) == nil)
+        viewModel.takeWeight(90)
+        #expect(profile.weightKg == 90)
+        #expect(profile.kcalTarget == 2760)
+        #expect(profile.targetsAreManual)
+        #expect(try periods().isEmpty)
+    }
+
     @Test func saveTargetsOutOfRangeThrows() {
         let viewModel = makeViewModel(fixture.insertProfile())
         #expect(throws: ProfileViewModel.TargetsError.outOfRange(field: "kcal")) {

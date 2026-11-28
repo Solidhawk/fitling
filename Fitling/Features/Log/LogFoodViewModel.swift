@@ -20,7 +20,8 @@ final class LogFoodViewModel {
 
     /// Online results appear from this many characters on, so a single letter does not ask the
     /// server for everything.
-    static let onlineSearchMinimum = 3
+    /// "ei" and "ui" are foods, so two letters already search all products (UNFORGET A2); one letter stays on the device.
+    static let onlineSearchMinimum = 2
     static let onlineSearchLimit = 30
 
     let meal: MealSlot
@@ -31,6 +32,17 @@ final class LogFoodViewModel {
     private(set) var isSearchingOnline = false
     private(set) var recent: [Product] = []
     private(set) var favorites: [Product] = []
+    /// The same meal as on an earlier day, to log again with one tap (UNFORGET A7).
+    private(set) var again: MealAgain?
+
+    struct MealAgain {
+        let day: Day
+        let entries: [FoodEntry]
+
+        var kcal: Double {
+            entries.reduce(0) { $0 + $1.kcal }
+        }
+    }
     private(set) var scanOutcome: ScanOutcome?
 
     let diary: FoodDiary
@@ -50,6 +62,13 @@ final class LogFoodViewModel {
     func reloadLists() {
         recent = diary.recentProducts()
         favorites = diary.favoriteProducts()
+        again = diary.mealAgain(meal, before: day).map { MealAgain(day: $0.day, entries: $0.entries) }
+    }
+
+    /// What was eaten then, logged again today.
+    func logAgain() {
+        guard let again else { return }
+        diary.logAgain(again.entries, meal: meal, on: day)
     }
 
     /// Local results at once; online results after them, without the products already shown.
@@ -67,8 +86,40 @@ final class LogFoodViewModel {
         onlineResults = records.filter { !shown.contains($0.id) }.map(store)
     }
 
+    /// One letter only searches this device: the list says to type on instead of "nothing found" (A2).
+    var asksToTypeMore: Bool {
+        let term = FoodDiary.searchKey(query)
+        return !term.isEmpty && term.count < Self.onlineSearchMinimum && localResults.isEmpty
+    }
+
+    /// A typed code that is no barcode (UNFORGET A3): the scan sheet says so, and nothing is asked.
+    private(set) var typedCodeIsInvalid = false
+    /// While a code is looked up, the scan sheet says so: the camera would otherwise seem to do nothing (A3). Counted,
+    /// so a second code looked up at the same time keeps it on until both are done.
+    private var lookups = 0
+    var isLookingUp: Bool { lookups > 0 }
+
+    /// The code in the field changed, or the sheet opened again: a message about the last one no longer applies.
+    func typedCodeChanged() {
+        typedCodeIsInvalid = false
+    }
+
+    /// A code typed in the scan sheet. Unlike a misread from the camera, a wrong one is told.
+    func handleTyped(_ code: String) async {
+        guard Barcode.normalized(code) != nil else {
+            typedCodeIsInvalid = true
+            return
+        }
+        typedCodeIsInvalid = false
+        await handleScan(code)
+    }
+
     /// A barcode from the camera or typed in. A misread does nothing: the scanner keeps looking.
     func handleScan(_ code: String) async {
+        // A code from the camera, or a good typed one: a message about a wrong typed code no longer applies.
+        typedCodeIsInvalid = false
+        lookups += 1
+        defer { lookups -= 1 }
         switch await lookup.lookUp(scanned: code) {
         case let .found(id):
             scanOutcome = .product(id)

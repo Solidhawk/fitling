@@ -28,6 +28,7 @@ public func handle(_ request: Data) -> Data {
         case "portion": return try encode(portion(try input(request)))
         case "logEntry": return try encode(logEntry(try input(request)))
         case "entryEdit": return try encode(entryEdit(try input(request)))
+        case "againDay": return try encode(againDay(try input(request)))
         case "ownProduct": return try encode(ownProduct(try input(request)))
         case "dayTotals": return try encode(dayTotals(try input(request)))
         case "partnerSnapshot": return try encode(partnerSnapshot(try input(request)))
@@ -299,6 +300,8 @@ struct ProfileRules: Encodable {
     let proteinPerKg: [String: Double]
     /// Lowest and highest value of each target the user may type (EditTargetsView).
     let targetLimits: [String: [Int]]
+    /// How far a new weight moves the daily target before the user is asked about it (NutritionEngine.asksAfterWeighing).
+    let weighInAskKcal: Int
 }
 
 func profileRules() -> ProfileRules {
@@ -310,6 +313,7 @@ func profileRules() -> ProfileRules {
             "proteinG": [Limits.proteinG.lowerBound, Limits.proteinG.upperBound],
             "carbsG": [Limits.carbsG.lowerBound, Limits.carbsG.upperBound],
             "fatG": [Limits.fatG.lowerBound, Limits.fatG.upperBound],
-        ]
+        ],
+        weighInAskKcal: NutritionEngine.weighInAskKcal
     )
 }

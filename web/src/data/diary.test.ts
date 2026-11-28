@@ -8,7 +8,9 @@ import {
   entriesOn,
   favoriteProducts,
   isFavorite,
+  logAgain,
   logProduct,
+  mealAgain,
   recentProducts,
   removeLastWater,
   setFavorite,
@@ -141,8 +143,8 @@ describe.skipIf(!url || !key || !serviceKey)("the food diary on the server", () 
 
   test("aShortQueryStaysLocal", async () => {
     const { client } = await user();
-    await shared("ab gedeeld kort");
-    expect((await searchProducts(client, core, "ab", [])).online).toEqual([]);
+    await shared("a gedeeld kort");
+    expect((await searchProducts(client, core, "a", [])).online).toEqual([]);
   });
 
   test("aSearchTermIsTakenLiterally", async () => {
@@ -195,6 +197,32 @@ describe.skipIf(!url || !key || !serviceKey)("the food diary on the server", () 
     const entry = await logProduct(client, core, { userID: id, product, quantity: 35, unit: "g", meal: "lunch", day, now: new Date() });
     await expect(updateEntry(client, core, entry, { quantity: 0.04, meal: "lunch" }, new Date())).rejects.toThrow("portion.tooLittle");
     expect((await entriesOn(client, day))[0].quantity).toBe(35);
+  });
+
+  // A meal from an earlier day is logged again as it was then: the same names and values, also when the product changed
+  // since, in the order it was logged (UNFORGET A7).
+  test("aMealIsLoggedAgainAsItWasThen", async () => {
+    const { id, client } = await user();
+    const bread = await shared(`Brood ${crypto.randomUUID()}`);
+    const cheese = await shared(`Kaas ${crypto.randomUUID()}`);
+    const before = "2026-11-22";
+    await logProduct(client, core, { userID: id, product: bread, quantity: 70, unit: "g", meal: "breakfast", day: before, now: new Date(Date.UTC(2026, 10, 22, 8, 0)) });
+    await logProduct(client, core, { userID: id, product: cheese, quantity: 20, unit: "g", meal: "breakfast", day: before, now: new Date(Date.UTC(2026, 10, 22, 8, 1)) });
+    await logProduct(client, core, { userID: id, product: cheese, quantity: 30, unit: "g", meal: "lunch", day: before, now: new Date(Date.UTC(2026, 10, 22, 12, 0)) });
+    await admin.from("products").update({ kcal_100: 999 }).eq("id", bread.id);
+
+    const again = await mealAgain(client, core, "breakfast", day);
+    expect(again?.day).toBe(before);
+    expect(again?.entries.map((entry) => entry.name)).toEqual([bread.name.nl, cheese.name.nl]);
+    await logAgain(client, id, again!.entries, "breakfast", day, new Date());
+    const logged = await entriesOn(client, day);
+    expect(logged.map((entry) => [entry.name, entry.meal, entry.quantity, entry.kcal, entry.productID])).toEqual([
+      [bread.name.nl, "breakfast", 70, 175, bread.id],
+      [cheese.name.nl, "breakfast", 20, 50, cheese.id],
+    ]);
+    expect(await mealAgain(client, core, "dinner", day)).toBeUndefined();
+    // Logged again, breakfast is not offered once more: a second tap would log it twice (review of Fable 5.2 on #77).
+    expect(await mealAgain(client, core, "breakfast", day)).toBeUndefined();
   });
 
   test("deletedEntriesDisappear", async () => {

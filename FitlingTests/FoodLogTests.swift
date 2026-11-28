@@ -132,6 +132,40 @@ struct FoodFixture {
         #expect(entry.needsPush)
     }
 
+    /// The same meal as on an earlier day comes back with one tap: what was eaten then, as it was then, logged again
+    /// today in the same order; another meal or a day more than a week back does not (UNFORGET A7).
+    @Test func aMealIsLoggedAgainAsItWasThen() throws {
+        let bread = fixture.product("Brood")
+        let cheese = fixture.product("Kaas")
+        let earlier = FoodDiary(context: fixture.context, userID: fixture.userID, now: { [now = fixture.now] in now.addingTimeInterval(-2 * 86_400) })
+        let later = FoodDiary(context: fixture.context, userID: fixture.userID, now: { [now = fixture.now] in now.addingTimeInterval(-2 * 86_400 + 60) })
+        try #require(earlier.log(bread, quantity: 70, unit: .gram, meal: .breakfast, on: fixture.today.adding(-2), languages: ["nl"]))
+        try #require(later.log(cheese, quantity: 20, unit: .gram, meal: .breakfast, on: fixture.today.adding(-2), languages: ["nl"]))
+        bread.kcal100 = 999
+
+        let viewModel = fixture.logViewModel(meal: .breakfast)
+        let again = try #require(viewModel.again)
+        // Worked out before #expect: a closure inside it counts as one that can throw (Swift 6).
+        let names = again.entries.map(\.name)
+        #expect(again.day == fixture.today.adding(-2))
+        #expect(names == ["Brood", "Kaas"])
+        #expect(again.kcal == 225)
+        viewModel.logAgain()
+
+        let logged = fixture.diary.entries(on: fixture.today)
+        let loggedNames = logged.map(\.name)
+        let loggedKcal = logged.map(\.kcal)
+        let asBreakfastToSend = logged.filter { $0.meal == "breakfast" && $0.needsPush }.count
+        #expect(loggedNames == ["Brood", "Kaas"])
+        #expect(loggedKcal == [175, 50])
+        #expect(asBreakfastToSend == 2)
+        let dinner = fixture.logViewModel(meal: .dinner).again
+        #expect(dinner == nil)
+        // Logged again, breakfast is not offered once more: a second tap would log it twice.
+        let twice = fixture.logViewModel(meal: .breakfast).again
+        #expect(twice == nil)
+    }
+
     @Test func editingAProductLaterDoesNotChangeOldEntries() throws {
         let product = fixture.product("Yoghurt", kcal: 60)
         let portion = fixture.portion(product)
@@ -245,9 +279,42 @@ struct FoodFixture {
 
     @Test func aShortQueryStaysOnTheDevice() async {
         let viewModel = fixture.logViewModel()
-        viewModel.query = "pi"
+        viewModel.query = "p"
         await viewModel.runSearch()
         #expect(fixture.search.terms.isEmpty)
+        #expect(viewModel.asksToTypeMore)
+    }
+
+    /// "ei" and "ui" are foods: two letters search all products (UNFORGET A2).
+    @Test func twoLettersSearchAllProducts() async {
+        let viewModel = fixture.logViewModel()
+        viewModel.query = "Ei"
+        await viewModel.runSearch()
+        #expect(fixture.search.terms == ["ei"])
+        #expect(!viewModel.asksToTypeMore)
+    }
+
+    /// A typed code that is no barcode says so and asks nothing; a misread from the camera stays silent (A3).
+    @Test func aTypedCodeThatIsNoBarcodeSaysSo() async {
+        let viewModel = fixture.logViewModel()
+        await viewModel.handleTyped("12345")
+        #expect(viewModel.typedCodeIsInvalid)
+        #expect(fixture.source.calls.isEmpty)
+        await viewModel.handleTyped("4006381333931")
+        #expect(!viewModel.typedCodeIsInvalid)
+        #expect(fixture.source.calls == ["4006381333931"])
+    }
+
+    /// The message about a wrong code goes once the code changes, the camera reads one, or the sheet opens again
+    /// (review of Fable 5.2 on PR #71).
+    @Test func theMessageAboutAWrongCodeDoesNotStay() async {
+        let viewModel = fixture.logViewModel()
+        await viewModel.handleTyped("12345")
+        viewModel.typedCodeChanged()
+        #expect(!viewModel.typedCodeIsInvalid)
+        await viewModel.handleTyped("12345")
+        await viewModel.handleScan("4006381333931")
+        #expect(!viewModel.typedCodeIsInvalid)
     }
 
     /// NEVO turns names around ("Melk halfvolle"): every word counts, in any order, and the best match comes first,

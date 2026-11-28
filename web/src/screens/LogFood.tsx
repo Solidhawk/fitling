@@ -1,12 +1,14 @@
-import { ScanBarcode, Search, SquarePen } from "lucide-react";
+import { Repeat, ScanBarcode, Search, SquarePen } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { FitlingCore } from "../core/fitlingCore";
-import { favoriteProducts, type Meal, recentProducts } from "../data/diary";
+import type { FitlingCore, IsoDay } from "../core/fitlingCore";
+import { favoriteProducts, type FoodEntry, logAgain, type Meal, mealAgain, recentProducts } from "../data/diary";
 import { lookUp } from "../data/lookup";
-import { type Product, productName, searchProducts } from "../data/products";
+import { onlineSearchMinimum, type Product, productName, searchProducts } from "../data/products";
 import { supabase } from "../data/supabase";
 import { useHistoryStack } from "../historyStack";
-import { t } from "../i18n";
+import { addDays, today } from "../day";
+import { kcal } from "../format";
+import { language, t } from "../i18n";
 import { Alert } from "../ui/Alert";
 import { useDialogFocus } from "../ui/dialogFocus";
 import { List, ListRow, ListSection } from "../ui/List";
@@ -30,6 +32,9 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
   const [query, setQuery] = useState("");
   const [recent, setRecent] = useState<Product[]>([]);
   const [favorites, setFavorites] = useState<Product[]>([]);
+  /** The same meal as on an earlier day, to log again with one tap (UNFORGET A7). */
+  const [again, setAgain] = useState<{ day: IsoDay; entries: FoodEntry[] }>();
+  const [logging, setLogging] = useState(false);
   // Both lists were read: "Nog niets gelogd" is then true when both are empty.
   const [listsRead, setListsRead] = useState(false);
   const [results, setResults] = useState<{ own: Product[]; online: Product[] }>({ own: [], online: [] });
@@ -39,6 +44,8 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
   const [failed, setFailed] = useState<string>();
   const sheet = useRef<HTMLDivElement>(null);
   const lookingUp = useRef(false);
+  // Shown in the scan sheet while a code is looked up, so the camera does not seem dead (UNFORGET A3).
+  const [isLookingUp, setIsLookingUp] = useState(false);
   const step = stack[stack.length - 1];
   // Cancel, Escape and saving close the sheet through the history as well, so its screens leave nothing behind there;
   // once, or a second press would go back past the page under the sheet.
@@ -80,6 +87,37 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
     );
   }, [core]);
 
+  // Nothing to offer when it cannot be read: the rest of the sheet works without it.
+  useEffect(() => {
+    let current = true;
+    mealAgain(supabase, core, meal, day).then(
+      (found) => current && setAgain(found),
+      () => undefined,
+    );
+    return () => {
+      current = false;
+    };
+  }, [core, meal, day]);
+
+  async function repeat() {
+    if (!again || logging) return;
+    setLogging(true);
+    try {
+      await logAgain(supabase, userID, again.entries, meal, day, new Date());
+      close();
+    } catch (error) {
+      setFailed(error instanceof Error ? error.message : "error.server");
+      setLogging(false);
+    }
+  }
+
+  const againTitle =
+    again &&
+    // Yesterday as the user lives it, not the day before the one shown (review of Fable 5.2 on PR #77).
+    (again.day === addDays(today(), -1)
+      ? t("log.again.yesterday")
+      : t("log.again.day %@", new Intl.DateTimeFormat(language(), { weekday: "long" }).format(new Date(`${again.day}T12:00:00`))));
+
   // Waits for a pause in typing, so every keystroke does not search online; an answer to an older term is dropped.
   useEffect(() => {
     if (query.trim() === "") {
@@ -111,6 +149,7 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
     // While an alert about the last code is open, the camera waits too.
     if (lookingUp.current || scanAlert) return;
     lookingUp.current = true;
+    setIsLookingUp(true);
     try {
       const result = await lookUp(supabase, core, code, new Date());
       if (result.kind === "found") {
@@ -125,6 +164,7 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
       setFailed(error instanceof Error ? error.message : "error.server");
     } finally {
       lookingUp.current = false;
+      setIsLookingUp(false);
     }
   }
 
@@ -210,6 +250,23 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
                     </span>
                   </ListRow>
                 </ListSection>
+                {/* Under scanning: it comes in a moment later and must not move them away from a finger (review of Fable
+                    5.2 on PR #77). */}
+                {again && againTitle && (
+                  <ListSection>
+                    <ListRow onClick={() => void repeat()} disabled={logging}>
+                      <span className="product-row">
+                        <Repeat aria-hidden="true" size={20} strokeWidth={2.2} />
+                        <span className="entry-text">
+                          <span>{againTitle}</span>
+                          <span className="footnote secondary again-names">
+                            {again.entries.map((entry) => entry.name).join(", ")} · {kcal(again.entries.reduce((total, entry) => total + entry.kcal, 0))}
+                          </span>
+                        </span>
+                      </span>
+                    </ListRow>
+                  </ListSection>
+                )}
                 {productSection("log.favorites", favorites)}
                 {productSection("log.recent", recent)}
                 {listsRead && favorites.length === 0 && recent.length === 0 && <ListSection footer={t("log.empty")} />}
@@ -224,18 +281,30 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
                   </div>
                 ) : (
                   results.own.length === 0 &&
-                  results.online.length === 0 && (
+                  results.online.length === 0 &&
+                  // One letter only searches what this browser and the user's own products hold: say to type on,
+                  // not "nothing found" (UNFORGET A2).
+                  (core.searchKey({ text: query }).key.length < onlineSearchMinimum ? (
+                    <ListSection footer={t("log.results.typeMore")} />
+                  ) : (
                     <ListSection footer={t("log.results.none")}>
                       <ListRow onClick={() => push({ kind: "addProduct" })}>{t("log.ownProduct")}</ListRow>
                     </ListSection>
-                  )
+                  ))
                 )}
               </>
             )}
           </List>
         </>
       )}
-      {scanning && <Scan onCode={(code) => void handleScan(code)} onCancel={() => setScanning(false)} />}
+      {scanning && (
+        <Scan
+          isBarcode={(code) => core.barcode({ text: code }).gtin !== undefined}
+          isLookingUp={isLookingUp}
+          onCode={(code) => void handleScan(code)}
+          onCancel={() => setScanning(false)}
+        />
+      )}
       {scanAlert?.kind === "unknown" && (
         <Alert
           title={t("scan.unknown.title")}

@@ -192,6 +192,28 @@ func entryEdit(_ request: EntryEditRequest) -> EntryEditAnswer {
     )
 }
 
+struct AgainDayRequest: Decodable {
+    struct Logged: Decodable {
+        let day: String
+        let meal: MealSlot
+    }
+
+    let meal: MealSlot
+    let day: String
+    let logged: [Logged]
+}
+
+struct AgainDayAnswer: Encodable {
+    /// The day whose meal can be logged again; none when there is none.
+    let day: String?
+}
+
+/// The meal to log again, as LogFoodViewModel.again on iOS (FoodLog.againDay, UNFORGET A7).
+func againDay(_ request: AgainDayRequest) throws -> AgainDayAnswer {
+    let logged = try request.logged.map { (day: try day($0.day, "logged.day"), meal: $0.meal) }
+    return AgainDayAnswer(day: FoodLog.againDay(for: request.meal, before: try day(request.day, "day"), logged: logged)?.isoString)
+}
+
 struct OwnProductRequest: Decodable {
     let name: String
     let brand: String

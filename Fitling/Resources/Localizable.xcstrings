@@ -3124,6 +3124,94 @@
         }
       }
     },
+    "log.results.typeMore": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Typ nog een letter om alle producten te doorzoeken."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type one more letter to search all products."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe noch einen Buchstaben, um alle Produkte zu durchsuchen."
+          }
+        }
+      }
+    },
+    "scan.manual.invalid": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit is geen geldige barcode. Kijk de cijfers nog eens na."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That’s not a valid barcode. Check the digits."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das ist kein gültiger Barcode. Prüfe die Ziffern noch einmal."
+          }
+        }
+      }
+    },
+    "scan.lookingUp": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Product opzoeken…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looking up the product…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Produkt wird gesucht…"
+          }
+        }
+      }
+    },
+    "photos.privacy.web": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je foto's staan alleen in deze browser, niet op onze server. Staat Fitling op je beginscherm, dan blijven ze bewaard; in een gewoon browsertabblad kan de browser ze na een tijd wissen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your photos are only in this browser, not on our server. With Fitling on your home screen they stay; in an ordinary browser tab the browser may clear them after a while."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deine Fotos sind nur in diesem Browser, nicht auf unserem Server. Liegt Fitling auf deinem Home-Bildschirm, bleiben sie erhalten; in einem normalen Browser-Tab kann der Browser sie nach einer Weile löschen."
+          }
+        }
+      }
+    },
     "log.results.none": {
       "localizations": {
         "nl": {
@@ -6391,19 +6479,19 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ voelt zich wat zwaar: de afgelopen week zat je boven je doel."
+            "value": "%@ voelt zich wat zwaar na een week boven je doel. Een paar dagen rond je doel en het gaat weer beter."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ feels a bit heavy: over the past week you were above your target."
+            "value": "%@ feels a bit heavy after a week above your target. A few days around your target and it gets better again."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ fühlt sich etwas schwer: In der letzten Woche lagst du über deinem Ziel."
+            "value": "%@ fühlt sich nach einer Woche über deinem Ziel etwas schwer. Ein paar Tage um dein Ziel herum, und es geht wieder besser."
           }
         }
       }
@@ -6413,19 +6501,19 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ is moe: de afgelopen week at je te weinig."
+            "value": "%@ is moe na een week met te weinig eten. Eet een paar dagen op je doel en de energie komt terug."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ is tired: over the past week you ate too little."
+            "value": "%@ is tired after a week of eating too little. Eat on target for a few days and the energy comes back."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ist müde: In der letzten Woche hast du zu wenig gegessen."
+            "value": "%@ ist müde nach einer Woche mit zu wenig Essen. Halte dich ein paar Tage an dein Ziel, und die Energie kommt zurück."
           }
         }
       }
@@ -14493,6 +14581,182 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kamera in den Einstellungen erlauben"
+          }
+        }
+      }
+    },
+    "app.loadingRules": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitling wordt klaargezet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getting Fitling ready"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitling wird vorbereitet"
+          }
+        }
+      }
+    },
+    "app.loadingRules.once": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alleen de eerste keer. Daarna start Fitling meteen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the first time. After that, Fitling starts right away."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur beim ersten Mal. Danach startet Fitling sofort."
+          }
+        }
+      }
+    },
+    "body.targets.title": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dagdoel bijwerken?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update your daily target?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tagesziel anpassen?"
+          }
+        }
+      }
+    },
+    "body.targets.message %@ %@ %@": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Met %1$@ wordt je dagdoel %2$@ in plaats van %3$@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At %1$@ your daily target becomes %2$@ instead of %3$@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit %1$@ wird dein Tagesziel %2$@ statt %3$@."
+          }
+        }
+      }
+    },
+    "body.targets.update": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bijwerken"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anpassen"
+          }
+        }
+      }
+    },
+    "body.targets.later": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niet nu"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not now"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht jetzt"
+          }
+        }
+      }
+    },
+    "log.again.yesterday": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hetzelfde als gisteren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same as yesterday"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie gestern"
+          }
+        }
+      }
+    },
+    "log.again.day %@": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hetzelfde als %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same as %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie am %@"
           }
         }
       }

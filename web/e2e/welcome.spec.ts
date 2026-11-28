@@ -96,6 +96,45 @@ test("creating an account that exists with another password turns to signing in"
   await expect(page.getByLabel(nl("auth.email.field"))).toHaveValue(user.email);
 });
 
+// The first time the rules take a while on a slow connection: the app says what it is doing and how far it is, instead
+// of a bare spinner, and carries on once they are there (UNFORGET A14).
+test("a slow first load of the rules says what it is doing", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/fitling-core.wasm.gz*", async (route) => {
+    await held;
+    await route.continue();
+  });
+  const user = await createUser({ profile: true, creature: true });
+  await signIn(page, user.email);
+  const loading = page.getByRole("progressbar", { name: nl("app.loadingRules") });
+  await expect(loading).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText(nl("app.loadingRules.once"))).toBeVisible();
+  // Said to a screen reader, and the screens under it out of reach of the keyboard until the rules are there (review of
+  // Fable 5.2 on PR #74).
+  await expect(page.getByRole("status")).toContainText(nl("app.loadingRules"));
+  await expect(page.locator(".app-screens")).toHaveAttribute("inert", "");
+  release();
+  await expect(page.locator('[data-screen="home"]')).toBeAttached({ timeout: 15_000 });
+  await expect(loading).toHaveCount(0);
+  await expect(page.locator(".app-screens")).not.toHaveAttribute("inert");
+});
+
+// Signing in after "account exists" fails for another reason, such as the network: that reason is told (review of
+// Fable 5.2 on PR #70).
+test("creating an account that exists without a connection says so", async ({ page }) => {
+  const user = await createUser({ profile: true, creature: true });
+  await signUpFindsAnAccount(page);
+  await page.route("**/auth/v1/token*", (route) => route.abort("internetdisconnected"));
+  await page.goto("./");
+  await page.getByTestId("welcome.signUp").click();
+  await page.getByLabel(nl("auth.email.field")).fill(user.email);
+  await page.getByLabel(nl("auth.password.field")).fill(password);
+  await page.getByTestId("auth.submit").click();
+  await expect(page.getByText(nl("error.network"))).toBeVisible();
+  await expect(page.getByTestId("auth.submit")).toHaveText(nl("auth.signUp.submit"));
+});
+
 test("a user with a profile and a partner lands on the tabs", async ({ page }) => {
   const user = await createUser({ profile: true, creature: true });
   await signIn(page, user.email);

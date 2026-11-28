@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "./fixtures";
-import { admin, createUser, nl, sharedProduct, signIn } from "./users";
+import { admin, createUser, foodEntry, localDay, nl, sharedProduct, signIn } from "./users";
 
 /** On Vandaag with a profile and a partner, the log sheet for breakfast open. */
 async function start(page: Page) {
@@ -46,6 +46,37 @@ test("theEmptyLogSheetWaitsForItsLists", async ({ page }) => {
 });
 
 // FoodLogTests and testLogAScannedProduct on iOS.
+// The same meal as on an earlier day comes back with one tap: what was eaten then, logged again today (UNFORGET A7).
+test("aMealIsLoggedAgainWithOneTap", async ({ page }, info) => {
+  const user = await createUser({ profile: true, creature: true });
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  for (const [name, kcal, minutes] of [["Havermout", 185, 1], ["Banaan", 105, 2]] as const) {
+    await foodEntry(user.id, { consumed_on: localDay(yesterday), meal: "breakfast", name, kcal, updated_at: new Date(Date.now() - 86_400_000 + minutes * 60_000).toISOString() });
+  }
+  await signIn(page, user.email);
+  await page.getByTestId("day.add.breakfast").click({ timeout: 15_000 });
+  const again = page.getByRole("button", { name: new RegExp(nl("log.again.yesterday")) });
+  await expect(again).toBeVisible();
+  // Below scanning and the own product: it comes in a moment later, and must not move them away from a finger already on
+  // its way (review of Fable 5.2 on PR #77).
+  const rows = page.locator('[data-screen="logFood"] .list-row-button');
+  await expect(rows.nth(0)).toContainText(nl("log.scan"));
+  await expect(rows.nth(1)).toContainText(nl("log.ownProduct"));
+  await expect(again).toContainText("Havermout, Banaan");
+  await expect(again).toContainText(/290\s?kcal/);
+  await page.screenshot({ path: `test-results/screens/${info.project.name}-nog-een-keer.png` });
+  await again.click();
+  await expect(page.locator('[data-screen="logFood"]')).toHaveCount(0);
+  await expect(page.getByTestId("day.kcal.breakfast")).toHaveText(/290\s?kcal/);
+  const { data } = await admin.from("food_entries").select("name").eq("user_id", user.id).eq("consumed_on", localDay()).order("updated_at");
+  expect(data?.map((row) => row.name)).toEqual(["Havermout", "Banaan"]);
+  // Breakfast is there now: opening it again offers nothing to log twice.
+  await page.getByTestId("day.add.breakfast").click();
+  await expect(page.getByTestId("log.scan")).toBeVisible();
+  await expect(page.getByRole("button", { name: new RegExp(nl("log.again.yesterday")) })).toHaveCount(0);
+});
+
 test("logAProductFromSearch", async ({ page }, info) => {
   const user = await start(page);
   const product = await sharedProduct("Volkorenbrood");
@@ -264,21 +295,30 @@ test("recentShowsEachProductOnce", async ({ page }) => {
   await expect(page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) })).toHaveCount(1);
 });
 
-// Two letters search the user's own products, not the shared ones. Checked once the search is done (review of web phase
-// 2: before, the test passed in the pause before the app searched at all).
+// One letter searches the user's own products, not the shared ones, and asks to type on instead of "Niets gevonden"
+// (UNFORGET A2). Checked once the search is done (review of web phase 2: before, the test passed in the pause before the
+// app searched at all). Shared products come from the function search_products since PR #67.
 test("aShortQueryStaysLocal", async ({ page }) => {
   await start(page);
-  await sharedProduct("ab");
   const shared: string[] = [];
   page.on("request", (request) => {
-    if (/\/rest\/v1\/products\?.*owner_id=is\.null/.test(request.url())) shared.push(request.url());
+    if (/\/rest\/v1\/rpc\/search_products/.test(request.url())) shared.push(request.url());
   });
   const own = page.waitForResponse((response) => /\/rest\/v1\/products\?.*owner_id=not\.is\.null/.test(response.url()));
-  await search(page, "ab");
+  await search(page, "a");
   await own;
-  await expect(page.getByText(nl("log.results.none"))).toBeVisible();
+  await expect(page.getByText(nl("log.results.typeMore"))).toBeVisible();
+  await expect(page.getByText(nl("log.results.none"))).toHaveCount(0);
   await expect(page.getByRole("heading", { name: nl("log.results.online") })).toHaveCount(0);
   expect(shared).toEqual([]);
+});
+
+// "ei" and "ui" are foods: two letters search all products (A2).
+test("twoLettersSearchAllProducts", async ({ page }) => {
+  const product = await sharedProduct("Ei");
+  await start(page);
+  await search(page, "ei");
+  await expect(page.getByRole("button", { name: new RegExp(product.name) })).toBeVisible({ timeout: 10_000 });
 });
 
 test("addAnOwnProductAndLogIt", async ({ page }, info) => {

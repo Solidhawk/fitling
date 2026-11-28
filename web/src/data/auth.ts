@@ -94,8 +94,13 @@ export class AuthService {
       try {
         await this.signIn(email, password);
         return;
-      } catch {
-        throw new Error("auth.error.userExists");
+      } catch (signInError) {
+        // Only a wrong password means "there is an account"; another reason, such as the network, is told as it is
+        // (review of Fable 5.2 on PR #70).
+        if (signInError instanceof Error && signInError.message === "auth.error.invalidCredentials") {
+          throw new Error("auth.error.userExists");
+        }
+        throw signInError;
       }
     }
     if (data.session?.user) {

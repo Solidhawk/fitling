@@ -401,6 +401,22 @@ struct TrainingFixture {
         #expect(log.measurements(of: .weight).count == 1)
     }
 
+    /// Only the newest weight is the weight now (UNFORGET A8): a later one on the same day is, one added for an earlier
+    /// day is not, and a waist is no weight (review of Fable 5.2 on PR #75).
+    @Test func onlyTheNewestWeightIsTheWeightNow() throws {
+        let log = BodyLog(context: fixture.context, userID: fixture.userID, usesMetric: true, timeZone: .gmt, now: { [now = fixture.now] in now })
+        let today = try #require(log.add(80, kind: .weight, on: fixture.today))
+        #expect(log.isNewestWeight(today))
+        let earlier = try #require(log.add(81, kind: .weight, on: fixture.today.adding(-3)))
+        #expect(!log.isNewestWeight(earlier))
+        let waist = try #require(log.add(85, kind: .waist, on: fixture.today))
+        #expect(!log.isNewestWeight(waist))
+        let later = BodyLog(context: fixture.context, userID: fixture.userID, usesMetric: true, timeZone: .gmt, now: { [now = fixture.now] in now.addingTimeInterval(60) })
+        let again = try #require(later.add(79.6, kind: .weight, on: fixture.today))
+        #expect(later.isNewestWeight(again))
+        #expect(!later.isNewestWeight(today))
+    }
+
     @Test func photosStayOutOfBackupsAndGoOnSignOut() throws {
         let folder = FileManager.default.temporaryDirectory.appending(path: "photos-\(UUID().uuidString)", directoryHint: .isDirectory)
         let store = ProgressPhotoStore(context: fixture.context, folder: folder, timeZone: .gmt, now: { [now = fixture.now] in now })

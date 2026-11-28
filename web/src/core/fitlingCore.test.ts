@@ -168,6 +168,8 @@ test("the rules Dagdoel shows and the ranges of typed targets", async () => {
   expect(rules.activityFactors.moderate).toBe(1.55);
   expect(rules.proteinPerKg.maintain).toBe(1.6);
   expect(rules.targetLimits).toEqual({ kcal: [1, 20000], proteinG: [0, 1000], carbsG: [0, 5000], fatG: [0, 2000] });
+  // A new weight that moves the daily target this much is asked about first (NutritionEngine.asksAfterWeighing, A8).
+  expect(rules.weighInAskKcal).toBe(50);
 });
 
 // NEVO turns names around ("Melk halfvolle") and has many matches: every word counts, best first (FoodLog.bestMatches).
@@ -219,6 +221,14 @@ test("the rules for Vandaag and logging (web phase 2)", async () => {
   expect(core.entryEdit({ logged: { kcal: 87.5, proteinG: 3.5 }, quantity: 35, newQuantity: 70.04 })).toEqual({ quantity: 70, nutrients: { kcal: 175, proteinG: 7 } });
   expect(core.entryEdit({ logged: { kcal: 87.5 }, quantity: 35, newQuantity: 0.04 })).toEqual({ problem: "tooLittle" });
   expect(core.entryEdit({ logged: { kcal: 87.5 }, quantity: 35 })).toEqual({});
+  // The same meal again: the latest day before that had it, a week back at most (FoodLog.againDay, UNFORGET A7).
+  const logged = [
+    { day: "2026-11-25", meal: "breakfast" as const },
+    { day: "2026-11-26", meal: "breakfast" as const },
+    { day: "2026-11-27", meal: "lunch" as const },
+  ];
+  expect(core.againDay({ meal: "breakfast", day: "2026-11-28", logged })).toEqual({ day: "2026-11-26" });
+  expect(core.againDay({ meal: "dinner", day: "2026-11-28", logged })).toEqual({});
   expect(core.ownProduct({ name: "x", brand: "", gtin: "", isMillilitre: false, kcal: 950 })).toEqual({});
   expect(core.dayTotals({ entries: [{ kcal: 100, proteinG: 5 }, { kcal: 50.5 }] })).toMatchObject({ kcal: 150.5, unknownProtein: 1, unknownFat: 2 });
 });

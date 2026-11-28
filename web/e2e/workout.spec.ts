@@ -91,6 +91,43 @@ test("restTimerStartsAfterAWorkingSet", async ({ page }) => {
   await expect(page.getByTestId("workout.rest")).toHaveCount(0);
 });
 
+// In the gym the phone lies down between sets: the screen stays on during a workout, and the end of a rest vibrates
+// where the browser can (UNFORGET A9). Both are stubbed: a test browser has neither.
+test("aWorkoutKeepsTheScreenOnAndTheEndOfARestVibrates", async ({ page }) => {
+  await page.addInitScript(() => {
+    const calls = { locks: 0, vibrations: 0 };
+    Object.assign(window, { fitlingCalls: calls });
+    Object.defineProperty(navigator, "wakeLock", {
+      configurable: true,
+      value: {
+        request: async () => {
+          calls.locks += 1;
+          return { released: false, release: async () => undefined, addEventListener: () => undefined };
+        },
+      },
+    });
+    Object.defineProperty(navigator, "vibrate", {
+      configurable: true,
+      value: () => {
+        calls.vibrations += 1;
+        return true;
+      },
+    });
+  });
+  await page.clock.install();
+  await openTraining(page);
+  await startFirstDay(page);
+  const calls = () => page.evaluate(() => (window as unknown as { fitlingCalls: { locks: number; vibrations: number } }).fitlingCalls);
+  await expect.poll(async () => (await calls()).locks).toBeGreaterThan(0);
+  const exerciseID = (await page.locator('[data-testid^="workout.log."]').first().getAttribute("data-testid"))!.replace("workout.log.", "");
+  await logSet(page, exerciseID, "40", "8");
+  await expect(page.getByTestId("workout.rest")).toContainText(nl("training.rest.title"));
+  expect((await calls()).vibrations).toBe(0);
+  await page.clock.fastForward("05:00");
+  await expect(page.getByTestId("workout.rest")).toContainText(nl("training.rest.done"));
+  await expect.poll(async () => (await calls()).vibrations).toBe(1);
+});
+
 test("finishingShowsTheRecords", async ({ page }, info) => {
   const programme = await firstProgramme();
   const items = await admin.from("program_exercises").select("exercise_id").eq("program_day_id", programme.days[0].id).order("position");
