@@ -229,5 +229,68 @@
     "licence": "CC BY-SA 4.0",
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "author": "Marife.altabano"
+  },
+  "uitsmijter": {
+    "file": "Uitsmijter ham kaas.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Uitsmijter_ham_kaas.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Weetjesman"
+  },
+  "split-pea-soup": {
+    "file": "Pea soup 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pea_soup_2.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Tiia Monto"
+  },
+  "chicken-soup": {
+    "file": "Chicken Noodle Soup US.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chicken_Noodle_Soup_US.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Nichijyou123"
+  },
+  "pumpkin-soup": {
+    "file": "-2021-11-01 Bowl of homemade pumpkin soup, Trimingham, Norfolk.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:-2021-11-01_Bowl_of_homemade_pumpkin_soup,_Trimingham,_Norfolk.JPG",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Kolforn"
+  },
+  "nicoise": {
+    "file": "French Salade nicoise (4520629896).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:French_Salade_nicoise_(4520629896).jpg",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Katrin Gilger"
+  },
+  "greek-salad": {
+    "file": "Flickr - cyclonebill - Græsk salat.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Gr%C3%A6sk_salat.jpg",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "cyclonebill"
+  },
+  "tuna-pasta-salad": {
+    "file": "Tuna pasta salad.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tuna_pasta_salad.jpg",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "FotoosVanRobin from Netherlands"
+  },
+  "falafel-pita": {
+    "file": "Pita felafel.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pita_felafel.jpg",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Gilabrand at English Wikipedia"
+  },
+  "broodje-gezond": {
+    "file": "20220822 Broodje gezond (cropped).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:20220822_Broodje_gezond_(cropped).jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Ziko van Dijk"
   }
 }
