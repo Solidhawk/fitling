@@ -385,6 +385,37 @@ struct FlowFixture {
         #expect(profile.kcalTarget != 2760)
     }
 
+    /// After weighing (UNFORGET A8): targets that follow the plan are offered for the new weight and taken only when the
+    /// user says so; once taken, the same weight offers nothing more.
+    @Test func aNewWeightOffersTheTargetsItLeadsTo() throws {
+        let profile = fixture.insertProfile()
+        let viewModel = makeViewModel(profile)
+        var body = try #require(profile.bodyProfile)
+        body.weightKg = 90
+        let offered = try #require(viewModel.targetsAfterWeighing(90))
+        #expect(offered == NutritionEngine.plan(for: body, on: fixture.today).targets)
+        #expect(profile.weightKg != 90)
+
+        viewModel.takeWeight(90)
+        #expect(profile.weightKg == 90)
+        #expect(profile.targets == offered)
+        #expect(profile.needsPush)
+        #expect(try periods().count == 1)
+        #expect(viewModel.targetsAfterWeighing(90) == nil)
+    }
+
+    /// Targets set by hand are the user's: a new weight asks nothing and leaves them, and goes into the profile alone.
+    @Test func aNewWeightKeepsTargetsSetByHand() throws {
+        let profile = fixture.insertProfile(manualTargets: true)
+        let viewModel = makeViewModel(profile)
+        #expect(viewModel.targetsAfterWeighing(90) == nil)
+        viewModel.takeWeight(90)
+        #expect(profile.weightKg == 90)
+        #expect(profile.kcalTarget == 2760)
+        #expect(profile.targetsAreManual)
+        #expect(try periods().isEmpty)
+    }
+
     @Test func saveTargetsOutOfRangeThrows() {
         let viewModel = makeViewModel(fixture.insertProfile())
         #expect(throws: ProfileViewModel.TargetsError.outOfRange(field: "kcal")) {
