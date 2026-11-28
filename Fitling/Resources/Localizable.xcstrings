@@ -265,6 +265,28 @@
         }
       }
     },
+    "auth.error.userExists": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er is al een account met dit e-mailadres. Log in met je wachtwoord."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There’s already an account with this email address. Sign in with your password."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit dieser E-Mail-Adresse gibt es schon ein Konto. Melde dich mit deinem Passwort an."
+          }
+        }
+      }
+    },
     "auth.error.invalidCredentials": {
       "localizations": {
         "nl": {

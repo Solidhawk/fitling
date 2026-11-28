@@ -18,6 +18,7 @@ export function failureKey(error: unknown): string {
       return "auth.error.rateLimited";
     }
     if (error.code === "invalid_credentials") return "auth.error.invalidCredentials";
+    if (error.code === "user_already_exists") return "auth.error.userExists";
     if (error.code === "email_not_confirmed") return "auth.error.emailNotConfirmed";
     if (error.code === "weak_password") return "auth.error.weakPassword";
   }
@@ -83,7 +84,20 @@ export class AuthService {
 
   /** With email confirmation on there is no session yet: the user waits for the link. */
   async signUp(email: string, password: string): Promise<void> {
-    const { data } = await this.run(() => this.client.auth.signUp({ email, password, options: { emailRedirectTo: this.redirectTo } }));
+    let data;
+    try {
+      ({ data } = await this.run(() => this.client.auth.signUp({ email, password, options: { emailRedirectTo: this.redirectTo } })));
+    } catch (error) {
+      if (!(error instanceof Error && error.message === "auth.error.userExists")) throw error;
+      // Already an account for this address (email confirmation off): the same password signs in, as someone who
+      // forgot they signed up expects. Otherwise the form says there is an account (UNFORGET A1).
+      try {
+        await this.signIn(email, password);
+        return;
+      } catch {
+        throw new Error("auth.error.userExists");
+      }
+    }
     if (data.session?.user) {
       this.set({ kind: "signedIn", userID: data.session.user.id, email });
     } else {

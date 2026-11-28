@@ -7,6 +7,7 @@ extension AuthFailure {
     var messageKey: String? {
         switch self {
         case .invalidCredentials: "auth.error.invalidCredentials"
+        case .userExists: "auth.error.userExists"
         case .emailNotConfirmed: "auth.error.emailNotConfirmed"
         case .weakPassword: "auth.error.weakPassword"
         case .rateLimited: "auth.error.rateLimited"
@@ -113,6 +114,15 @@ final class EmailAuthViewModel {
             switch mode {
             case .signUp: try await auth.signUp(email: email, password: password)
             case .signIn: try await auth.signIn(email: email, password: password)
+            }
+        } catch .userExists {
+            // Already an account for this address: the same password signs in, as someone who forgot they signed up
+            // expects. Otherwise the form says so and turns to signing in, the address kept (UNFORGET A1).
+            do throws(AuthFailure) {
+                try await auth.signIn(email: email, password: password)
+            } catch {
+                mode = .signIn
+                messageKey = AuthFailure.userExists.messageKey
             }
         } catch .emailNotConfirmed {
             // The auth state has moved to "confirm your email"; that screen explains it.

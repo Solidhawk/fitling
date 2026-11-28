@@ -4,7 +4,7 @@ import { useHistoryStack } from "../historyStack";
 import { useScrollPerDepth } from "../scrollPerDepth";
 import { t } from "../i18n";
 import { species } from "../partner/species";
-import { SecondaryButton } from "../ui/Buttons";
+import { PrimaryButton, SecondaryButton } from "../ui/Buttons";
 import { FigureTile } from "../ui/FigureTile";
 import { EmailAuth } from "./EmailAuth";
 import { ForgotPassword } from "./ForgotPassword";
@@ -51,8 +51,13 @@ export function Welcome({ auth }: { auth: AuthService }) {
         </div>
       </div>
       <div className="welcome-actions">
+        {/* Someone opening the link is mostly new: creating an account comes first (UNFORGET A10). The web has only
+            email, so the two choices stand apart instead of one button that guesses. */}
+        <PrimaryButton onClick={() => push({ kind: "email", mode: "signUp" })} data-testid="welcome.signUp">
+          {t("auth.signUp.title")}
+        </PrimaryButton>
         <SecondaryButton onClick={() => push({ kind: "email", mode: "signIn" })} data-testid="welcome.email">
-          {t("welcome.email")}
+          {t("auth.signIn.title")}
         </SecondaryButton>
       </div>
     </main>

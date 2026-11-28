@@ -487,6 +487,9 @@ p {
 .welcome-actions {
   position: sticky;
   bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
   padding: var(--space-l) var(--space-l) max(var(--space-l), env(safe-area-inset-bottom));
   background-color: var(--ground);
 }
