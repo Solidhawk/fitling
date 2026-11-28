@@ -333,10 +333,33 @@ test("aShareThatFailsKeepsTheFormAndSaysSo", async ({ page }) => {
   await page.route(submitProduct, (route) => route.fulfill({ status: 500, contentType: "application/json", body: '{"error":"server_error"}' }));
   await ownProductToShare(page);
   await page.getByTestId("product.add.save").click();
-  await expect(page.getByText(nl("product.share.failed"))).toBeVisible();
+  // Read out, not only shown (review of Fable 5.2 on PR #69).
+  await expect(page.getByRole("alert")).toHaveText(nl("product.share.failed"));
   await expect(page.locator('[data-page="addProduct"]')).toBeVisible();
   const { data } = await admin.from("products").select("id").eq("owner_id", user.id);
   expect(data).toEqual([]);
+  // Switching sharing off takes the reason away: saving now keeps the product for the user alone.
+  await page.getByTestId("product.add.share").uncheck();
+  await expect(page.getByRole("alert")).toHaveCount(0);
+});
+
+// Without a connection the reason says that switching sharing off still saves the product (review of PR #69).
+test("aShareWithoutAConnectionSaysSharingCanBeSwitchedOff", async ({ page }) => {
+  await start(page);
+  await page.route(submitProduct, (route) => route.abort("internetdisconnected"));
+  await ownProductToShare(page);
+  await page.getByTestId("product.add.save").click();
+  await expect(page.getByRole("alert")).toHaveText(nl("product.share.offline"));
+});
+
+// The switch goes off with the barcode, so another barcode does not come back already shared (review of PR #69).
+test("theShareSwitchGoesOffWithTheBarcode", async ({ page }) => {
+  await start(page);
+  await ownProductToShare(page);
+  await page.getByTestId("product.add.barcode").fill("");
+  await expect(page.getByTestId("product.add.share")).toHaveCount(0);
+  await page.getByTestId("product.add.barcode").fill("8712100849084");
+  await expect(page.getByTestId("product.add.share")).not.toBeChecked();
 });
 
 // A shared row from a user was never checked by us: the portion asks to compare it with the package (ARCHITECTURE §5).

@@ -453,6 +453,28 @@ struct FoodFixture {
         #expect(fixture.diary.searchLocally("appeltaart").isEmpty)
     }
 
+    /// Without a connection the reason says that switching sharing off still saves; switching it off takes the reason
+    /// away (review of Fable 5.2 on PR #69).
+    @Test func switchingSharingOffTakesTheReasonAway() async {
+        fixture.sharing.failure = .network
+        let viewModel = filledIn()
+        viewModel.shares = true
+        #expect(await viewModel.save() == nil)
+        #expect(viewModel.shareFailure == .network)
+        #expect(viewModel.shareFailureKey == "product.share.offline")
+        viewModel.shares = false
+        #expect(viewModel.shareFailure == nil)
+        #expect(await viewModel.save() != nil)
+    }
+
+    /// The switch goes off with the barcode, so another barcode does not come back already shared.
+    @Test func theShareSwitchGoesOffWithTheBarcode() {
+        let viewModel = filledIn()
+        viewModel.shares = true
+        viewModel.gtin = ""
+        #expect(!viewModel.shares)
+    }
+
     @Test func withoutABarcodeThereIsNothingToShare() async {
         let viewModel = filledIn(gtin: nil)
         #expect(!viewModel.canShare)
