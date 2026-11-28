@@ -100,6 +100,22 @@ test("aNewWeightKeepsTargetsSetByHand", async ({ page }) => {
   expect(data).toEqual({ kcal_target: 2500, targets_are_manual: true });
 });
 
+// A weight that came in from another device while Lichaam was open is newer than one added for an earlier day here:
+// the profile keeps the newer one (review of Fable 5.2 on PR #75).
+test("aWeightForAnEarlierDayLeavesANewerOneFromAnotherDevice", async ({ page }) => {
+  const user = await openTraining(page);
+  await page.getByRole("button", { name: nl("body.title") }).click();
+  await expect(page.getByTestId("body.value")).toBeVisible();
+  await admin.from("body_measurements").insert({ id: crypto.randomUUID(), user_id: user.id, measured_on: daysBefore(0), kind: "weight", value: 80, updated_at: new Date().toISOString() });
+  await page.getByTestId("body.value").fill("72");
+  await page.getByLabel(nl("body.date")).fill(daysBefore(2));
+  await page.getByRole("button", { name: nl("body.add") }).click();
+  await expect(page.getByTestId("body.measurement")).toHaveCount(2, { timeout: 15_000 });
+  await expect(page.getByRole("alertdialog")).toHaveCount(0);
+  const { data } = await admin.from("profiles").select("weight_kg, kcal_target").eq("id", user.id).single();
+  expect(data).toEqual({ weight_kg: 80, kcal_target: 2760 });
+});
+
 test.describe("around midnight in Tokyo", () => {
   test.use({ timezoneId: "Asia/Tokyo" });
 
@@ -141,6 +157,8 @@ test("anEmptyDateFieldMeansTodayAndAPickedDayStays", async ({ page }) => {
     { measured_on: daysBefore(1), value: 80.9 },
     { measured_on: daysBefore(0), value: 80.4 },
   ]);
+  // The weight of today is the weight now; the one for yesterday leaves the profile on it (A8).
+  await expect.poll(async () => (await admin.from("profiles").select("weight_kg").eq("id", user.id).single()).data?.weight_kg).toBe(80.4);
 });
 
 // A double tap stores one measurement, not two (UNFORGET S42).

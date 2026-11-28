@@ -418,6 +418,15 @@ struct FlowFixture {
         #expect(profile.targets == NutritionEngine.plan(for: body, on: fixture.today).targets)
     }
 
+    /// The same weight again changes nothing, so nothing is sent (review of Fable 5.2 on PR #75).
+    @Test func theSameWeightSendsNothing() throws {
+        let profile = fixture.insertProfile()
+        let viewModel = makeViewModel(profile)
+        viewModel.takeWeight(try #require(profile.bodyProfile).weightKg)
+        #expect(!profile.needsPush)
+        #expect(try periods().isEmpty)
+    }
+
     /// Targets set by hand are the user's: a new weight asks nothing and leaves them, and goes into the profile alone.
     @Test func aNewWeightKeepsTargetsSetByHand() throws {
         let profile = fixture.insertProfile(manualTargets: true)
