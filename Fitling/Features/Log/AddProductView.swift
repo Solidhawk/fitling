@@ -156,10 +156,18 @@ struct AddProductView: View {
         return status == .denied || status == .restricted
     }
 
+    /// The label stays next to the value, so filled in the numbers still say which is which (UNFORGET A12), as in the
+    /// recipe form.
     private func numberField(_ key: LocalizedStringKey, value: Binding<Double?>, identifier: String) -> some View {
-        TextField(key, value: value, format: .number)
-            .keyboardType(.decimalPad)
-            .monospacedDigit()
-            .accessibilityIdentifier(identifier)
+        HStack {
+            Text(key)
+            Spacer()
+            TextField(key, value: value, format: .number)
+                .keyboardType(.decimalPad)
+                .multilineTextAlignment(.trailing)
+                .monospacedDigit()
+                .frame(maxWidth: 120)
+                .accessibilityIdentifier(identifier)
+        }
     }
 }
