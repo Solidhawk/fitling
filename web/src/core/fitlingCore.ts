@@ -482,6 +482,11 @@ export interface FitlingCore {
     quantity: number;
     nutrients: Required<Pick<Nutrients, "kcal">> & Nutrients;
   } | null;
+  /** A logged entry at another amount, scaled from what it was logged with (Portion.rescaled); no nutrients when the row would be refused. */
+  entryEdit(input: { logged: Nutrients; quantity: number; newQuantity?: number }): {
+    nutrients?: Required<Pick<Nutrients, "kcal">> & Nutrients;
+    problem?: "tooLittle" | "tooMuch";
+  };
   ownProduct(input: {
     name: string;
     brand: string;
@@ -646,6 +651,7 @@ export async function loadCore(wasm: ArrayBuffer): Promise<FitlingCore> {
     recentProducts: (input) => call("recentProducts", input) as ReturnType<FitlingCore["recentProducts"]>,
     portion: (input) => call("portion", input) as PortionAnswer,
     logEntry: (input) => call("logEntry", input) as ReturnType<FitlingCore["logEntry"]>,
+    entryEdit: (input) => call("entryEdit", input) as ReturnType<FitlingCore["entryEdit"]>,
     ownProduct: (input) => call("ownProduct", input) as ReturnType<FitlingCore["ownProduct"]>,
     dayTotals: (input) => call("dayTotals", input) as DayTotals,
     partnerSnapshot: (input) => call("partnerSnapshot", input) as PartnerSnapshot,
