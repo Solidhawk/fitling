@@ -6,7 +6,7 @@ import { lookUp } from "../data/lookup";
 import { onlineSearchMinimum, type Product, productName, searchProducts } from "../data/products";
 import { supabase } from "../data/supabase";
 import { useHistoryStack } from "../historyStack";
-import { addDays } from "../day";
+import { addDays, today } from "../day";
 import { kcal } from "../format";
 import { language, t } from "../i18n";
 import { Alert } from "../ui/Alert";
@@ -113,7 +113,8 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
 
   const againTitle =
     again &&
-    (again.day === addDays(day, -1)
+    // Yesterday as the user lives it, not the day before the one shown (review of Fable 5.2 on PR #77).
+    (again.day === addDays(today(), -1)
       ? t("log.again.yesterday")
       : t("log.again.day %@", new Intl.DateTimeFormat(language(), { weekday: "long" }).format(new Date(`${again.day}T12:00:00`))));
 
@@ -235,21 +236,6 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
           <List>
             {query.trim() === "" ? (
               <>
-                {again && againTitle && (
-                  <ListSection>
-                    <ListRow onClick={() => void repeat()} disabled={logging}>
-                      <span className="product-row">
-                        <Repeat aria-hidden="true" size={20} strokeWidth={2.2} />
-                        <span className="entry-text">
-                          <span>{againTitle}</span>
-                          <span className="footnote secondary">
-                            {again.entries.map((entry) => entry.name).join(", ")} · {kcal(again.entries.reduce((total, entry) => total + entry.kcal, 0))}
-                          </span>
-                        </span>
-                      </span>
-                    </ListRow>
-                  </ListSection>
-                )}
                 <ListSection>
                   <ListRow onClick={() => setScanning(true)}>
                     <span className="inline-action" data-testid="log.scan">
@@ -264,6 +250,23 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
                     </span>
                   </ListRow>
                 </ListSection>
+                {/* Under scanning: it comes in a moment later and must not move them away from a finger (review of Fable
+                    5.2 on PR #77). */}
+                {again && againTitle && (
+                  <ListSection>
+                    <ListRow onClick={() => void repeat()} disabled={logging}>
+                      <span className="product-row">
+                        <Repeat aria-hidden="true" size={20} strokeWidth={2.2} />
+                        <span className="entry-text">
+                          <span>{againTitle}</span>
+                          <span className="footnote secondary again-names">
+                            {again.entries.map((entry) => entry.name).join(", ")} · {kcal(again.entries.reduce((total, entry) => total + entry.kcal, 0))}
+                          </span>
+                        </span>
+                      </span>
+                    </ListRow>
+                  </ListSection>
+                )}
                 {productSection("log.favorites", favorites)}
                 {productSection("log.recent", recent)}
                 {listsRead && favorites.length === 0 && recent.length === 0 && <ListSection footer={t("log.empty")} />}

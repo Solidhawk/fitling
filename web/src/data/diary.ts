@@ -92,12 +92,12 @@ export async function entriesBetween(client: SupabaseClient, first: IsoDay, last
 }
 
 /**
- * The meal to log again (LogFoodViewModel.again, UNFORGET A7): the latest day within a week before `day` that had it,
- * with what was eaten then, in the order it was logged.
+ * The meal to log again (LogFoodViewModel.again, UNFORGET A7): the latest day within six days before `day` that had it,
+ * with what was eaten then, in the order it was logged; nothing when `day` has that meal already.
  */
 export async function mealAgain(client: SupabaseClient, core: FitlingCore, meal: Meal, day: IsoDay): Promise<{ day: IsoDay; entries: FoodEntry[] } | undefined> {
-  // The week FoodLog.againDays looks back over.
-  const entries = await entriesBetween(client, addDays(day, -7), addDays(day, -1));
+  // The days FoodLog.againDays looks back over, and the day itself: a meal it has already is not offered again.
+  const entries = await entriesBetween(client, addDays(day, -6), day);
   const found = core.againDay({ meal, day, logged: entries.map((entry) => ({ day: entry.consumedOn, meal: entry.meal })) }).day;
   if (!found) return undefined;
   return { day: found, entries: entries.filter((entry) => entry.consumedOn === found && entry.meal === meal) };

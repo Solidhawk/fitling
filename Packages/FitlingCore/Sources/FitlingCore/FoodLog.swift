@@ -11,12 +11,15 @@ public enum FoodLog {
     public static let recentLimit = 20
     /// The database keeps at most this many characters of a name.
     public static let nameLimit = 200
-    /// How many days back "the same as" looks for a meal to log again (UNFORGET A7).
-    public static let againDays = 7
+    /// How many days back "the same as" looks for a meal to log again (UNFORGET A7): six, so a weekday never names the
+    /// day shown itself.
+    public static let againDays = 6
 
     /// The latest day before `day`, at most `againDays` back, on which `meal` was logged: the meal the user can log
-    /// again with one tap. Nil when there is none.
+    /// again with one tap. Nil when there is none, and when `day` has that meal already: a tap would log it twice.
+    /// `logged` holds the days before and `day` itself.
     public static func againDay(for meal: MealSlot, before day: Day, logged: [(day: Day, meal: MealSlot)]) -> Day? {
+        if logged.contains(where: { $0.meal == meal && $0.day == day }) { return nil }
         let earliest = day.adding(-againDays)
         return logged.filter { $0.meal == meal && $0.day < day && $0.day >= earliest }.map(\.day).max()
     }

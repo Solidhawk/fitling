@@ -58,10 +58,10 @@ struct FoodDiary {
         return entry
     }
 
-    /// The meal to log again (UNFORGET A7): the latest day within a week before `day` that had it, with what was eaten
-    /// then, in the order it was logged.
+    /// The meal to log again (UNFORGET A7): the latest day within six days before `day` that had it, with what was eaten
+    /// then, in the order it was logged; nothing when `day` has that meal already.
     func mealAgain(_ meal: MealSlot, before day: Day) -> (day: Day, entries: [FoodEntry])? {
-        let days = (1...FoodLog.againDays).map { day.adding(-$0).isoString }
+        let days = (0...FoodLog.againDays).map { day.adding(-$0).isoString }
         let descriptor = FetchDescriptor<FoodEntry>(
             predicate: #Predicate<FoodEntry> { days.contains($0.consumedOn) && $0.deletedAt == nil },
             sortBy: [SortDescriptor(\.updatedAt)]
