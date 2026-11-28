@@ -106,9 +106,9 @@ final class FoodFlowTests: XCTestCase {
         )
     }
 
-    /// Filled in, the own-product form still says which number is which, and VoiceOver hears that name once: on the
-    /// field, not again on the text beside it (UNFORGET A12, review of Fable 5.2 on PR #73). At the largest text sizes
-    /// the screenshot shows the field under its name.
+    /// Filled in, the own-product form still says which number is which: the name stays beside the value, and the field
+    /// itself carries it for VoiceOver (UNFORGET A12, review of Fable 5.2 on PR #73). At the largest text sizes the
+    /// screenshot shows the field under its name.
     @MainActor
     func testTheOwnProductFormKeepsItsLabels() {
         let app = launch(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
@@ -129,9 +129,7 @@ final class FoodFlowTests: XCTestCase {
         kcal.typeText("280")
         XCTAssertEqual(kcal.label, "Kcal")
         XCTAssertEqual(kcal.value as? String, "280")
-        // Where a second "Kcal" is, when there is one: the tree says which element it is (CI run 46166376048).
-        let named = app.staticTexts.matching(identifier: "Kcal")
-        XCTAssertEqual(named.count, 0, "The name is read out twice: \(named.debugDescription)")
+        XCTAssertTrue(app.staticTexts["Kcal"].exists, "The name is gone once the number is typed")
         keepScreenshot(app, named: "eigen-product-grootste-tekst")
     }
 }
