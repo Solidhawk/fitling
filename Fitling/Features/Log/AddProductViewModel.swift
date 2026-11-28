@@ -9,7 +9,11 @@ import FitlingCore
 final class AddProductViewModel {
     var name = ""
     var brand = ""
-    var gtin: String
+    var gtin: String {
+        // Without a barcode there is nothing to share it under: the switch goes off, so another barcode does not come
+        // back already shared (review of Fable 5.2 on PR #69).
+        didSet { if !canShare { shares = false } }
+    }
     var isMillilitre = false
     var servingSize: Double?
     var kcal: Double?
@@ -32,10 +36,23 @@ final class AddProductViewModel {
     private(set) var labelNote: LabelNote?
     private(set) var isReadingLabel = false
     /// Share with everyone for the barcode (UNFORGET S14). Off unless the user turns it on: privacy is the default.
-    var shares = false
+    var shares = false {
+        // Switched off, the product is saved for the user alone: a reason for a failed share no longer applies.
+        didSet { if !shares { shareFailure = nil } }
+    }
     /// Why the last share did not work; the form stays open with it.
     private(set) var shareFailure: ShareFailure?
     private(set) var isSaving = false
+
+    /// The text for the last failed share. Without a connection it says that switching sharing off still saves.
+    var shareFailureKey: String? {
+        switch shareFailure {
+        case nil: nil
+        case .network: "product.share.offline"
+        case .rateLimited: "product.share.rateLimited"
+        case .rejected: "product.share.failed"
+        }
+    }
     /// What the last photo put in the form. A next photo may replace those values while the user leaves them as they
     /// are; what the user typed or changed stays.
     private var fromLabel = NutritionLabel()
@@ -127,7 +144,8 @@ final class AddProductViewModel {
     /// Shares first when asked, and saves the private copy only when that worked: a share that fails leaves nothing
     /// half done, and the form stays open to try again or to switch sharing off.
     func save() async -> Product? {
-        guard let fields else { return nil }
+        // A second tap while sharing would share twice and save two copies.
+        guard !isSaving, let fields else { return nil }
         // Stored under the user's own language; other languages fall back to it (`LocalizedText`).
         let language = Locale.preferredLanguages.first.map { String($0.prefix { $0 != "-" && $0 != "_" }) } ?? "nl"
         if shares, fields.gtin != nil {

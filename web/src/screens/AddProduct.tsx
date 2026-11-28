@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FitlingCore } from "../core/fitlingCore";
 import { addOwnProduct, type Product, shareProduct } from "../data/products";
 import { supabase } from "../data/supabase";
@@ -51,6 +51,13 @@ export function AddProduct({
     fat: parseNumber(numbers.fat),
     servingSize: parseNumber(numbers.servingSize),
   });
+
+  // Without a barcode there is nothing to share it under: the switch goes off, so another barcode does not come back
+  // already shared (review of Fable 5.2 on PR #69).
+  const canShare = fields?.gtin !== undefined;
+  useEffect(() => {
+    if (!canShare) setShares(false);
+  }, [canShare]);
 
   async function save() {
     if (!fields) return;
@@ -133,13 +140,17 @@ export function AddProduct({
                   className="switch"
                   data-testid="product.add.share"
                   checked={shares}
-                  onChange={(event) => setShares(event.target.checked)}
+                  onChange={(event) => {
+                    setShares(event.target.checked);
+                    // Switched off, the product is saved for the user alone: a reason for a failed share no longer applies.
+                    if (!event.target.checked) setFailed(undefined);
+                  }}
                 />
               </label>
             </ListRow>
           </ListSection>
         )}
-        <ListSection footer={failed ? <span className="message">{t(failed)}</span> : t("product.add.rules")}>
+        <ListSection footer={failed ? <span className="message" role="alert">{t(failed)}</span> : t("product.add.rules")}>
           <div className="button-row">
             <PrimaryButton disabled={!fields || saving} data-testid="product.add.save" onClick={() => void save()}>
               {t("product.add.save")}

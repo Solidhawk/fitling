@@ -8014,6 +8014,28 @@
         }
       }
     },
+    "product.share.offline": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geen verbinding om te delen. Zet delen uit om het product nu alleen voor jezelf te bewaren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No connection to share. Turn sharing off to keep the product just for yourself now."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Verbindung zum Teilen. Schalte das Teilen aus, um das Produkt jetzt nur für dich zu speichern."
+          }
+        }
+      }
+    },
     "product.share.rateLimited": {
       "localizations": {
         "nl": {
@@ -8041,19 +8063,19 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gedeeld door een andere gebruiker. Controleer de waarden met de verpakking."
+            "value": "Gedeeld door een gebruiker van Fitling. Controleer de waarden met de verpakking."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shared by another user. Check the values against the package."
+            "value": "Shared by a Fitling user. Check the values against the package."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Von einer anderen Person geteilt. Prüfe die Werte mit der Verpackung."
+            "value": "Von einer Person bei Fitling geteilt. Prüfe die Werte mit der Verpackung."
           }
         }
       }

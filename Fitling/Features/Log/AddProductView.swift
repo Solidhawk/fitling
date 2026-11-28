@@ -64,7 +64,12 @@ struct AddProductView: View {
             Section {
                 SubmitButton(title: "product.add.save", isWorking: viewModel.isSaving) {
                     Task {
-                        if let product = await viewModel.save() { onSaved(product) }
+                        if let product = await viewModel.save() {
+                            onSaved(product)
+                        } else if let key = viewModel.shareFailureKey {
+                            // Read out: focus stays on Save, and the reason is in a footer further up.
+                            AccessibilityNotification.Announcement(String(localized: String.LocalizationValue(key))).post()
+                        }
                     }
                 }
                 .disabled(!viewModel.canSave || viewModel.isSaving)
@@ -143,12 +148,7 @@ struct AddProductView: View {
 
     /// What sharing means, or why the last share did not work.
     private var shareFooter: LocalizedStringResource {
-        switch viewModel.shareFailure {
-        case nil: "product.add.share.footer"
-        case .network: "error.network"
-        case .rateLimited: "product.share.rateLimited"
-        case .rejected: "product.share.failed"
-        }
+        LocalizedStringResource(String.LocalizationValue(viewModel.shareFailureKey ?? "product.add.share.footer"))
     }
 
     private var cameraRefused: Bool {

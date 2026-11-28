@@ -179,6 +179,6 @@ test("sharingSendsTheFieldsSubmitProductReads", async () => {
 test("aShareThatFailsSaysWhy", async () => {
   const failing = (error: unknown) => ({ functions: { invoke: async () => ({ data: null, error }) } }) as unknown as SupabaseClient;
   await expect(shareProduct(failing(new FunctionsHttpError(new Response(null, { status: 429 }))), appeltaart, "nl")).rejects.toThrow("product.share.rateLimited");
-  await expect(shareProduct(failing(new FunctionsFetchError(new TypeError("offline"))), appeltaart, "nl")).rejects.toThrow("error.network");
+  await expect(shareProduct(failing(new FunctionsFetchError(new TypeError("offline"))), appeltaart, "nl")).rejects.toThrow("product.share.offline");
   await expect(shareProduct(failing(new FunctionsHttpError(new Response(null, { status: 500 }))), appeltaart, "nl")).rejects.toThrow("product.share.failed");
 });

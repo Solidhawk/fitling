@@ -179,7 +179,8 @@ export async function shareProduct(client: SupabaseClient, fields: OwnProductFie
   const { error } = await client.functions.invoke("submit-product", { body: sent });
   if (!error) return;
   if (error instanceof FunctionsHttpError && (error.context as Response).status === 429) throw new Error("product.share.rateLimited");
-  if (error instanceof FunctionsFetchError || noNetwork()) throw new Error("error.network");
+  // Without a connection the reason says that switching sharing off still saves (review of Fable 5.2 on PR #69).
+  if (error instanceof FunctionsFetchError || noNetwork()) throw new Error("product.share.offline");
   throw new Error("product.share.failed");
 }
 
