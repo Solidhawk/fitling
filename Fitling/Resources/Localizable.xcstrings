@@ -14011,6 +14011,72 @@
         }
       }
     },
+    "account.delete.body.web": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit verwijdert je account en al je gegevens, in deze browser en op onze server. Dit kan niet ongedaan worden gemaakt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This deletes your account and all your data, in this browser and on our server. This can’t be undone."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dadurch werden dein Konto und alle deine Daten gelöscht, in diesem Browser und auf unserem Server. Das lässt sich nicht rückgängig machen."
+          }
+        }
+      }
+    },
+    "auth.verify.body.web %@": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We hebben een link gestuurd naar %@. Open hem in deze browser om verder te gaan."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We sent a link to %@. Open it in this browser to continue."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wir haben einen Link an %@ geschickt. Öffne ihn in diesem Browser, um weiterzumachen."
+          }
+        }
+      }
+    },
+    "auth.reset.sent.web": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als er een account met dit adres is, krijg je een mail."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If there’s an account with this address, you’ll get an email."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn es ein Konto mit dieser Adresse gibt, bekommst du eine E-Mail."
+          }
+        }
+      }
+    },
     "account.unsynced.body.web": {
       "comment": "Web: signing out while something logged without a connection still waits in this browser (account.unsynced.body says iPhone, UNFORGET S38).",
       "localizations": {

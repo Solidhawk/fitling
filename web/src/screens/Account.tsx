@@ -149,7 +149,7 @@ export function DeleteAccount({ auth, onBack }: { auth: AuthService; onBack: () 
       <NavBar title={t("account.delete")} back={t("account.title")} onBack={onBack} large />
       <List>
         <ListSection>
-          <ListRow>{t("account.delete.body")}</ListRow>
+          <ListRow>{t("account.delete.body.web")}</ListRow>
         </ListSection>
         <ListSection footer={message(messageKey)}>
           <button type="button" className="list-row list-row-button destructive" disabled={working} onClick={() => setConfirming(true)}>
@@ -160,7 +160,7 @@ export function DeleteAccount({ auth, onBack }: { auth: AuthService; onBack: () 
       {confirming && (
         <ActionSheet
           title={t("account.delete")}
-          message={t("account.delete.body")}
+          message={t("account.delete.body.web")}
           actions={[{ label: t("account.delete.confirm"), destructive: true, onSelect: () => void remove() }]}
           onCancel={() => setConfirming(false)}
         />

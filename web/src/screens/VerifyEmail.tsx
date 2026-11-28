@@ -29,7 +29,7 @@ export function VerifyEmail({ auth, email }: { auth: AuthService; email: string 
         <Mail size={30} strokeWidth={2.2} />
       </span>
       <h1 className="large-title flush">{t("auth.verify.title")}</h1>
-      <p>{t("auth.verify.body %@", email)}</p>
+      <p>{t("auth.verify.body.web %@", email)}</p>
       <SecondaryButton onClick={() => void resend()} disabled={working}>
         {t("auth.verify.resend")}
       </SecondaryButton>
