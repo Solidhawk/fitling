@@ -104,6 +104,31 @@ import Testing
         #expect(Portion.problem(per100: mistyped, quantity: 300, unit: .gram, servingSize: nil) == nil)
     }
 
+    /// A logged entry at another amount scales from what it was logged with, so a product changed since does not change
+    /// it (UNFORGET A6); a macro the product did not know stays unknown, and both are kept to one decimal.
+    @Test func aLoggedEntryScalesFromWhatItWasLoggedWith() {
+        let logged = Nutrients(kcal: 120.6, proteinG: 2.1, carbsG: nil, fatG: 3)
+        #expect(Portion.rescaled(logged, from: 30, to: 60) == Nutrients(kcal: 241.2, proteinG: 4.2, carbsG: nil, fatG: 6))
+        #expect(Portion.rescaled(logged, from: 30, to: 30) == logged)
+        #expect(Portion.rescaled(logged, from: 30, to: 10.04) == Nutrients(kcal: 40.2, proteinG: 0.7, carbsG: nil, fatG: 1))
+        #expect(Portion.rescaled(logged, from: 30, to: nil) == nil)
+    }
+
+    /// The same limits as a new portion: an amount the row cannot hold is said, not sent.
+    @Test func aLoggedEntrySaysWhyItCannotTakeAnAmount() {
+        let chocolate = Nutrients(kcal: 540, proteinG: 7, carbsG: 57, fatG: 31)
+        #expect(Portion.rescaled(chocolate, from: 100, to: 0.04) == nil)
+        #expect(Portion.rescaleProblem(chocolate, from: 100, to: 0.04) == .tooLittle)
+        #expect(Portion.rescaled(chocolate, from: 100, to: 3700) != nil)
+        #expect(Portion.rescaled(chocolate, from: 100, to: 3800) == nil)
+        #expect(Portion.rescaleProblem(chocolate, from: 100, to: 3800) == .tooMuch)
+        let water = Nutrients(kcal: 0, proteinG: 0, carbsG: 0, fatG: 0)
+        #expect(Portion.rescaled(water, from: 250, to: 10_000) != nil)
+        #expect(Portion.rescaleProblem(water, from: 250, to: 10_001) == .tooMuch)
+        #expect(Portion.rescaleProblem(chocolate, from: 100, to: 250) == nil)
+        #expect(Portion.rescaleProblem(chocolate, from: 100, to: nil) == nil)
+    }
+
     @Test func withoutKcalThePackageValueDecides() {
         let preview = Nutrients(kcal: 100, proteinG: nil, carbsG: nil, fatG: nil)
         #expect(!Portion.canSave(preview: nil, needsKcal: false, kcalOnPackage: nil))

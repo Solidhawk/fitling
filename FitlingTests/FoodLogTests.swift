@@ -590,6 +590,78 @@ struct FoodFixture {
         #expect(entry.needsPush)
     }
 
+    /// A logged entry takes another amount and meal. What it holds scales from what it was logged with, not from the
+    /// product as it is now, and the change goes to the server (UNFORGET A6).
+    @Test func aLoggedEntryCanBeChanged() throws {
+        let profile = fixture.profile()
+        let product = fixture.product("Brood")
+        let portion = fixture.portion(product, meal: .breakfast)
+        portion.unit = .gram
+        portion.quantity = 100
+        let entry = try #require(portion.save())
+        entry.needsPush = false
+        product.kcal100 = 999
+
+        let edit = EntryEditViewModel(entry: entry, diary: fixture.diary)
+        #expect(edit.quantity == 100)
+        #expect(edit.meal == .breakfast)
+        edit.quantity = 150
+        edit.meal = .lunch
+        #expect(edit.preview?.kcal == 375)
+        #expect(edit.problem == nil)
+        #expect(edit.save())
+
+        let viewModel = fixture.dayViewModel(profile)
+        #expect(viewModel.kcal(of: .breakfast) == 0)
+        #expect(viewModel.kcal(of: .lunch) == 375)
+        #expect(entry.quantity == 150)
+        #expect(entry.proteinG == 15)
+        #expect(entry.fatG == 7.5)
+        #expect(entry.needsPush)
+    }
+
+    /// An amount the row cannot hold is said and not saved, as for a new portion.
+    @Test func aChangedEntryTheDatabaseWouldRefuseIsNotSaved() throws {
+        let portion = fixture.portion(fixture.product("Brood"))
+        portion.unit = .gram
+        portion.quantity = 100
+        let entry = try #require(portion.save())
+        let edit = EntryEditViewModel(entry: entry, diary: fixture.diary)
+        edit.quantity = 0.04
+        #expect(edit.problem == .tooLittle)
+        #expect(!edit.canSave)
+        #expect(!edit.save())
+        #expect(entry.quantity == 100)
+        edit.quantity = nil
+        #expect(edit.problem == nil)
+        #expect(!edit.canSave)
+    }
+
+    /// The last glass of the day comes off; another day keeps its water, and nothing is taken from an empty day.
+    @Test func theLastGlassCanBeTakenBack() throws {
+        let viewModel = fixture.dayViewModel(fixture.profile())
+        #expect(!viewModel.canRemoveGlass)
+        viewModel.show(fixture.today.adding(-1))
+        viewModel.addGlass()
+        viewModel.show(fixture.today)
+        viewModel.addGlass()
+        viewModel.addGlass()
+        #expect(viewModel.canRemoveGlass)
+
+        viewModel.removeGlass()
+        #expect(viewModel.waterMl == 250)
+        viewModel.removeGlass()
+        viewModel.removeGlass()
+        #expect(viewModel.waterMl == 0)
+        #expect(!viewModel.canRemoveGlass)
+        viewModel.show(fixture.today.adding(-1))
+        #expect(viewModel.waterMl == 250)
+
+        let glasses = try fixture.context.fetch(FetchDescriptor<WaterEntry>())
+        #expect(glasses.filter { $0.deletedAt != nil }.count == 2)
+        #expect(glasses.allSatisfy(\.needsPush))
+    }
+
     @Test func workoutEnergyRaisesTheTargetWhenChosen() {
         let profile = fixture.profile(kcal: 2500, countsWorkouts: true)
         fixture.context.insert(DayActivity(day: fixture.today, workoutKcal: 400, updatedAt: fixture.now))

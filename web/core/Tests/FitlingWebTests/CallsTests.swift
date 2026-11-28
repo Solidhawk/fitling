@@ -181,6 +181,16 @@ import FitlingCore
         #expect(String(decoding: data, as: UTF8.self) == "null")
     }
 
+    @Test func aLoggedEntryTakesAnotherAmount() throws {
+        let edit = try answer("entryEdit", #"{"logged":{"kcal":87.5,"proteinG":3.5},"quantity":35,"newQuantity":70}"#)
+        #expect(number((edit["nutrients"] as? [String: Any])?["kcal"]) == 175)
+        #expect(number((edit["nutrients"] as? [String: Any])?["proteinG"]) == 7)
+        #expect(edit["problem"] == nil)
+        let tooLittle = try answer("entryEdit", #"{"logged":{"kcal":87.5},"quantity":35,"newQuantity":0.04}"#)
+        #expect(tooLittle["nutrients"] == nil)
+        #expect(tooLittle["problem"] as? String == "tooLittle")
+    }
+
     @Test func anOwnProductIsCheckedAndRounded() throws {
         let fields = try answer("ownProduct", #"{"name":" Oma's appeltaart ","brand":"Bakkerij Jansen","gtin":"","isMillilitre":false,"kcal":280.44,"protein":3.2,"carbs":38,"servingSize":120}"#)["fields"] as? [String: Any]
         #expect(fields?["name"] as? String == "Oma's appeltaart")
