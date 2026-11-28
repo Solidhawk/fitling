@@ -13,6 +13,7 @@ struct LogFoodView: View {
     @State private var viewModel: LogFoodViewModel
     @State private var path: [LogStep] = []
     @State private var scanning = false
+    @State private var pickingRecipe = false
     @Environment(\.dismiss) private var dismiss
     private let onLogged: () -> Void
     private let sharing: any ProductSharing
@@ -20,6 +21,7 @@ struct LogFoodView: View {
     enum LogStep: Hashable {
         case portion(UUID)
         case addProduct(gtin: String?)
+        case recipe(UUID)
     }
 
     init(viewModel: LogFoodViewModel, sharing: any ProductSharing, onLogged: @escaping () -> Void) {
@@ -44,6 +46,13 @@ struct LogFoodView: View {
                         } label: {
                             Label("log.ownProduct", systemImage: "square.and.pencil")
                         }
+                        // A recipe straight away, not only from the week menu (UNFORGET A7).
+                        Button {
+                            pickingRecipe = true
+                        } label: {
+                            Label("log.recipe", systemImage: "fork.knife")
+                        }
+                        .accessibilityIdentifier("log.recipe")
                         .accessibilityIdentifier("log.ownProduct")
                     }
                     .listRowBackground(Color.card)
@@ -128,6 +137,18 @@ struct LogFoodView: View {
                         path.removeLast()
                         path.append(.portion(product.id))
                     }
+                case let .recipe(id):
+                    if let recipe = viewModel.recipe(id) {
+                        RecipePortionView(
+                            viewModel: RecipePortionViewModel(recipe: recipe, diary: viewModel.diary, meal: viewModel.meal, day: viewModel.day),
+                            onSaved: onLogged
+                        )
+                    }
+                }
+            }
+            .sheet(isPresented: $pickingRecipe) {
+                RecipePicker(recipes: viewModel.recipes(), title: "log.recipe") { recipe in
+                    path.append(.recipe(recipe.id))
                 }
             }
             .sheet(isPresented: $scanning) {

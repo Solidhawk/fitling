@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { FitlingCore, IsoDay, QuantityUnit } from "../core/fitlingCore";
+import type { FitlingCore, IsoDay, MenuRecipe, QuantityUnit } from "../core/fitlingCore";
 import { failure } from "./failure";
 import { keep, kept, keptAnswer, rowsBetween, send } from "./offline";
 import { allRows, type Keyset } from "./pages";
@@ -224,6 +224,47 @@ export async function updateEntry(
     updated_at: now.toISOString(),
   };
   await send(client, { table: "food_entries", kind: "update", row });
+}
+
+/**
+ * A recipe logged straight from the log sheet (FoodDiary.logRecipe, UNFORGET A7): as servings, under its title, with
+ * the recipe it came from, holding its values per serving times the servings. Throws the text key of the reason when
+ * the row would be refused; without a connection it waits, as a log does.
+ */
+export async function logRecipe(
+  client: SupabaseClient,
+  core: FitlingCore,
+  entry: {
+    userID: string;
+    recipe: Pick<MenuRecipe, "id" | "kcalPerServing" | "proteinGPerServing" | "carbsGPerServing" | "fatGPerServing">;
+    title: string;
+    servings: number;
+    meal: Meal;
+    day: IsoDay;
+    now: Date;
+  },
+): Promise<void> {
+  const { recipe } = entry;
+  const perServing = { kcal: recipe.kcalPerServing, proteinG: recipe.proteinGPerServing, carbsG: recipe.carbsGPerServing, fatG: recipe.fatGPerServing };
+  const { quantity, nutrients, problem } = core.entryEdit({ logged: perServing, quantity: 1, newQuantity: entry.servings });
+  if (!nutrients || quantity === undefined) throw new Error(problem === "tooLittle" ? "portion.tooLittle" : "portion.tooMuch");
+  const row = {
+    id: crypto.randomUUID(),
+    user_id: entry.userID,
+    consumed_on: entry.day,
+    meal: entry.meal,
+    product_id: null,
+    recipe_id: recipe.id,
+    name: entry.title,
+    quantity,
+    quantity_unit: "serving",
+    kcal: nutrients.kcal,
+    protein_g: nutrients.proteinG ?? null,
+    carbs_g: nutrients.carbsG ?? null,
+    fat_g: nutrients.fatG ?? null,
+    updated_at: entry.now.toISOString(),
+  };
+  await send(client, { table: "food_entries", kind: "insert", row });
 }
 
 /**

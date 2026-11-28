@@ -1,8 +1,9 @@
-import { Repeat, ScanBarcode, Search, SquarePen } from "lucide-react";
+import { CookingPot, Repeat, ScanBarcode, Search, SquarePen } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import type { FitlingCore, IsoDay } from "../core/fitlingCore";
+import type { FitlingCore, IsoDay, MenuRecipe, RecipeSummary } from "../core/fitlingCore";
 import { favoriteProducts, type FoodEntry, logAgain, type Meal, mealAgain, recentProducts } from "../data/diary";
 import { lookUp } from "../data/lookup";
+import { loadMenu } from "../data/menu";
 import { onlineSearchMinimum, type Product, productName, searchProducts } from "../data/products";
 import { supabase } from "../data/supabase";
 import { useHistoryStack } from "../historyStack";
@@ -16,9 +17,16 @@ import { NavBar } from "../ui/NavBar";
 import { ProductRow } from "../ui/ProductRow";
 import { AddProduct } from "./AddProduct";
 import { Portion } from "./Portion";
+import { RecipePortion } from "./RecipePortion";
+import { RecipePicker } from "./Recipes";
 import { Scan } from "./Scan";
 
-type Step = { kind: "list" } | { kind: "portion"; product: Product } | { kind: "addProduct"; gtin?: string };
+type Step =
+  | { kind: "list" }
+  | { kind: "portion"; product: Product }
+  | { kind: "addProduct"; gtin?: string }
+  | { kind: "recipes"; recipes: RecipeSummary[]; rows: MenuRecipe[] }
+  | { kind: "recipe"; recipe: MenuRecipe; title: string };
 
 /** What a scan led to that needs the user: nobody knows the barcode, or there is no connection. */
 type ScanAlert = { kind: "unknown"; gtin: string } | { kind: "unavailable" };
@@ -98,6 +106,17 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
       current = false;
     };
   }, [core, meal, day]);
+
+  /** Shared and own recipes, as the menu orders them, to log one straight away (UNFORGET A7). */
+  async function openRecipes() {
+    try {
+      const { steps: _, ...menu } = await loadMenu(supabase, today());
+      const overview = core.menuOverview({ menu: { userID, today: today(), languages: [...navigator.languages], ...menu } });
+      push({ kind: "recipes", recipes: overview.recipes, rows: menu.recipes });
+    } catch (error) {
+      setFailed(error instanceof Error ? error.message : "error.server");
+    }
+  }
 
   async function repeat() {
     if (!again || logging) return;
@@ -201,6 +220,32 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
           onSaved={close}
         />
       )}
+      {step.kind === "recipes" && (
+        <RecipePicker
+          core={core}
+          title={t("log.recipe")}
+          recipes={step.recipes}
+          onPick={(id) => {
+            const recipe = step.rows.find((row) => row.id === id);
+            const summary = step.recipes.find((row) => row.id === id);
+            if (recipe && summary) setStack((current) => [...current.slice(0, -1), { kind: "recipe", recipe, title: summary.title }]);
+          }}
+          onCancel={back}
+        />
+      )}
+      {step.kind === "recipe" && (
+        <RecipePortion
+          core={core}
+          userID={userID}
+          recipe={step.recipe}
+          title={step.title}
+          meal={meal}
+          day={day}
+          back={title}
+          onBack={back}
+          onSaved={close}
+        />
+      )}
       {step.kind === "addProduct" && (
         <AddProduct
           core={core}
@@ -247,6 +292,13 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
                     <span className="inline-action" data-testid="log.ownProduct">
                       <SquarePen aria-hidden="true" size={20} strokeWidth={2.2} />
                       <span>{t("log.ownProduct")}</span>
+                    </span>
+                  </ListRow>
+                  {/* A recipe straight away, not only from the week menu (UNFORGET A7). */}
+                  <ListRow onClick={() => void openRecipes()}>
+                    <span className="inline-action" data-testid="log.recipe">
+                      <CookingPot aria-hidden="true" size={20} strokeWidth={2.2} />
+                      <span>{t("log.recipe")}</span>
                     </span>
                   </ListRow>
                 </ListSection>

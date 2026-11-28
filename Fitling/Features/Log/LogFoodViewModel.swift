@@ -65,6 +65,16 @@ final class LogFoodViewModel {
         again = diary.mealAgain(meal, before: day).map { MealAgain(day: $0.day, entries: $0.entries) }
     }
 
+    /// Shared and own recipes, to log one straight away (UNFORGET A7); none without a profile on this device.
+    func recipes() -> [Recipe] {
+        guard let profile = diary.context.profile(of: diary.userID) else { return [] }
+        return MenuStore(context: diary.context, profile: profile).recipes()
+    }
+
+    func recipe(_ id: UUID) -> Recipe? {
+        recipes().first { $0.id == id }
+    }
+
     /// What was eaten then, logged again today.
     func logAgain() {
         guard let again else { return }
