@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Goal, MenuPreferences, Targets } from "../core/fitlingCore";
+import type { FitlingCore, Goal, MenuDiet, MenuPreferences, Targets } from "../core/fitlingCore";
 import { mealSlots } from "../data/menu";
 import { t } from "../i18n";
 import { menuDays, type MenuOptions } from "../menu/texts";
@@ -11,6 +11,7 @@ import { PickerRow } from "../ui/PickerRow";
 import { Stepper } from "../ui/Stepper";
 
 const tags = ["meat", "fish", "dairy", "egg", "gluten", "nuts", "soy", "sesame"];
+const diets: MenuDiet[] = ["everything", "vegetarian", "vegan"];
 const cookLimits = ["", "15", "30", "45", "60"];
 const goals: Goal[] = ["lose", "build_muscle", "maintain", "recomp"];
 
@@ -26,10 +27,18 @@ function Toggle({ label, checked, onChange, testID }: { label: string; checked: 
 }
 
 /**
- * The menu preferences as list sections: which meals, what to leave out, cooking time and meal prep
+ * The menu preferences as list sections: which meals, the diet, what to leave out, cooking time and meal prep
  * (MenuPreferenceSections). Shared by the preferences sheet and the menu generator; every change is saved at once.
  */
-export function MenuPreferenceSections({ preferences, onChange }: { preferences: MenuPreferences; onChange: (preferences: MenuPreferences) => void }) {
+export function MenuPreferenceSections({
+  core,
+  preferences,
+  onChange,
+}: {
+  core: FitlingCore;
+  preferences: MenuPreferences;
+  onChange: (preferences: MenuPreferences) => void;
+}) {
   return (
     <>
       <ListSection header={t("menu.prefs.meals")}>
@@ -47,6 +56,17 @@ export function MenuPreferenceSections({ preferences, onChange }: { preferences:
             }}
           />
         ))}
+      </ListSection>
+      {/* Vegetarian or vegan in one tap; the tags below show what that leaves out (MenuDiet). */}
+      <ListSection footer={t("menu.prefs.diet.footer")}>
+        <PickerRow
+          label={t("menu.prefs.diet")}
+          value={core.menuDiet({ excludedTags: preferences.excludedTags }).diet}
+          options={diets.map((diet) => [diet, t(`menu.diet.${diet}`)])}
+          onChange={(diet: MenuDiet) =>
+            onChange({ ...preferences, excludedTags: core.menuDiet({ excludedTags: preferences.excludedTags, choose: diet }).excludedTags })
+          }
+        />
       </ListSection>
       <ListSection header={t("menu.prefs.without")}>
         {tags.map((tag) => (
@@ -79,17 +99,19 @@ export function MenuPreferenceSections({ preferences, onChange }: { preferences:
 
 /** Which meals the menu plans, what to leave out, how long cooking may take and meal prep (MenuPreferencesView). */
 export function MenuPreferencesSheet({
+  core,
   preferences,
   onChange,
   onDone,
 }: {
+  core: FitlingCore;
   preferences: MenuPreferences;
   onChange: (preferences: MenuPreferences) => void;
   onDone: () => void;
 }) {
   return (
     <FormSheet title={t("menu.preferences")} saveLabel={t("common.ok")} onSave={onDone} onCancel={onDone} cancel={false}>
-      <MenuPreferenceSections preferences={preferences} onChange={onChange} />
+      <MenuPreferenceSections core={core} preferences={preferences} onChange={onChange} />
     </FormSheet>
   );
 }
@@ -99,6 +121,7 @@ export function MenuPreferencesSheet({
  * (MenuGeneratorView). It opens with the choices of the last menu.
  */
 export function MenuGenerator({
+  core,
   initial,
   targets,
   preferences,
@@ -106,6 +129,7 @@ export function MenuGenerator({
   onMake,
   onCancel,
 }: {
+  core: FitlingCore;
   initial: MenuOptions;
   /** The kcal a menu for that goal plans for; undefined is the daily target. */
   targets: (goal?: Goal) => Targets;
@@ -161,7 +185,7 @@ export function MenuGenerator({
             {goals.map(goalRow)}
           </div>
         </ListSection>
-        <MenuPreferenceSections preferences={preferences} onChange={onPreferences} />
+        <MenuPreferenceSections core={core} preferences={preferences} onChange={onPreferences} />
       </div>
       <div className="bottom-bar">
         <PrimaryButton onClick={() => onMake(goal ? { days, goal } : { days })} data-testid="menu.generator.make">

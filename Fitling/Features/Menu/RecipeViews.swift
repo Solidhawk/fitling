@@ -290,13 +290,12 @@ struct MenuPreferencesView: View {
     }
 }
 
-/// The menu preferences as list sections: which meals, what to leave out, cooking time and meal
-/// prep. Shared by the preferences sheet and the menu generator; every change is saved at once.
+/// The menu preferences as list sections: which meals, the diet, what to leave out, cooking time
+/// and meal prep. Shared by the preferences sheet and the menu generator; every change is saved at once.
 struct MenuPreferenceSections: View {
     let store: MenuStore
     let preferences: MenuPreferences
 
-    static let tags = ["meat", "fish", "dairy", "egg", "gluten", "nuts", "soy", "sesame"]
     static let cookLimits: [Int?] = [nil, 15, 30, 45, 60]
 
     var body: some View {
@@ -315,12 +314,30 @@ struct MenuPreferenceSections: View {
             }
         }
         .listRowBackground(Color.card)
+        // Vegetarian or vegan in one tap; the toggles below show what that leaves out (MenuDiet).
         Section {
-            ForEach(Self.tags, id: \.self) { tag in
+            Picker("menu.prefs.diet", selection: Binding(
+                get: { MenuDiet(excluding: preferences.excludedTags) },
+                set: { diet in
+                    preferences.excludedTags = diet.choose(from: preferences.excludedTags)
+                    store.save(preferences)
+                }
+            )) {
+                ForEach(MenuDiet.allCases, id: \.self) { diet in
+                    Text(dietKey(diet)).tag(diet)
+                }
+            }
+            .tint(Color.ink)
+        } footer: {
+            Text("menu.prefs.diet.footer").footerStyle()
+        }
+        .listRowBackground(Color.card)
+        Section {
+            ForEach(MenuDiet.tags, id: \.self) { tag in
                 Toggle(tagKey(tag), isOn: Binding(
                     get: { preferences.excludedTags.contains(tag) },
                     set: { isOn in
-                        preferences.excludedTags = Self.tags.filter { $0 == tag ? isOn : preferences.excludedTags.contains($0) }
+                        preferences.excludedTags = MenuDiet.tags.filter { $0 == tag ? isOn : preferences.excludedTags.contains($0) }
                         store.save(preferences)
                     }
                 ))
@@ -353,6 +370,14 @@ struct MenuPreferenceSections: View {
             Text("menu.prefs.mealPrep.footer").footerStyle()
         }
         .listRowBackground(Color.card)
+    }
+
+    private func dietKey(_ diet: MenuDiet) -> LocalizedStringKey {
+        switch diet {
+        case .everything: "menu.diet.everything"
+        case .vegetarian: "menu.diet.vegetarian"
+        case .vegan: "menu.diet.vegan"
+        }
     }
 
     private func tagKey(_ tag: String) -> LocalizedStringKey {
