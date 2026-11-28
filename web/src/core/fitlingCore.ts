@@ -449,6 +449,8 @@ export interface ProfileRules {
   proteinPerKg: Record<Goal, number>;
   /** Lowest and highest value of each target the user may type. */
   targetLimits: Record<keyof Targets, [number, number]>;
+  /** How far a new weight moves the daily target before the user is asked about it (NutritionEngine.asksAfterWeighing). */
+  weighInAskKcal: number;
 }
 
 /** The rules of FitlingCore, the same code as in the iOS app (D-24). */
@@ -482,6 +484,10 @@ export interface FitlingCore {
     quantity: number;
     nutrients: Required<Pick<Nutrients, "kcal">> & Nutrients;
   } | null;
+  /** The latest day before `day`, a week back at most, that had `meal`: the meal to log again (FoodLog.againDay). */
+  againDay(input: { meal: "breakfast" | "lunch" | "dinner" | "snack"; day: IsoDay; logged: { day: IsoDay; meal: "breakfast" | "lunch" | "dinner" | "snack" }[] }): {
+    day?: IsoDay;
+  };
   ownProduct(input: {
     name: string;
     brand: string;
@@ -646,6 +652,7 @@ export async function loadCore(wasm: ArrayBuffer): Promise<FitlingCore> {
     recentProducts: (input) => call("recentProducts", input) as ReturnType<FitlingCore["recentProducts"]>,
     portion: (input) => call("portion", input) as PortionAnswer,
     logEntry: (input) => call("logEntry", input) as ReturnType<FitlingCore["logEntry"]>,
+    againDay: (input) => call("againDay", input) as ReturnType<FitlingCore["againDay"]>,
     ownProduct: (input) => call("ownProduct", input) as ReturnType<FitlingCore["ownProduct"]>,
     dayTotals: (input) => call("dayTotals", input) as DayTotals,
     partnerSnapshot: (input) => call("partnerSnapshot", input) as PartnerSnapshot,

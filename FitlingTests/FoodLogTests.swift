@@ -132,6 +132,40 @@ struct FoodFixture {
         #expect(entry.needsPush)
     }
 
+    /// The same meal as on an earlier day comes back with one tap: what was eaten then, as it was then, logged again
+    /// today in the same order; another meal or a day more than a week back does not (UNFORGET A7).
+    @Test func aMealIsLoggedAgainAsItWasThen() throws {
+        let bread = fixture.product("Brood")
+        let cheese = fixture.product("Kaas")
+        let earlier = FoodDiary(context: fixture.context, userID: fixture.userID, now: { [now = fixture.now] in now.addingTimeInterval(-2 * 86_400) })
+        let later = FoodDiary(context: fixture.context, userID: fixture.userID, now: { [now = fixture.now] in now.addingTimeInterval(-2 * 86_400 + 60) })
+        try #require(earlier.log(bread, quantity: 70, unit: .gram, meal: .breakfast, on: fixture.today.adding(-2), languages: ["nl"]))
+        try #require(later.log(cheese, quantity: 20, unit: .gram, meal: .breakfast, on: fixture.today.adding(-2), languages: ["nl"]))
+        bread.kcal100 = 999
+
+        let viewModel = fixture.logViewModel(meal: .breakfast)
+        let again = try #require(viewModel.again)
+        // Worked out before #expect: a closure inside it counts as one that can throw (Swift 6).
+        let names = again.entries.map(\.name)
+        #expect(again.day == fixture.today.adding(-2))
+        #expect(names == ["Brood", "Kaas"])
+        #expect(again.kcal == 225)
+        viewModel.logAgain()
+
+        let logged = fixture.diary.entries(on: fixture.today)
+        let loggedNames = logged.map(\.name)
+        let loggedKcal = logged.map(\.kcal)
+        let asBreakfastToSend = logged.filter { $0.meal == "breakfast" && $0.needsPush }.count
+        #expect(loggedNames == ["Brood", "Kaas"])
+        #expect(loggedKcal == [175, 50])
+        #expect(asBreakfastToSend == 2)
+        let dinner = fixture.logViewModel(meal: .dinner).again
+        #expect(dinner == nil)
+        // Logged again, breakfast is not offered once more: a second tap would log it twice.
+        let twice = fixture.logViewModel(meal: .breakfast).again
+        #expect(twice == nil)
+    }
+
     @Test func editingAProductLaterDoesNotChangeOldEntries() throws {
         let product = fixture.product("Yoghurt", kcal: 60)
         let portion = fixture.portion(product)

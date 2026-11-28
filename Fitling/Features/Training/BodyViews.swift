@@ -6,15 +6,26 @@ import FitlingCore
 /// Body weight and circumferences: a chart, the list and a row to add one (TASKS 4.8).
 struct BodyView: View {
     let log: BodyLog
+    /// The profile, so a new weight can carry the daily target with it (UNFORGET A8).
+    let profile: ProfileViewModel?
     @State private var kind: MeasurementKind = .weight
+    /// A new weight whose targets the user is asked about.
+    @State private var weighing: Weighing?
     @State private var measurements: [BodyMeasurement] = []
     @State private var value: Double?
     /// Nil while the user leaves it at today: the day is then the one of the moment of adding, also past midnight with
     /// the screen still open (UNFORGET S53). A day the user picked stays.
     @State private var picked: Date?
 
-    init(log: BodyLog) {
+    init(log: BodyLog, profile: ProfileViewModel? = nil) {
         self.log = log
+        self.profile = profile
+    }
+
+    struct Weighing: Identifiable {
+        let weightKg: Double
+        let targets: NutritionTargets
+        var id: Double { weightKg }
     }
 
     /// One `now` for what is shown and for the last day that can be picked, so the two never disagree.
@@ -65,9 +76,10 @@ struct BodyView: View {
                 DatePicker("body.date", selection: day(now: now), in: ...now, displayedComponents: .date)
                     .tint(Color.ink)
                 Button("body.add") {
-                    if let value, log.add(value, kind: kind, on: Day(picked ?? .now, timeZone: .current)) != nil {
+                    if let value, let added = log.add(value, kind: kind, on: Day(picked ?? .now, timeZone: .current)) {
                         self.value = nil
                         reload()
+                        weighed(added)
                     }
                 }
                 .disabled(value.flatMap { log.storedValue($0, kind: kind) } == nil)
@@ -103,6 +115,34 @@ struct BodyView: View {
         .navigationTitle("body.title")
         .onAppear(perform: reload)
         .onChange(of: kind) { _, _ in reload() }
+        .alert("body.targets.title", isPresented: Binding(get: { weighing != nil }, set: { if !$0 { weighing = nil } }), presenting: weighing) { weighing in
+            Button("body.targets.update") { profile?.takeWeight(weighing.weightKg) }
+                .accessibilityIdentifier("body.targets.update")
+            Button("body.targets.later", role: .cancel) {}
+        } message: { weighing in
+            Text("body.targets.message \(weightText(weighing.weightKg)) \(kcalText(weighing.targets.kcal)) \(kcalText(profile?.profile.kcalTarget ?? 0))")
+        }
+    }
+
+    /// Only the newest weight is the weight now: one added for an earlier day leaves the profile as it is. Targets that
+    /// follow the plan and move noticeably are asked about; otherwise the weight goes into the profile at once, and
+    /// targets that follow the plan move with it.
+    private func weighed(_ measurement: BodyMeasurement) {
+        guard let profile, log.isNewestWeight(measurement) else { return }
+        if let targets = profile.targetsAfterWeighing(measurement.value) {
+            weighing = Weighing(weightKg: measurement.value, targets: targets)
+        } else {
+            profile.takeWeight(measurement.value)
+        }
+    }
+
+    private func weightText(_ kilograms: Double) -> String {
+        let shown = BodyMeasurements.displayValue(kilograms, kind: .weight, usesMetric: log.usesMetric)
+        return "\(shown.formatted(.number.precision(.fractionLength(0...1)))) \(log.weightSymbol)"
+    }
+
+    private func kcalText(_ kcal: Int) -> String {
+        Measurement(value: Double(kcal), unit: UnitEnergy.kilocalories).formatted(.measurement(width: .abbreviated, usage: .asProvided))
     }
 
     private func reload() {

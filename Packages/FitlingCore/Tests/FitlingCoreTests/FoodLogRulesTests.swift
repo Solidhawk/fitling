@@ -104,6 +104,29 @@ import Testing
         #expect(Portion.problem(per100: mistyped, quantity: 300, unit: .gram, servingSize: nil) == nil)
     }
 
+    /// The same meal again comes from the latest day before that had it, six days back at most, so never a day with the
+    /// same weekday as the one shown (UNFORGET A7, review of Fable 5.2 on PR #77).
+    @Test func theSameMealAgainComesFromTheLatestDayThatHadIt() throws {
+        let today = try #require(Day(year: 2026, month: 11, day: 28))
+        let logged: [(day: Day, meal: MealSlot)] = [
+            (today.adding(-3), .breakfast), (today.adding(-1), .lunch), (today.adding(-2), .breakfast),
+            (today.adding(-6), .snack), (today.adding(-7), .dinner),
+        ]
+        #expect(FoodLog.againDay(for: .breakfast, before: today, logged: logged) == today.adding(-2))
+        #expect(FoodLog.againDay(for: .lunch, before: today, logged: logged) == today.adding(-1))
+        #expect(FoodLog.againDay(for: .snack, before: today, logged: logged) == today.adding(-6))
+        #expect(FoodLog.againDay(for: .dinner, before: today, logged: logged) == nil)
+        #expect(FoodLog.againDay(for: .dinner, before: today.adding(-1), logged: logged) == today.adding(-7))
+    }
+
+    /// A meal the shown day already has is not offered again: one tap would log it twice (review of Fable 5.2 on PR #77).
+    @Test func aMealTheDayAlreadyHasIsNotOfferedAgain() throws {
+        let today = try #require(Day(year: 2026, month: 11, day: 28))
+        let logged: [(day: Day, meal: MealSlot)] = [(today.adding(-1), .breakfast), (today, .breakfast), (today.adding(-1), .lunch)]
+        #expect(FoodLog.againDay(for: .breakfast, before: today, logged: logged) == nil)
+        #expect(FoodLog.againDay(for: .lunch, before: today, logged: logged) == today.adding(-1))
+    }
+
     @Test func withoutKcalThePackageValueDecides() {
         let preview = Nutrients(kcal: 100, proteinG: nil, carbsG: nil, fatG: nil)
         #expect(!Portion.canSave(preview: nil, needsKcal: false, kcalOnPackage: nil))

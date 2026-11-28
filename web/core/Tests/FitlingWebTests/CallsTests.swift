@@ -132,6 +132,7 @@ import FitlingCore
     /// What Dagdoel shows of how the target is built, and the ranges a typed target may take.
     @Test func profileRulesAreTheRulesOwn() throws {
         let rules = try answer("profileRules", "{}")
+        #expect(number(rules["weighInAskKcal"]) == 50)
         let activity = try #require(rules["activityFactors"] as? [String: Any])
         #expect(number(activity["sedentary"]) == 1.2)
         #expect(number(activity["moderate"]) == 1.55)
@@ -179,6 +180,13 @@ import FitlingCore
         #expect(number((entry["nutrients"] as? [String: Any])?["kcal"]) == 87.6)
         let data = handle(Data(#"{"fn":"logEntry","input":{"name":"x","quantity":2,"unit":"serving","per100":{"kcal":250}}}"#.utf8))
         #expect(String(decoding: data, as: UTF8.self) == "null")
+    }
+
+    @Test func theSameMealAgainComesFromTheLatestDayThatHadIt() throws {
+        let found = try answer("againDay", #"{"meal":"breakfast","day":"2026-11-28","logged":[{"day":"2026-11-25","meal":"breakfast"},{"day":"2026-11-26","meal":"breakfast"},{"day":"2026-11-27","meal":"lunch"}]}"#)
+        #expect(found["day"] as? String == "2026-11-26")
+        let none = try answer("againDay", #"{"meal":"snack","day":"2026-11-28","logged":[{"day":"2026-11-27","meal":"lunch"}]}"#)
+        #expect(none["day"] == nil)
     }
 
     @Test func anOwnProductIsCheckedAndRounded() throws {
