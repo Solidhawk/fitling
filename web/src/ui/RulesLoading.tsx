@@ -5,25 +5,30 @@ import { t } from "../i18n";
 /** Shown only when the rules take longer than this: read from the device they are there before anyone notices. */
 const noticeableMs = 800;
 
-/**
- * Over the app while the rules are still coming down after sign-in, the first time on a slow connection: what is
- * happening and how far it is, instead of a bare spinner (UNFORGET A14). The screens under it wait for the rules too.
- */
-export function RulesLoading({ active }: { active: boolean }) {
+/** True once the screens have waited for the rules for longer than `noticeableMs`; false again once they are there. */
+export function useRulesCover(waiting: boolean): boolean {
   const [noticeable, setNoticeable] = useState(false);
-  const progress = useCoreProgress();
   useEffect(() => {
-    if (!active) {
+    if (!waiting) {
       setNoticeable(false);
       return;
     }
     const timer = setTimeout(() => setNoticeable(true), noticeableMs);
     return () => clearTimeout(timer);
-  }, [active]);
-  if (!active || !noticeable) return null;
+  }, [waiting]);
+  return waiting && noticeable;
+}
+
+/**
+ * Over the app while the rules are still coming down after sign-in, the first time on a slow connection: what is
+ * happening and how far it is, instead of a bare spinner (UNFORGET A14). The screens under it wait for the rules too,
+ * and are out of reach meanwhile (App, inert). A status, so a screen reader says it.
+ */
+export function RulesLoading() {
+  const progress = useCoreProgress();
   const percent = progress === undefined ? undefined : Math.round(progress * 100);
   return (
-    <div className="rules-loading" data-screen="rulesLoading">
+    <div className="rules-loading" role="status" data-screen="rulesLoading">
       <p className="rules-loading-title" id="rules-loading-title">
         {t("app.loadingRules")}
       </p>

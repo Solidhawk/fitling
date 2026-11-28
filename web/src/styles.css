@@ -541,6 +541,11 @@ p {
   justify-content: center;
 }
 
+/* The app's screens, in a wrapper that only exists to be made inert while RulesLoading covers them. */
+.app-screens {
+  display: contents;
+}
+
 /* RulesLoading: over the app while the rules come down the first time, with how far they are. */
 .rules-loading {
   position: fixed;

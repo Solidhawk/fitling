@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AuthService, type AuthState } from "./data/auth";
 import { useCoreFailure } from "./core/useCore";
 import { deleteAccount } from "./data/account";
@@ -10,7 +10,7 @@ import { sessionKey, storedUser, supabase } from "./data/supabase";
 import { Home } from "./Home";
 import { t } from "./i18n";
 import { Alert } from "./ui/Alert";
-import { RulesLoading } from "./ui/RulesLoading";
+import { RulesLoading, useRulesCover } from "./ui/RulesLoading";
 import { NeedsConnection } from "./screens/NeedsConnection";
 import { Onboarding } from "./screens/Onboarding";
 import { PartnerSetup } from "./screens/PartnerSetup";
@@ -104,40 +104,48 @@ export function App() {
   const rules = useCoreFailure(needsRules);
 
   // Signed in before the rules are there (a slow connection, the first time): how far they are, not a bare spinner.
-  const waitsForRules = needsRules && !rules.loaded && !rules.failed;
+  // The screens under it are out of reach of the keyboard and screen readers meanwhile (review of Fable 5.2 on PR
+  // #74); React 18 does not know `inert`, so it is set on the element.
+  const covered = useRulesCover(needsRules && !rules.loaded && !rules.failed);
+  const screens = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    screens.current?.toggleAttribute("inert", covered);
+  }, [covered]);
 
   return (
     <>
-      {screen.kind === "loading" && (
-        <main className="screen loading" data-screen="loading" aria-busy="true">
-          <span className="spinner" role="progressbar" aria-label={t("common.loading")} />
-        </main>
-      )}
-      <RulesLoading active={waitsForRules} />
-      {screen.kind === "welcome" && <Welcome auth={auth} />}
-      {screen.kind === "verifyEmail" && <VerifyEmail key={screen.email} auth={auth} email={screen.email} />}
-      {(screen.kind === "needsConnection" || (needsRules && rules.failed)) && (
-        <NeedsConnection
-          onRetry={() => {
-            rules.retry();
-            void refresh();
-          }}
-        />
-      )}
-      {screen.kind === "onboarding" && !rules.failed && (
-        <Onboarding
-          key={screen.userID}
-          userID={screen.userID}
-          onFinished={() => void refresh()}
-          onDeleteAccount={() => deleteAccount(supabase, auth).catch(() => setDeletionFailed(true))}
-        />
-      )}
-      {screen.kind === "partnerSetup" && !rules.failed && <PartnerSetup key={screen.userID} userID={screen.userID} onFinished={() => void refresh()} />}
-      {screen.kind === "home" && !rules.failed && <Home key={screen.userID} userID={screen.userID} auth={auth} />}
-      {deletionFailed && <Alert title={t("error.server")} onClose={() => setDeletionFailed(false)} />}
-      {resettingPassword && (
-        <ResetPassword auth={auth} onDone={() => setResettingPassword(false)} onCancel={() => setResettingPassword(false)} />
-      )}
+      {covered && <RulesLoading />}
+      <div className="app-screens" ref={screens}>
+        {screen.kind === "loading" && (
+          <main className="screen loading" data-screen="loading" aria-busy="true">
+            <span className="spinner" role="progressbar" aria-label={t("common.loading")} />
+          </main>
+        )}
+        {screen.kind === "welcome" && <Welcome auth={auth} />}
+        {screen.kind === "verifyEmail" && <VerifyEmail key={screen.email} auth={auth} email={screen.email} />}
+        {(screen.kind === "needsConnection" || (needsRules && rules.failed)) && (
+          <NeedsConnection
+            onRetry={() => {
+              rules.retry();
+              void refresh();
+            }}
+          />
+        )}
+        {screen.kind === "onboarding" && !rules.failed && (
+          <Onboarding
+            key={screen.userID}
+            userID={screen.userID}
+            onFinished={() => void refresh()}
+            onDeleteAccount={() => deleteAccount(supabase, auth).catch(() => setDeletionFailed(true))}
+          />
+        )}
+        {screen.kind === "partnerSetup" && !rules.failed && <PartnerSetup key={screen.userID} userID={screen.userID} onFinished={() => void refresh()} />}
+        {screen.kind === "home" && !rules.failed && <Home key={screen.userID} userID={screen.userID} auth={auth} />}
+        {deletionFailed && <Alert title={t("error.server")} onClose={() => setDeletionFailed(false)} />}
+        {resettingPassword && (
+          <ResetPassword auth={auth} onDone={() => setResettingPassword(false)} onCancel={() => setResettingPassword(false)} />
+        )}
+      </div>
     </>
   );
 }
