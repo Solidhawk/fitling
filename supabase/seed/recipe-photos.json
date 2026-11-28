@@ -166,5 +166,68 @@
     "licence": "CC0",
     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "author": "Andy Li"
+  },
+  "overnight-oats": {
+    "file": "Protein overnight oats.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Protein_overnight_oats.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Nervy8924"
+  },
+  "chia-pudding": {
+    "file": "Chia seed pudding in a tea cup.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chia_seed_pudding_in_a_tea_cup.jpg",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Miscellaneous contributor"
+  },
+  "french-toast": {
+    "file": "Healthier French Toast - 50301771713.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Healthier_French_Toast_-_50301771713.jpg",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Alabama Extension"
+  },
+  "bircher-muesli": {
+    "file": "Muesli.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Muesli.jpg",
+    "licence": "CC BY-SA 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "author": "VirtualSteve"
+  },
+  "scrambled-eggs": {
+    "file": "Scrambled eggs on toast - Joe's Cafe 2024-04-14.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Scrambled_eggs_on_toast_-_Joe%27s_Cafe_2024-04-14.jpg",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Andy Li"
+  },
+  "peanut-butter-toast": {
+    "file": "Peanut butter and banana on toasted homemade bread - Massachusetts.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Peanut_butter_and_banana_on_toasted_homemade_bread_-_Massachusetts.jpg",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Daderot"
+  },
+  "banana-porridge": {
+    "file": "Porrrrrrage.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Porrrrrrage.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Comotoze"
+  },
+  "mushroom-omelette": {
+    "file": "Omelette aux girolles 0001.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Omelette_aux_girolles_0001.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Arnaud 25"
+  },
+  "smoothie-bowl": {
+    "file": "Smoothie bowl.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Smoothie_bowl.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Marife.altabano"
   }
 }
