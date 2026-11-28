@@ -3173,19 +3173,19 @@
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je foto's staan alleen in deze browser, niet op onze server. Zet Fitling op je beginscherm: anders kan de browser ze wissen als je de app een tijd niet opent."
+            "value": "Je foto's staan alleen in deze browser, niet op onze server. Staat Fitling op je beginscherm, dan blijven ze bewaard; in een gewoon browsertabblad kan de browser ze na een tijd wissen."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your photos are only in this browser, not on our server. Add Fitling to your home screen: otherwise the browser may clear them when you haven’t opened the app for a while."
+            "value": "Your photos are only in this browser, not on our server. With Fitling on your home screen they stay; in an ordinary browser tab the browser may clear them after a while."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deine Fotos sind nur in diesem Browser, nicht auf unserem Server. Lege Fitling auf deinen Home-Bildschirm: sonst kann der Browser sie löschen, wenn du die App eine Weile nicht öffnest."
+            "value": "Deine Fotos sind nur in diesem Browser, nicht auf unserem Server. Liegt Fitling auf deinem Home-Bildschirm, bleiben sie erhalten; in einem normalen Browser-Tab kann der Browser sie nach einer Weile löschen."
           }
         }
       }

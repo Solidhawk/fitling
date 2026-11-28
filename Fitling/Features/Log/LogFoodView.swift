@@ -108,6 +108,8 @@ struct LogFoodView: View {
                     Task { await viewModel.handleScan(code) }
                 } onTyped: { code in
                     Task { await viewModel.handleTyped(code) }
+                } onTypedChange: {
+                    viewModel.typedCodeChanged()
                 }
             }
             .onChange(of: viewModel.scanOutcome) { _, outcome in

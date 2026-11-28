@@ -13,6 +13,8 @@ struct ScanSheet: View {
     let onCode: @MainActor (String) -> Void
     /// A code typed in; a wrong one is told.
     let onTyped: @MainActor (String) -> Void
+    /// The typed code changed, or the sheet opened: an old message goes.
+    let onTypedChange: @MainActor () -> Void
     @State private var typed = ""
     @Environment(\.dismiss) private var dismiss
 
@@ -55,6 +57,12 @@ struct ScanSheet: View {
                 }
             }
             .padding(Spacing.l)
+            .onAppear { onTypedChange() }
+            .onChange(of: typed) { onTypedChange() }
+            .onChange(of: typedCodeIsInvalid) { _, invalid in
+                // Read out: the message appears under the field while focus stays on the button.
+                if invalid { AccessibilityNotification.Announcement(String(localized: "scan.manual.invalid")).post() }
+            }
             .frame(maxHeight: .infinity, alignment: .top)
             .background(Color.ground)
             .navigationTitle("scan.title")

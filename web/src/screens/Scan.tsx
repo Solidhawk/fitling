@@ -79,6 +79,8 @@ export function Scan({
             placeholder={t("scan.manual.field")}
             aria-label={t("scan.manual.field")}
             data-testid="scan.manual"
+            aria-invalid={typedIsInvalid}
+            aria-describedby={typedIsInvalid ? "scan-invalid" : undefined}
             value={typed}
             onChange={(event) => {
               setTyped(event.target.value);
@@ -89,12 +91,19 @@ export function Scan({
             {t("scan.manual.submit")}
           </SecondaryButton>
         </form>
-        {typedIsInvalid && <p className="footnote">{t("scan.manual.invalid")}</p>}
-        {isLookingUp && (
-          <p className="footnote" role="status">
-            <span className="spinner" aria-hidden="true" /> {t("scan.lookingUp")}
+        {typedIsInvalid && (
+          <p className="footnote" id="scan-invalid" role="alert">
+            {t("scan.manual.invalid")}
           </p>
         )}
+        {/* Always there, so a screen reader hears the text that comes into it (review of Fable 5.2 on PR #71). */}
+        <p className="footnote" role="status">
+          {isLookingUp && (
+            <>
+              <span className="spinner" aria-hidden="true" /> {t("scan.lookingUp")}
+            </>
+          )}
+        </p>
       </div>
     </div>
   );

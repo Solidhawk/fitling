@@ -76,8 +76,15 @@ final class LogFoodViewModel {
 
     /// A typed code that is no barcode (UNFORGET A3): the scan sheet says so, and nothing is asked.
     private(set) var typedCodeIsInvalid = false
-    /// While a code is looked up, the scan sheet says so: the camera would otherwise seem to do nothing (A3).
-    private(set) var isLookingUp = false
+    /// While a code is looked up, the scan sheet says so: the camera would otherwise seem to do nothing (A3). Counted,
+    /// so a second code looked up at the same time keeps it on until both are done.
+    private var lookups = 0
+    var isLookingUp: Bool { lookups > 0 }
+
+    /// The code in the field changed, or the sheet opened again: a message about the last one no longer applies.
+    func typedCodeChanged() {
+        typedCodeIsInvalid = false
+    }
 
     /// A code typed in the scan sheet. Unlike a misread from the camera, a wrong one is told.
     func handleTyped(_ code: String) async {
@@ -91,8 +98,10 @@ final class LogFoodViewModel {
 
     /// A barcode from the camera or typed in. A misread does nothing: the scanner keeps looking.
     func handleScan(_ code: String) async {
-        isLookingUp = true
-        defer { isLookingUp = false }
+        // A code from the camera, or a good typed one: a message about a wrong typed code no longer applies.
+        typedCodeIsInvalid = false
+        lookups += 1
+        defer { lookups -= 1 }
         switch await lookup.lookUp(scanned: code) {
         case let .found(id):
             scanOutcome = .product(id)

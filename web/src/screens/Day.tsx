@@ -95,7 +95,7 @@ export function Day({ userID, advance }: { userID: string; advance: Advance }) {
       }
       // What waited in this browser and was sent later: a write the server turned down is told once, and one that
       // keeps waiting although the server answers gets a line.
-      if (takeRefused() > 0) setFailed("offline.refused");
+      if (takeRefused() > 0 && mine === request.current) setFailed("offline.refused");
       setUnsaved(notSaved());
     } catch (error) {
       if (mine === request.current) setFailed(error instanceof Error ? error.message : "error.server");
@@ -179,7 +179,7 @@ export function Day({ userID, advance }: { userID: string; advance: Advance }) {
       {!shown && failed ? (
         // Nothing to show: say so with a way to try again, instead of a spinner that never ends (UNFORGET A4).
         <div className="unavailable stack-l">
-          <p>{t(failed)}</p>
+          <p role="alert">{t(failed)}</p>
           <SecondaryButton
             onClick={() => {
               setFailed(undefined);

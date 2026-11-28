@@ -99,7 +99,7 @@ function bestMatches(core: FitlingCore, key: string, products: Product[]): Produ
 
 /**
  * Searching by name, as LogFoodViewModel.runSearch: first the user's own products and those they logged or marked
- * before (on an iPhone: "on this device"), then shared products from three characters on, without doubles.
+ * before (on an iPhone: "on this device"), then shared products from two characters on, without doubles.
  */
 export async function searchProducts(
   client: SupabaseClient,
