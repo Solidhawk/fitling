@@ -120,9 +120,14 @@ final class EmailAuthViewModel {
             // expects. Otherwise the form says so and turns to signing in, the address kept (UNFORGET A1).
             do throws(AuthFailure) {
                 try await auth.signIn(email: email, password: password)
-            } catch {
+            } catch .invalidCredentials {
                 mode = .signIn
                 messageKey = AuthFailure.userExists.messageKey
+            } catch .emailNotConfirmed {
+                // The auth state has moved to "confirm your email"; that screen explains it.
+            } catch {
+                // Another reason, such as the network: that reason, not "there is an account" (review of PR #70).
+                messageKey = error.messageKey
             }
         } catch .emailNotConfirmed {
             // The auth state has moved to "confirm your email"; that screen explains it.
