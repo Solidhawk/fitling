@@ -18,7 +18,7 @@ struct ShoppingListView: View {
             Section {
                 HStack {
                     TextField("shopping.add.placeholder", text: $newItem)
-                        .accessibilityLabel(Text("shopping.add.placeholder"))
+                        .accessibilityLabel(Text("shopping.add.item"))
                         .submitLabel(.done)
                         .onSubmit(add)
                         .accessibilityIdentifier("shopping.add.field")

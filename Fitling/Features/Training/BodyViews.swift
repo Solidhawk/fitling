@@ -67,7 +67,7 @@ struct BodyView: View {
             Section {
                 HStack {
                     TextField("body.value", value: $value, format: .number)
-                        .accessibilityLabel(Text("body.value"))
+                        .accessibilityLabel(Text(kind.titleKey))
                         .keyboardType(.decimalPad)
                         .font(.title3.weight(.semibold))
                         .accessibilityIdentifier("body.value")
