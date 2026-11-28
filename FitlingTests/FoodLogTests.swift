@@ -113,6 +113,36 @@ struct FoodFixture {
     let fixture: FoodFixture
     init() throws { fixture = try FoodFixture() }
 
+    /// A recipe is logged straight from the log sheet: its values per serving times the servings, under its title, as
+    /// servings, with the recipe it came from; more servings than a row can hold are said and not logged (UNFORGET A7).
+    @Test func aRecipeIsLoggedDirectly() throws {
+        let recipe = Recipe(
+            id: UUID(), ownerID: nil, title: LocalizedText(["nl": "Pasta pesto"]), servings: 2, cookMinutes: 20,
+            kcalPerServing: 620, proteinGPerServing: 21, carbsGPerServing: 80, fatGPerServing: 24.5, mealSlots: [.dinner],
+            updatedAt: fixture.now
+        )
+        fixture.context.insert(recipe)
+        let portion = RecipePortionViewModel(recipe: recipe, diary: fixture.diary, meal: .dinner, day: fixture.today, languages: ["nl"])
+        #expect(portion.title == "Pasta pesto")
+        #expect(portion.servings == 1)
+        portion.servings = 1.5
+        #expect(portion.preview?.kcal == 930)
+
+        let entry = try #require(portion.save())
+        #expect(entry.recipeID == recipe.id)
+        #expect(entry.productID == nil)
+        #expect(entry.name == "Pasta pesto")
+        #expect(entry.quantity == 1.5)
+        #expect(entry.quantityUnit == "serving")
+        #expect(entry.meal == "dinner")
+        #expect(entry.fatG == 36.8)
+        #expect(entry.needsPush)
+
+        portion.servings = 40
+        #expect(portion.problem == .tooMuch)
+        #expect(portion.save() == nil)
+    }
+
     @Test func loggingStoresASnapshotOfNameAndValues() throws {
         let product = fixture.product("Volkorenbrood", kcal: 250, protein: 10, carbs: 40, fat: 5)
         let portion = fixture.portion(product, meal: .breakfast)

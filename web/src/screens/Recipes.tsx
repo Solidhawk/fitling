@@ -78,19 +78,23 @@ function SearchField({ query, onChange, testID }: { query: string; onChange: (qu
 export function RecipePicker({
   core,
   recipes,
+  title = t("menu.swap"),
   onPick,
   onCancel,
 }: {
   core: FitlingCore;
   recipes: RecipeSummary[];
+  /** What picking is for: swapping a meal of the menu, or logging a recipe. */
+  title?: string;
   onPick: (recipeID: string) => void;
   onCancel: () => void;
 }) {
   const [query, setQuery] = useState("");
   const shown = useSearch(core, recipes, query);
   return (
-    <FormSheet title={t("menu.swap")} onSave={onCancel} onCancel={onCancel}>
+    <FormSheet title={title} onSave={onCancel} onCancel={onCancel}>
       <SearchField query={query} onChange={setQuery} testID="menu.picker.search" />
+      {recipes.length === 0 && <ListSection footer={t("menu.recipes.empty")} />}
       <ListSection>
         {shown.map((recipe) => (
           <ListRow key={recipe.id} onClick={() => onPick(recipe.id)}>

@@ -10,6 +10,7 @@ import {
   isFavorite,
   logAgain,
   logProduct,
+  logRecipe,
   mealAgain,
   recentProducts,
   removeLastWater,
@@ -197,6 +198,38 @@ describe.skipIf(!url || !key || !serviceKey)("the food diary on the server", () 
     const entry = await logProduct(client, core, { userID: id, product, quantity: 35, unit: "g", meal: "lunch", day, now: new Date() });
     await expect(updateEntry(client, core, entry, { quantity: 0.04, meal: "lunch" }, new Date())).rejects.toThrow("portion.tooLittle");
     expect((await entriesOn(client, day))[0].quantity).toBe(35);
+  });
+
+  // A recipe logged straight from the log sheet: its values per serving times the servings, under its title, as servings
+  // (UNFORGET A7).
+  test("aRecipeIsLoggedDirectly", async () => {
+    const { id, client } = await user();
+    const { data, error } = await admin
+      .from("recipes")
+      .select("id, title, kcal_per_serving, protein_g_per_serving, carbs_g_per_serving, fat_g_per_serving")
+      .is("owner_id", null)
+      .limit(1)
+      .single();
+    if (error) throw error;
+    const recipe = {
+      id: data.id as string,
+      kcalPerServing: Number(data.kcal_per_serving),
+      proteinGPerServing: Number(data.protein_g_per_serving),
+      carbsGPerServing: Number(data.carbs_g_per_serving),
+      fatGPerServing: Number(data.fat_g_per_serving),
+    };
+    const title = (data.title as { nl: string }).nl;
+    await logRecipe(client, core, { userID: id, recipe, title, servings: 2, meal: "dinner", day, now: new Date() });
+    const [entry] = await entriesOn(client, day);
+    expect(entry).toMatchObject({ recipeID: recipe.id, name: title, quantity: 2, quantityUnit: "serving", meal: "dinner" });
+    expect(entry.kcal).toBe(Math.round(recipe.kcalPerServing * 2 * 10) / 10);
+    // An own recipe's title has no limit; the entry keeps the 200 characters a name may have (review of Fable 5.2 on #79).
+    await logRecipe(client, core, { userID: id, recipe, title: "Ovenschotel ".repeat(30), servings: 1, meal: "lunch", day, now: new Date() });
+    const lunch = (await entriesOn(client, day)).find((logged) => logged.meal === "lunch");
+    expect(Array.from(lunch?.name ?? "")).toHaveLength(200);
+    await expect(logRecipe(client, core, { userID: id, recipe, title, servings: 0.04, meal: "dinner", day, now: new Date() })).rejects.toThrow(
+      "portion.tooLittle",
+    );
   });
 
   // A meal from an earlier day is logged again as it was then: the same names and values, also when the product changed

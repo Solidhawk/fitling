@@ -251,19 +251,27 @@ struct RecipeThumbnail: View {
 /// Picks a recipe for one meal.
 struct RecipePicker: View {
     let recipes: [Recipe]
+    let title: LocalizedStringKey
     let onPick: (Recipe) -> Void
     @State private var query = ""
     @Environment(\.dismiss) private var dismiss
     private let languages = Locale.preferredLanguages
 
-    init(recipes: [Recipe], onPick: @escaping (Recipe) -> Void) {
+    /// `title`: what picking is for, swapping a meal of the menu or logging a recipe.
+    init(recipes: [Recipe], title: LocalizedStringKey = "menu.swap", onPick: @escaping (Recipe) -> Void) {
         self.recipes = recipes
+        self.title = title
         self.onPick = onPick
     }
 
     var body: some View {
         NavigationStack {
             List {
+                // Before the first sync there are none on this device yet: a blank sheet would look broken.
+                if recipes.isEmpty {
+                    Text("menu.recipes.empty").footerStyle()
+                        .listRowBackground(Color.clear)
+                }
                 ForEach(recipes.filter { query.isEmpty || FoodDiary.searchKey($0.title.text(preferring: languages)).contains(FoodDiary.searchKey(query)) }) { recipe in
                     Button {
                         onPick(recipe)
@@ -277,7 +285,7 @@ struct RecipePicker: View {
             .foregroundStyle(Color.ink)
             .groundBackground()
             .searchable(text: $query, prompt: Text("menu.recipes.search"))
-            .navigationTitle("menu.swap")
+            .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

@@ -138,6 +138,23 @@ struct FoodDiary {
         return copies
     }
 
+    /// A recipe logged straight from the log sheet (UNFORGET A7): as servings, under its title, with the recipe it came
+    /// from, holding `nutrients` (its values per serving times the servings, RecipePortionViewModel).
+    @discardableResult
+    func logRecipe(_ recipeID: UUID, name: String, servings: Double, nutrients: Nutrients, meal: MealSlot, on day: Day) -> FoodEntry {
+        let entry = FoodEntry(
+            id: UUID(), userID: userID, consumedOn: day, meal: meal, name: name, quantity: FoodLog.storedQuantity(servings),
+            quantityUnit: QuantityUnit.serving.rawValue, kcal: nutrients.kcal, updatedAt: now()
+        )
+        entry.recipeID = recipeID
+        entry.proteinG = nutrients.proteinG
+        entry.carbsG = nutrients.carbsG
+        entry.fatG = nutrients.fatG
+        context.insert(entry)
+        try? context.save()
+        return entry
+    }
+
     /// A deletion is a marker until the server has it; then the sync removes the row.
     func delete(_ entry: FoodEntry) {
         entry.deletedAt = now()

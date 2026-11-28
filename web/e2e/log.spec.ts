@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "./fixtures";
+import { sharedRecipe } from "./menu";
 import { admin, createUser, foodEntry, localDay, nl, sharedProduct, signIn } from "./users";
 
 /** On Vandaag with a profile and a partner, the log sheet for breakfast open. */
@@ -75,6 +76,24 @@ test("aMealIsLoggedAgainWithOneTap", async ({ page }, info) => {
   await page.getByTestId("day.add.breakfast").click();
   await expect(page.getByTestId("log.scan")).toBeVisible();
   await expect(page.getByRole("button", { name: new RegExp(nl("log.again.yesterday")) })).toHaveCount(0);
+});
+
+// A recipe is logged straight from the log sheet, not only from the week menu: picked, then its servings (UNFORGET A7).
+test("aRecipeIsLoggedFromTheLogSheet", async ({ page }, info) => {
+  const recipe = await sharedRecipe("dinner");
+  const user = await createUser({ profile: true, creature: true });
+  await signIn(page, user.email);
+  await page.getByTestId("day.add.dinner").click({ timeout: 15_000 });
+  await page.getByTestId("log.recipe").click();
+  await page.getByTestId(`menu.picker.recipe.${recipe.id}`).click();
+  const servings = page.getByTestId("recipe.servings");
+  await expect(servings).toHaveValue("1");
+  await servings.fill("2");
+  await page.screenshot({ path: `test-results/screens/${info.project.name}-recept-loggen.png` });
+  await page.getByTestId("recipe.save").click();
+  await expect(page.locator('[data-screen="logFood"]')).toHaveCount(0);
+  const { data } = await admin.from("food_entries").select("recipe_id, name, quantity, quantity_unit, meal, kcal").eq("user_id", user.id).single();
+  expect(data).toEqual({ recipe_id: recipe.id, name: recipe.title, quantity: 2, quantity_unit: "serving", meal: "dinner", kcal: Math.round(recipe.kcal * 2 * 10) / 10 });
 });
 
 test("logAProductFromSearch", async ({ page }, info) => {
