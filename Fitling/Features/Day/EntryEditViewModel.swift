@@ -15,7 +15,7 @@ final class EntryEditViewModel: Identifiable {
 
     let name: String
     let unit: QuantityUnit
-    private let entryID: UUID
+    private nonisolated let entryID: UUID
     private let loggedQuantity: Double
     private let logged: Nutrients
     private let diary: FoodDiary
@@ -31,7 +31,8 @@ final class EntryEditViewModel: Identifiable {
         meal = MealSlot(rawValue: entry.meal) ?? .snack
     }
 
-    var id: UUID {
+    /// The sheet is shown for one entry: its id, readable from anywhere (a constant of the entry, never changed).
+    nonisolated var id: UUID {
         entryID
     }
 

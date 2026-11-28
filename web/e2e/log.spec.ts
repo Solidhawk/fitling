@@ -40,7 +40,7 @@ test("theEmptyLogSheetWaitsForItsLists", async ({ page }) => {
   await expect(page.locator('[data-screen="logFood"]')).toBeVisible();
   await expect(page.getByText(nl("log.empty"))).toHaveCount(0);
   // The favourite shows without waiting for recent; recent's failure is told, and "Nog niets gelogd" would not be true.
-  await expect(page.getByRole("button", { name: new RegExp(product.name) })).toBeVisible({ timeout: 10_000 });
+  await expect(page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) })).toBeVisible({ timeout: 10_000 });
   await expect(page.getByRole("alertdialog", { name: nl("error.server") })).toBeVisible();
   await expect(page.getByText(nl("log.empty"))).toHaveCount(0);
 });
@@ -52,7 +52,7 @@ test("logAProductFromSearch", async ({ page }, info) => {
   await page.screenshot({ path: `test-results/screens/${info.project.name}-loggen.png` });
   await search(page, product.name);
   await expect(page.getByRole("heading", { name: nl("log.results.online") })).toBeVisible();
-  await page.getByRole("button", { name: new RegExp(product.name) }).click();
+  await page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).click();
   await expect(page.getByTestId("portion.quantity")).toHaveValue("100");
   await expect(page.getByTestId("portion.energy")).toHaveText(/250\s?kcal/);
   await page.screenshot({ path: `test-results/screens/${info.project.name}-portie.png`, fullPage: true });
@@ -80,7 +80,7 @@ test("aSearchFindsEveryWordInAnyOrder", async ({ page }) => {
   await nevoProduct(`Melk ${word} halfvolle`, word);
   await start(page);
   await search(page, `halfvolle melk ${word}`);
-  await expect(page.getByRole("button", { name: new RegExp(`Melk ${word} halfvolle`) })).toBeVisible({ timeout: 10_000 });
+  await expect(page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(`Melk ${word} halfvolle`) })).toBeVisible({ timeout: 10_000 });
 });
 
 // The word itself first, then a name that starts with it, then a word inside another: "appel" before "aardappelen".
@@ -97,7 +97,7 @@ test("servingsUseTheServingSize", async ({ page }) => {
   const user = await start(page);
   const product = await sharedProduct("Muesli", { serving_size: 45 });
   await search(page, product.name);
-  await page.getByRole("button", { name: new RegExp(product.name) }).click();
+  await page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).click();
   await expect(page.getByRole("radio", { name: nl("portion.unit.serving") })).toHaveAttribute("aria-checked", "true");
   await expect(page.getByTestId("portion.quantity")).toHaveValue("1");
   await page.getByTestId("portion.save").click();
@@ -111,7 +111,7 @@ test("segmentsAreBigEnoughToTap", async ({ page }) => {
   await start(page);
   const product = await sharedProduct("Cruesli", { serving_size: 45 });
   await search(page, product.name);
-  await page.getByRole("button", { name: new RegExp(product.name) }).click();
+  await page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).click();
   const segments = await page.getByRole("radio").all();
   expect(segments.length).toBeGreaterThan(1);
   for (const segment of segments) {
@@ -133,7 +133,7 @@ test("theLogSheetLeadsAScreenReader", async ({ page }) => {
   await start(page);
   const product = await sharedProduct("Lindethee", { kcal_100: null });
   await search(page, product.name);
-  await page.getByRole("button", { name: new RegExp(product.name) }).click();
+  await page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).click();
   await expect(page.locator('[data-screen="logFood"] .nav-title')).toBeFocused();
   await page.route("**/rest/v1/products*", (route) =>
     route.request().method() === "POST" ? route.fulfill({ status: 500, contentType: "application/json", body: "{}" }) : route.continue(),
@@ -147,7 +147,7 @@ test("productWithoutKcalAsksForIt", async ({ page }) => {
   const user = await start(page);
   const product = await sharedProduct("Kruidenthee", { kcal_100: null });
   await search(page, product.name);
-  await page.getByRole("button", { name: new RegExp(product.name) }).click();
+  await page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).click();
   await expect(page.getByTestId("portion.save")).toBeDisabled();
   await page.getByTestId("portion.kcal").fill("3");
   await page.getByTestId("portion.save").click();
@@ -164,7 +164,7 @@ test("favoriteShowsUpAtTheTop", async ({ page }) => {
   await start(page);
   const product = await sharedProduct("Yoghurt");
   await search(page, product.name);
-  await page.getByRole("button", { name: new RegExp(product.name) }).click();
+  await page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).click();
   await page.getByRole("button", { name: nl("portion.favorite.add") }).click();
   await expect(page.getByRole("button", { name: nl("portion.favorite.remove") })).toBeVisible();
   await page.getByTestId("portion.save").click();
@@ -173,7 +173,7 @@ test("favoriteShowsUpAtTheTop", async ({ page }) => {
   await page.getByTestId("day.add.lunch").click();
   await expect(page.locator('[data-screen="logFood"]')).toBeVisible();
   await expect(page.getByRole("heading", { name: nl("log.favorites") })).toBeVisible();
-  await expect(page.getByRole("button", { name: new RegExp(product.name) }).first()).toBeVisible();
+  await expect(page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).first()).toBeVisible();
 });
 
 // The star waits for what the server knows: a first read that comes back after a tap does not turn the star off again
@@ -182,7 +182,7 @@ test("aSlowFavoriteReadDoesNotUndoTheStar", async ({ page }) => {
   await start(page);
   const product = await sharedProduct("Kwark");
   await search(page, product.name);
-  const row = page.getByRole("button", { name: new RegExp(product.name) });
+  const row = page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) });
   await expect(row).toBeVisible();
   const { answered } = await holdFavoriteReads(page);
   await row.click();
@@ -201,7 +201,7 @@ test("theStarShowsWhatThisBrowserKnowsAtOnce", async ({ page }) => {
   await start(page);
   const product = await sharedProduct("Skyr");
   await search(page, product.name);
-  const row = page.getByRole("button", { name: new RegExp(product.name) });
+  const row = page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) });
   const add = page.getByRole("button", { name: nl("portion.favorite.add") });
   await row.click();
   await expect(add).toBeEnabled();
@@ -225,7 +225,7 @@ test("aFailedFavoriteReadLeavesTheStarToSet", async ({ page }) => {
   await page.route(allFavorites, (route) =>
     route.request().method() === "GET" ? route.fulfill({ status: 500, contentType: "application/json", body: "{}" }) : route.continue(),
   );
-  await page.getByRole("button", { name: new RegExp(product.name) }).click();
+  await page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).click();
   await page.getByRole("button", { name: nl("portion.favorite.add") }).click();
   await expect(page.getByRole("button", { name: nl("portion.favorite.remove") })).toBeVisible();
 });
@@ -255,13 +255,13 @@ test("recentShowsEachProductOnce", async ({ page }) => {
   for (const meal of ["breakfast", "lunch"]) {
     if (meal === "lunch") await page.getByTestId("day.add.lunch").click();
     await search(page, product.name);
-    await page.getByRole("button", { name: new RegExp(product.name) }).first().click();
+    await page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).first().click();
     await page.getByTestId("portion.save").click();
     await expect(page.locator('[data-screen="logFood"]')).toHaveCount(0);
   }
   await page.getByTestId("day.add.dinner").click();
   await expect(page.getByRole("heading", { name: nl("log.recent") })).toBeVisible();
-  await expect(page.getByRole("button", { name: new RegExp(product.name) })).toHaveCount(1);
+  await expect(page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) })).toHaveCount(1);
 });
 
 // Two letters search the user's own products, not the shared ones. Checked once the search is done (review of web phase
@@ -367,7 +367,7 @@ test("aProductSharedByAnotherUserAsksToCheckItsValues", async ({ page }) => {
   const product = await sharedProduct("Appeltaart", { source: "user" });
   await start(page);
   await search(page, product.name);
-  await page.getByRole("button", { name: new RegExp(product.name) }).click();
+  await page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).click();
   await expect(page.getByText(nl("portion.shared.check"))).toBeVisible();
 });
 
@@ -377,7 +377,7 @@ test("loggingWithoutAConnectionWaitsForIt", async ({ page }) => {
   const user = await start(page);
   const product = await sharedProduct("Banaan");
   await search(page, product.name);
-  await page.getByRole("button", { name: new RegExp(product.name) }).click();
+  await page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).click();
   await page.getByTestId("portion.quantity").fill("120");
   await page.route("**/rest/v1/food_entries*", (route) => route.abort("internetdisconnected"));
   await page.getByTestId("portion.save").click();
@@ -395,7 +395,7 @@ test("loggingWithoutAConnectionWaitsForIt", async ({ page }) => {
 async function logWith(page: Page, name: string, answer: Parameters<Page["route"]>[1]) {
   const product = await sharedProduct(name);
   await search(page, product.name);
-  await page.getByRole("button", { name: new RegExp(product.name) }).click();
+  await page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).click();
   await page.route("**/rest/v1/food_entries*", answer);
   await page.getByTestId("portion.save").click();
   await expect(page.locator('[data-screen="logFood"]')).toHaveCount(0);
@@ -471,7 +471,7 @@ test("aRetryUsesTheOwnCopyMadeTheFirstTime", async ({ page }) => {
   const user = await start(page);
   const product = await sharedProduct("Rooibos", { kcal_100: null });
   await search(page, product.name);
-  await page.getByRole("button", { name: new RegExp(product.name) }).click();
+  await page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).click();
   await page.getByTestId("portion.kcal").fill("2");
   // The server turns the entry down once, for a rule it breaks: that never passes later, so the portion stays to try
   // again and the entry is not kept to be sent.
@@ -500,7 +500,7 @@ test("anEmptyAmountCannotBeSaved", async ({ page }) => {
   await start(page);
   const product = await sharedProduct("Rijst");
   await search(page, product.name);
-  await page.getByRole("button", { name: new RegExp(product.name) }).click();
+  await page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).click();
   await page.getByTestId("portion.quantity").fill("");
   await expect(page.getByTestId("portion.save")).toBeDisabled();
   await expect(page.getByTestId("portion.energy")).toHaveCount(0);
@@ -520,7 +520,7 @@ test("savingLeavesNothingOfTheSheetInTheHistory", async ({ page }) => {
   await start(page);
   const product = await sharedProduct("Appelmoes");
   await search(page, product.name);
-  await page.getByRole("button", { name: new RegExp(product.name) }).click();
+  await page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).click();
   await page.getByTestId("portion.save").click();
   await expect(page.locator('[data-screen="logFood"]')).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => history.state)).toBeNull();
@@ -537,7 +537,7 @@ test("savingKeepsThePlaceOnVandaag", async ({ page }) => {
   await lunch.click();
   const product = await sharedProduct("Mandarijn");
   await search(page, product.name);
-  await page.getByRole("button", { name: new RegExp(product.name) }).click();
+  await page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).click();
   await page.getByTestId("portion.save").click();
   await expect(page.locator('[data-screen="logFood"]')).toHaveCount(0);
   // Room for the walk back to land.
@@ -551,7 +551,7 @@ test("forwardInTheSheetLeavesCancelWorking", async ({ page }) => {
   await start(page);
   const product = await sharedProduct("Peer");
   await search(page, product.name);
-  await page.getByRole("button", { name: new RegExp(product.name) }).click();
+  await page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).click();
   await expect(page.getByTestId("portion.quantity")).toBeVisible();
   await page.goBack();
   await expect(page.getByTestId("log.search")).toBeVisible();

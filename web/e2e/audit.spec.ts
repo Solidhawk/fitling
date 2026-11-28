@@ -111,7 +111,7 @@ for (const mode of modes) {
       await page.getByTestId("day.add.breakfast").click();
       await check(page, mode, "20-loggen", info.project.name);
       await page.getByTestId("log.search").fill(product.name);
-      await page.getByRole("button", { name: new RegExp(product.name) }).click();
+      await page.locator('[data-screen="logFood"]').getByRole("button", { name: new RegExp(product.name) }).click();
       await expect(page.getByTestId("portion.quantity")).toBeVisible();
       await check(page, mode, "21-portie", info.project.name);
       await page.getByRole("button", { name: nl("meal.breakfast") }).click();
