@@ -96,6 +96,25 @@ test("creating an account that exists with another password turns to signing in"
   await expect(page.getByLabel(nl("auth.email.field"))).toHaveValue(user.email);
 });
 
+// The first time the rules take a while on a slow connection: the app says what it is doing and how far it is, instead
+// of a bare spinner, and carries on once they are there (UNFORGET A14).
+test("a slow first load of the rules says what it is doing", async ({ page }) => {
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/fitling-core.wasm.gz*", async (route) => {
+    await held;
+    await route.continue();
+  });
+  const user = await createUser({ profile: true, creature: true });
+  await signIn(page, user.email);
+  const loading = page.getByRole("progressbar", { name: nl("app.loadingRules") });
+  await expect(loading).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText(nl("app.loadingRules.once"))).toBeVisible();
+  release();
+  await expect(page.locator('[data-screen="home"]')).toBeAttached({ timeout: 15_000 });
+  await expect(loading).toHaveCount(0);
+});
+
 test("a user with a profile and a partner lands on the tabs", async ({ page }) => {
   const user = await createUser({ profile: true, creature: true });
   await signIn(page, user.email);

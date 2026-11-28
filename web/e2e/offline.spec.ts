@@ -105,6 +105,24 @@ test("offlineLogArrivesOnce", async ({ page, context, browserName }) => {
   expect(await count("water_entries", user.id)).toBe(1);
 });
 
+// The rules come down once on the first visit: the worker keeps the copy the page already downloaded, from the
+// browser's own cache, instead of fetching 4 MB again (UNFORGET A14).
+test("theRulesComeDownOnce", async ({ page, context, browserName }) => {
+  test.skip(browserName !== "chromium", "Only Chromium lets a test read the requests of the worker itself");
+  const registered = context.waitForEvent("serviceworker");
+  await page.goto("./");
+  await expect(page.getByTestId("welcome.signUp")).toBeVisible();
+  const worker = await registered;
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
+  const fromTheNetwork = await worker.evaluate(() =>
+    performance
+      .getEntriesByType("resource")
+      .filter((entry) => entry.name.includes("fitling-core"))
+      .map((entry) => (entry as PerformanceResourceTiming).transferSize),
+  );
+  expect(fromTheNetwork).toEqual([0]);
+});
+
 test("theCoreFollowsTheBuild", async ({ page }) => {
   await installed(page);
   const worker = await (await page.request.get("sw.js")).text();
