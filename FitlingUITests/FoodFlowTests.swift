@@ -37,6 +37,17 @@ final class FoodFlowTests: XCTestCase {
         XCTAssertTrue(element.waitForExistence(timeout: 5))
     }
 
+    /// A tap that may land while the form still settles after scrolling: tapped again until the keyboard is up, so
+    /// typing has a field to go to (main run 46179668210: "neither element nor any descendant has keyboard focus").
+    @MainActor
+    private func focus(_ field: XCUIElement, _ app: XCUIApplication) {
+        for _ in 0..<3 {
+            field.tap()
+            if app.keyboards.firstMatch.waitForExistence(timeout: 2) { return }
+        }
+        XCTFail("No keyboard for \(field.identifier)")
+    }
+
     @MainActor
     private func logScannedProduct(_ app: XCUIApplication, prefix: String) {
         XCTAssertTrue(app.navigationBars["Vandaag"].waitForExistence(timeout: 10))
@@ -164,7 +175,7 @@ final class FoodFlowTests: XCTestCase {
         XCTAssertTrue(app.collectionViews["product.add.form"].waitForExistence(timeout: 5))
         let kcal = app.textFields["product.add.kcal"]
         reveal(kcal, inList: "product.add.form", app)
-        kcal.tap()
+        focus(kcal, app)
         kcal.typeText("280")
         XCTAssertEqual(kcal.label, "Kcal")
         XCTAssertEqual(kcal.value as? String, "280")
