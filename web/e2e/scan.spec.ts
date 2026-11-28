@@ -24,6 +24,31 @@ test("withoutACameraTheCodeCanBeTyped", async ({ page }, info) => {
   await page.screenshot({ path: `test-results/screens/${info.project.name}-scannen.png` });
 });
 
+// A typed code that is no barcode says so, without asking the server; a misread from the camera stays silent (UNFORGET A3).
+test("aTypedCodeThatIsNoBarcodeSaysSo", async ({ page }) => {
+  await startScanning(page);
+  let asked = 0;
+  await page.route(lookupProduct, (route) => {
+    asked += 1;
+    return route.continue();
+  });
+  await type(page, "12345");
+  await expect(page.getByText(nl("scan.manual.invalid"))).toBeVisible();
+  await expect(page.locator('[data-screen="scan"]')).toBeVisible();
+  expect(asked).toBe(0);
+});
+
+// While a code is looked up the sheet says so, so the camera does not seem dead (A3).
+test("lookingUpACodeShowsThatItIsBusy", async ({ page }) => {
+  await startScanning(page);
+  await page.route(lookupProduct, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 2_000));
+    await route.fulfill({ status: 404, contentType: "application/json", body: '{"error":"not_found"}' });
+  });
+  await type(page, "4006381333931");
+  await expect(page.getByText(nl("scan.lookingUp"))).toBeVisible();
+});
+
 test("scanOfAKnownProductOpensThePortion", async ({ page }) => {
   const gtin = ean13();
   const product = await sharedProduct("Hagelslag", { gtin });

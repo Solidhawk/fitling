@@ -244,9 +244,30 @@ struct FoodFixture {
 
     @Test func aShortQueryStaysOnTheDevice() async {
         let viewModel = fixture.logViewModel()
-        viewModel.query = "pi"
+        viewModel.query = "p"
         await viewModel.runSearch()
         #expect(fixture.search.terms.isEmpty)
+        #expect(viewModel.asksToTypeMore)
+    }
+
+    /// "ei" and "ui" are foods: two letters search all products (UNFORGET A2).
+    @Test func twoLettersSearchAllProducts() async {
+        let viewModel = fixture.logViewModel()
+        viewModel.query = "Ei"
+        await viewModel.runSearch()
+        #expect(fixture.search.terms == ["ei"])
+        #expect(!viewModel.asksToTypeMore)
+    }
+
+    /// A typed code that is no barcode says so and asks nothing; a misread from the camera stays silent (A3).
+    @Test func aTypedCodeThatIsNoBarcodeSaysSo() async {
+        let viewModel = fixture.logViewModel()
+        await viewModel.handleTyped("12345")
+        #expect(viewModel.typedCodeIsInvalid)
+        #expect(fixture.source.calls.isEmpty)
+        await viewModel.handleTyped("4006381333931")
+        #expect(!viewModel.typedCodeIsInvalid)
+        #expect(fixture.source.calls == ["4006381333931"])
     }
 
     /// NEVO turns names around ("Melk halfvolle"): every word counts, in any order, and the best match comes first,
