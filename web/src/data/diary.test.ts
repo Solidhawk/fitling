@@ -185,6 +185,8 @@ describe.skipIf(!url || !key || !serviceKey)("the food diary on the server", () 
       [cheese.name.nl, "breakfast", 20, 50, cheese.id],
     ]);
     expect(await mealAgain(client, core, "dinner", day)).toBeUndefined();
+    // Logged again, breakfast is not offered once more: a second tap would log it twice (review of Fable 5.2 on #77).
+    expect(await mealAgain(client, core, "breakfast", day)).toBeUndefined();
   });
 
   test("deletedEntriesDisappear", async () => {

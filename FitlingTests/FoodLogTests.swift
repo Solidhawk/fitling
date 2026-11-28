@@ -161,6 +161,9 @@ struct FoodFixture {
         #expect(asBreakfastToSend == 2)
         let dinner = fixture.logViewModel(meal: .dinner).again
         #expect(dinner == nil)
+        // Logged again, breakfast is not offered once more: a second tap would log it twice.
+        let twice = fixture.logViewModel(meal: .breakfast).again
+        #expect(twice == nil)
     }
 
     @Test func editingAProductLaterDoesNotChangeOldEntries() throws {

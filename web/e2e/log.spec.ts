@@ -58,6 +58,11 @@ test("aMealIsLoggedAgainWithOneTap", async ({ page }, info) => {
   await page.getByTestId("day.add.breakfast").click({ timeout: 15_000 });
   const again = page.getByRole("button", { name: new RegExp(nl("log.again.yesterday")) });
   await expect(again).toBeVisible();
+  // Below scanning and the own product: it comes in a moment later, and must not move them away from a finger already on
+  // its way (review of Fable 5.2 on PR #77).
+  const rows = page.locator('[data-screen="logFood"] .list-row-button');
+  await expect(rows.nth(0)).toContainText(nl("log.scan"));
+  await expect(rows.nth(1)).toContainText(nl("log.ownProduct"));
   await expect(again).toContainText("Havermout, Banaan");
   await expect(again).toContainText(/290\s?kcal/);
   await page.screenshot({ path: `test-results/screens/${info.project.name}-nog-een-keer.png` });
@@ -66,6 +71,10 @@ test("aMealIsLoggedAgainWithOneTap", async ({ page }, info) => {
   await expect(page.getByTestId("day.kcal.breakfast")).toHaveText(/290\s?kcal/);
   const { data } = await admin.from("food_entries").select("name").eq("user_id", user.id).eq("consumed_on", localDay()).order("updated_at");
   expect(data?.map((row) => row.name)).toEqual(["Havermout", "Banaan"]);
+  // Breakfast is there now: opening it again offers nothing to log twice.
+  await page.getByTestId("day.add.breakfast").click();
+  await expect(page.getByTestId("log.scan")).toBeVisible();
+  await expect(page.getByRole("button", { name: new RegExp(nl("log.again.yesterday")) })).toHaveCount(0);
 });
 
 test("logAProductFromSearch", async ({ page }, info) => {
