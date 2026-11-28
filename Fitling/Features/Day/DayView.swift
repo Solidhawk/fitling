@@ -10,6 +10,7 @@ struct MealChoice: Identifiable {
 struct DayView: View {
     @State private var viewModel: DayViewModel
     @State private var logging: MealChoice?
+    @State private var editing: FoodEntry?
     @Environment(\.scenePhase) private var scenePhase
     private let food: FoodServices
     private let sync: SyncEngine
@@ -39,6 +40,17 @@ struct DayView: View {
                             .font(.title3.weight(.heavy))
                             .monospacedDigit()
                         Spacer()
+                        // A glass tapped by mistake comes off again (UNFORGET A6).
+                        Button {
+                            viewModel.removeGlass()
+                            Task { await sync.sync() }
+                        } label: {
+                            Label("water.remove", systemImage: "minus")
+                                .labelStyle(.iconOnly)
+                        }
+                        .buttonStyle(.borderless)
+                        .disabled(!viewModel.canRemoveGlass)
+                        .accessibilityIdentifier("water.remove")
                         Button {
                             viewModel.addGlass()
                         } label: {
@@ -57,6 +69,15 @@ struct DayView: View {
             .foregroundStyle(Color.ink)
             .groundBackground()
             .accessibilityIdentifier("day.list")
+            .sheet(item: $editing, onDismiss: {
+                viewModel.reload()
+                partner.refresh()
+            }) { entry in
+                EntryEditView(viewModel: EntryEditViewModel(entry: entry, diary: FoodDiary(context: sync.context, userID: viewModel.userID))) {
+                    editing = nil
+                    Task { await sync.sync() }
+                }
+            }
             .navigationTitle(title)
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
@@ -107,7 +128,10 @@ struct DayView: View {
 
     /// A log sheet that was open closes when the screen moves on, so nothing lands on a day it no longer shows.
     private func dateChanged() {
-        if viewModel.dateChanged() { logging = nil }
+        if viewModel.dateChanged() {
+            logging = nil
+            editing = nil
+        }
     }
 
     private var title: Text {
@@ -131,7 +155,15 @@ struct DayView: View {
     private func mealSection(_ meal: MealSlot) -> some View {
         Section {
             ForEach(viewModel.entriesByMeal[meal] ?? []) { entry in
-                EntryRow(entry: entry)
+                // Tapped, the entry takes another amount or meal (UNFORGET A6).
+                Button {
+                    editing = entry
+                } label: {
+                    EntryRow(entry: entry)
+                }
+                .tint(Color.ink)
+                .accessibilityHint("entry.edit.hint")
+                .accessibilityIdentifier("day.entry")
             }
             .onDelete { offsets in
                 let entries = viewModel.entriesByMeal[meal] ?? []

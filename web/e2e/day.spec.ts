@@ -142,7 +142,7 @@ test("aDeletionWithoutAConnectionWaits", async ({ page }) => {
 
 // Tapped, a logged entry opens with its amount and meal; what it holds scales from what it was logged with, not from
 // the product as it is now (UNFORGET A6).
-test("aLoggedEntryCanBeChanged", async ({ page }) => {
+test("aLoggedEntryCanBeChanged", async ({ page }, info) => {
   const user = await start(page);
   await foodEntry(user.id, { consumed_on: localDay(), meal: "breakfast", name: "Havermout", quantity: 50, kcal: 185, protein_g: 6.5, carbs_g: 30, fat_g: 3.5 });
   await page.reload();
@@ -153,6 +153,7 @@ test("aLoggedEntryCanBeChanged", async ({ page }) => {
   await sheet.getByTestId("entry.edit.quantity").fill("100");
   await expect(sheet.getByTestId("entry.edit.energy")).toHaveText(/370\s?kcal/);
   await sheet.getByRole("radio", { name: nl("meal.lunch") }).click();
+  await page.screenshot({ path: `test-results/screens/${info.project.name}-item-aanpassen.png` });
   await sheet.getByRole("button", { name: nl("common.save") }).click();
   await expect(sheet).toHaveCount(0);
   await expect(page.getByTestId("day.kcal.lunch")).toHaveText(/370\s?kcal/);
@@ -197,7 +198,7 @@ test("swipingAnEntryLeftShowsDelete", async ({ page }) => {
 });
 
 // A glass tapped by mistake comes off again; on a day without water there is nothing to take back (UNFORGET A6).
-test("aGlassCanBeTakenBack", async ({ page }) => {
+test("aGlassCanBeTakenBack", async ({ page }, info) => {
   const user = await start(page);
   const remove = page.getByRole("button", { name: nl("water.remove") });
   await expect(remove).toBeDisabled();
@@ -205,6 +206,7 @@ test("aGlassCanBeTakenBack", async ({ page }) => {
   await expect(page.getByTestId("water.amount")).toHaveText(/250\s?ml/);
   await page.getByTestId("water.add").click();
   await expect(page.getByTestId("water.amount")).toHaveText(/500\s?ml/);
+  await page.screenshot({ path: `test-results/screens/${info.project.name}-water.png` });
   await remove.click();
   await expect(page.getByTestId("water.amount")).toHaveText(/250\s?ml/);
   await expect

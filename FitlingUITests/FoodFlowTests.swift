@@ -69,7 +69,8 @@ final class FoodFlowTests: XCTestCase {
         // Saving closes the log sheet; the entry is then on the day itself.
         XCTAssertTrue(app.collectionViews["portion.form"].waitForNonExistence(timeout: 10))
         XCTAssertTrue(app.navigationBars["Vandaag"].waitForExistence(timeout: 5))
-        let entry = app.collectionViews["day.list"].staticTexts["Double Caramel"]
+        // A logged entry is a button that opens it to change (UNFORGET A6).
+        let entry = app.collectionViews["day.list"].buttons.matching(NSPredicate(format: "label CONTAINS %@", "Double Caramel")).firstMatch
         reveal(entry, inList: "day.list", app)
         keepScreenshot(app, named: "\(prefix)-5-vandaag-gelogd")
     }

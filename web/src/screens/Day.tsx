@@ -1,9 +1,9 @@
-import { ChevronLeft, ChevronRight, Droplet, Plus } from "lucide-react";
+import { ChevronLeft, ChevronRight, Droplet, Minus, Plus } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { DayTotals, FitlingCore, PartnerSnapshot, Targets } from "../core/fitlingCore";
 import { useCore } from "../core/useCore";
 import { type Advance, type Partner, partnerWeek } from "../data/creature";
-import { addWater, deleteEntry, entriesOn, type FoodEntry, type Meal, meals, waterOn } from "../data/diary";
+import { addWater, deleteEntry, entriesOn, type FoodEntry, type Meal, meals, removeLastWater, waterOn } from "../data/diary";
 import { loadProfile, loadTargetPeriods } from "../data/profileStore";
 import { notSaved, takeRefused, toldEvent } from "../data/offline";
 import { loadReminderSettings, planReminders } from "../data/push";
@@ -15,6 +15,7 @@ import { Alert } from "../ui/Alert";
 import { DayCard } from "../ui/DayCard";
 import { List, ListRow, ListSection } from "../ui/List";
 import { SwipeRow } from "../ui/SwipeRow";
+import { EntryEdit } from "./EntryEdit";
 import { LogFood } from "./LogFood";
 
 interface Shown {
@@ -74,6 +75,7 @@ export function Day({ userID, advance }: { userID: string; advance: Advance }) {
   const [day, setDay] = useState(today());
   const [shown, setShown] = useState<Shown>();
   const [logging, setLogging] = useState<Meal>();
+  const [editing, setEditing] = useState<FoodEntry>();
   const [failed, setFailed] = useState<string>();
   const [unsaved, setUnsaved] = useState(false);
   const request = useRef(0);
@@ -198,16 +200,29 @@ export function Day({ userID, advance }: { userID: string; advance: Advance }) {
                 <span className="water-amount" data-testid="water.amount">
                   {millilitres(shown.water)}
                 </span>
-                <button
-                  type="button"
-                  className="inline-action"
-                  data-testid="water.add"
-                  // Past midnight before any check came: the first tap moves on and writes nothing on yesterday.
-                  onClick={() => moveOn() || void change(() => addWater(supabase, userID, day, new Date()))}
-                >
-                  <Droplet aria-hidden="true" size={18} strokeWidth={2.2} fill="currentColor" />
-                  <span>{t("water.add")}</span>
-                </button>
+                <span className="water-actions">
+                  {/* A glass tapped by mistake comes off again (UNFORGET A6). */}
+                  <button
+                    type="button"
+                    className="inline-action icon-button"
+                    data-testid="water.remove"
+                    aria-label={t("water.remove")}
+                    disabled={shown.water === 0}
+                    onClick={() => moveOn() || void change(() => removeLastWater(supabase, day, new Date()))}
+                  >
+                    <Minus aria-hidden="true" size={18} strokeWidth={2.4} />
+                  </button>
+                  <button
+                    type="button"
+                    className="inline-action"
+                    data-testid="water.add"
+                    // Past midnight before any check came: the first tap moves on and writes nothing on yesterday.
+                    onClick={() => moveOn() || void change(() => addWater(supabase, userID, day, new Date()))}
+                  >
+                    <Droplet aria-hidden="true" size={18} strokeWidth={2.2} fill="currentColor" />
+                    <span>{t("water.add")}</span>
+                  </button>
+                </span>
               </span>
             </ListRow>
           </ListSection>
@@ -226,16 +241,20 @@ export function Day({ userID, advance }: { userID: string; advance: Advance }) {
                 {entries.map((entry) => (
                   <SwipeRow
                     key={entry.id}
+                    bare
                     deleteLabel={t("day.delete")}
                     onDelete={() => void change(() => deleteEntry(supabase, entry.id, new Date()))}
                   >
-                    <span className="entry-row" data-testid="day.entry">
-                      <span className="entry-text">
-                        <span>{entry.name}</span>
-                        <span className="footnote secondary">{amount(entry)}</span>
+                    {/* Tapped, the entry takes another amount or meal (UNFORGET A6). */}
+                    <button type="button" className="list-row list-row-button" onClick={() => moveOn() || setEditing(entry)}>
+                      <span className="entry-row" data-testid="day.entry">
+                        <span className="entry-text">
+                          <span>{entry.name}</span>
+                          <span className="footnote secondary">{amount(entry)}</span>
+                        </span>
+                        <span className="value">{kcal(entry.kcal)}</span>
                       </span>
-                      <span className="value">{kcal(entry.kcal)}</span>
-                    </span>
+                    </button>
                   </SwipeRow>
                 ))}
                 <ListRow onClick={() => moveOn() || setLogging(meal)}>
@@ -249,6 +268,17 @@ export function Day({ userID, advance }: { userID: string; advance: Advance }) {
           })}
           {unsaved && <ListSection footer={<span data-testid="day.unsaved">{t("account.unsynced.title")}</span>} />}
         </List>
+      )}
+      {editing && core && (
+        <EntryEdit
+          core={core}
+          entry={editing}
+          onClose={() => setEditing(undefined)}
+          onSaved={() => {
+            setEditing(undefined);
+            void reload();
+          }}
+        />
       )}
       {logging && core && (
         <LogFood
