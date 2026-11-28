@@ -658,8 +658,10 @@ struct FoodFixture {
         #expect(viewModel.waterMl == 250)
 
         let glasses = try fixture.context.fetch(FetchDescriptor<WaterEntry>())
-        #expect(glasses.filter { $0.deletedAt != nil }.count == 2)
-        #expect(glasses.allSatisfy(\.needsPush))
+        let removed = glasses.filter { $0.deletedAt != nil }.count
+        let unsent = glasses.filter(\.needsPush).count
+        #expect(removed == 2)
+        #expect(unsent == 3)
     }
 
     @Test func workoutEnergyRaisesTheTargetWhenChosen() {
