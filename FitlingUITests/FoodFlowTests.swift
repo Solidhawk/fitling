@@ -129,7 +129,9 @@ final class FoodFlowTests: XCTestCase {
         kcal.typeText("280")
         XCTAssertEqual(kcal.label, "Kcal")
         XCTAssertEqual(kcal.value as? String, "280")
-        XCTAssertFalse(app.staticTexts["Kcal"].exists, "The name is read out twice")
+        // Where a second "Kcal" is, when there is one: the tree says which element it is (CI run 46166376048).
+        let named = app.staticTexts.matching(identifier: "Kcal")
+        XCTAssertEqual(named.count, 0, "The name is read out twice: \(named.debugDescription)")
         keepScreenshot(app, named: "eigen-product-grootste-tekst")
     }
 }
