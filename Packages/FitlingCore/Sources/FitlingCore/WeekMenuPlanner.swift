@@ -47,6 +47,9 @@ private struct Planner {
     let byID: [UUID: PlannerRecipe]
     let candidates: [MealSlot: [PlannerRecipe]]
     let shares: [MealSlot: Double]
+    /// The meals that stay on other days (MenuRequest.alreadyPlanned); one on a day being planned is replaced, so it
+    /// does not count.
+    let others: [PlannedMeal]
     var uses: [UUID: Int] = [:]
     var meals: [PlannedMeal] = []
 
@@ -75,6 +78,7 @@ private struct Planner {
         }
         self.request = request
         self.days = Array(Set(request.days)).sorted()
+        self.others = request.alreadyPlanned.filter { !request.days.contains($0.day) }
         self.slots = slots
         self.byID = byID
         self.candidates = bySlot
@@ -88,7 +92,7 @@ private struct Planner {
             uses[meal.recipeID, default: 0] += 1
         }
         // The rest of the week counts: a renewed day does not bring back what the other days already have twice.
-        for meal in request.alreadyPlanned where !days.contains(meal.day) {
+        for meal in others {
             uses[meal.recipeID, default: 0] += 1
         }
 
@@ -151,9 +155,9 @@ private struct Planner {
     private func pick(for day: Day, slot: MealSlot, taken: [PlannedMeal], pinned: [PlannedMeal]) -> PlannerRecipe? {
         let available = (candidates[slot] ?? []).filter { recipe in !taken.contains { $0.recipeID == recipe.id } }
         let fresh = available.filter { (uses[$0.id] ?? 0) < WeekMenuPlanner.maxUsesPerRecipe }
-        // With too few recipes a repeat is better than an empty plate: the least used ones, so the meals take turns.
-        let fewest = available.map { uses[$0.id] ?? 0 }.min()
-        let pool = fresh.isEmpty ? available.filter { (uses[$0.id] ?? 0) == fewest } : fresh
+        // With too few recipes a repeat is better than an empty plate; the penalty per use lets the meals take turns, and
+        // the one of yesterday still waits (review of Fable 5.2 on PR #81).
+        let pool = fresh.isEmpty ? available : fresh
         let cooksForTwo = request.mealPrep && slot == .dinner && days.contains(day.adding(1))
             && !pinned.contains { $0.day == day.adding(1) && $0.slot == slot }
         let scored = pool.map { (recipe: $0, score: score($0, day: day, slot: slot, cooksForTwo: cooksForTwo)) }
@@ -167,7 +171,7 @@ private struct Planner {
     private func plannedMeals(on day: Day) -> [PlannedMeal] {
         let planned = meals.filter { $0.day == day }
         if !planned.isEmpty { return planned }
-        return request.pinned.filter { $0.day == day } + request.alreadyPlanned.filter { $0.day == day }
+        return request.pinned.filter { $0.day == day } + others.filter { $0.day == day }
     }
 
     /// Lower is better. Every part is a share, so the parts can be weighed against each other.
@@ -182,9 +186,11 @@ private struct Planner {
         total += WeekMenuPlanner.proteinWeight * min(shortfall, WeekMenuPlanner.proteinShortfallCap)
         // Each use counts again, so the meals take turns.
         total += WeekMenuPlanner.usePenalty * Double(uses[recipe.id] ?? 0)
-        // Not what was eaten yesterday, nor the same kind of meal (meat, fish) as yesterday's.
+        // Not what is eaten the day before or after (a renewed day sits between two planned ones), nor the same kind of
+        // meal (meat, fish) as yesterday's.
         let yesterday = plannedMeals(on: day.adding(-1))
-        if yesterday.contains(where: { $0.recipeID == recipe.id }) { total += WeekMenuPlanner.yesterdayPenalty }
+        let around = yesterday + plannedMeals(on: day.adding(1))
+        if around.contains(where: { $0.recipeID == recipe.id }) { total += WeekMenuPlanner.yesterdayPenalty }
         if let before = yesterday.first(where: { $0.slot == slot }), let kind = byID[before.recipeID]?.tags.intersection(WeekMenuPlanner.kindTags),
            !kind.isDisjoint(with: recipe.tags) {
             total += WeekMenuPlanner.sameKindPenalty
