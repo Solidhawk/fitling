@@ -60,6 +60,7 @@ final class AuthService: AuthProviding {
             }
             switch code {
             case .invalidCredentials: return .invalidCredentials
+            case .userAlreadyExists: return .userExists
             case .emailNotConfirmed: return .emailNotConfirmed
             case .weakPassword: return .weakPassword
             default: return .server

@@ -34,7 +34,10 @@ export function EmailAuth({
       if (isSignUp) await auth.signUp(normalizedEmail(email), password);
       else await auth.signIn(normalizedEmail(email), password);
     } catch (error) {
-      setMessageKey(error instanceof Error ? error.message : "error.server");
+      const key = error instanceof Error ? error.message : "error.server";
+      // An account exists for this address: turn to signing in, the address kept (UNFORGET A1).
+      if (key === "auth.error.userExists") setMode("signIn");
+      setMessageKey(key);
     } finally {
       setWorking(false);
     }

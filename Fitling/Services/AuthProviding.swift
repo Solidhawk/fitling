@@ -15,6 +15,8 @@ enum AuthLink: Equatable, Sendable {
 
 enum AuthFailure: Error, Equatable, Sendable {
     case invalidCredentials
+    /// Creating an account for an address that already has one, with email confirmation off (UNFORGET A1).
+    case userExists
     case emailNotConfirmed
     case weakPassword
     case rateLimited
