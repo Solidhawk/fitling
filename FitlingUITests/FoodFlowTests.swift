@@ -164,7 +164,7 @@ final class FoodFlowTests: XCTestCase {
         XCTAssertTrue(app.collectionViews["product.add.form"].waitForExistence(timeout: 5))
         let kcal = app.textFields["product.add.kcal"]
         reveal(kcal, inList: "product.add.form", app)
-        kcal.tap()
+        kcal.focusForTyping(in: app)
         kcal.typeText("280")
         XCTAssertEqual(kcal.label, "Kcal")
         XCTAssertEqual(kcal.value as? String, "280")

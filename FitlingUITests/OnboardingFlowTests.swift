@@ -162,7 +162,7 @@ final class OnboardingFlowTests: XCTestCase {
             swipes += 1
         }
         XCTAssertTrue(name.waitForExistence(timeout: 5))
-        name.tap()
+        name.focusForTyping(in: app)
         name.typeText("tje")
         XCTAssertEqual(name.value as? String, "Uiltje")
         keepScreenshot(app, named: "\(prefix)-10-partner-naam")
