@@ -231,6 +231,68 @@ import Testing
         #expect(menus.count > 1)
     }
 
+    // Variety (review of the week menu by Fable 5.2, 2026-11-28): with few recipes the same meal kept coming back, a new
+    // menu was 85-98% the old one, and meals with less protein never got a turn.
+
+    /// One breakfast that fits clearly best: before, it came on two days in a row and then again as soon as it could.
+    static let bestBreakfast = recipe(109, .breakfast, kcal: 550, protein: 60, minutes: 5, cents: 100)
+
+    /// A recipe does not come back the day after while others fit, also the one that fits best.
+    @Test func aRecipeDoesNotComeBackTheNextDay() {
+        for seed in 1...10 {
+            let meals = WeekMenuPlanner.plan(request(seed: UInt64(seed)), recipes: Self.pool + [Self.bestBreakfast]).meals
+            for meal in meals {
+                let next = meals.first { $0.day == meal.day.adding(1) && $0.slot == meal.slot }
+                #expect(next?.recipeID != meal.recipeID, "seed \(seed): \(meal.slot) on \(meal.day.isoString) and the day after")
+            }
+        }
+    }
+
+    /// With too few recipes the least used one comes back, not the one that fits best every day.
+    @Test func withTooFewRecipesTheLeastUsedComesBack() {
+        let meals = WeekMenuPlanner.plan(request(slots: [.breakfast]), recipes: [Self.bestBreakfast, Self.breakfasts[0]]).meals
+        let counts = Dictionary(grouping: meals, by: \.recipeID).mapValues(\.count).values.sorted()
+        #expect(meals.count == 7)
+        #expect(counts == [3, 4])
+    }
+
+    /// A day planned again counts the rest of the week: no recipe goes past two days.
+    @Test func aRenewedDayCountsTheRestOfTheWeek() {
+        let day = week[3]
+        for seed in 1...6 {
+            let others = WeekMenuPlanner.plan(request(seed: UInt64(seed)), recipes: Self.pool).meals.filter { $0.day != day }
+            var single = request(seed: UInt64(seed) + 100)
+            single.days = [day]
+            single.alreadyPlanned = others
+            let meals = WeekMenuPlanner.plan(single, recipes: Self.pool).meals
+            let mostUses = Dictionary(grouping: others + meals, by: \.recipeID).values.map(\.count).max() ?? 0
+            #expect(meals.count == 3)
+            #expect(mostUses <= WeekMenuPlanner.maxUsesPerRecipe, "seed \(seed)")
+        }
+    }
+
+    /// A meal with less protein than the rest still gets its turn: the day's protein is reached with the others.
+    @Test func aMealWithLessProteinStillGetsItsTurn() {
+        let soup = Self.recipe(308, .dinner, kcal: 700, protein: 20, minutes: 30, cents: 300)
+        let planned = (1...12).filter { seed in
+            var asked = request(seed: UInt64(seed))
+            asked.proteinTargetG = 90
+            return WeekMenuPlanner.plan(asked, recipes: Self.pool + [soup]).meals.contains { $0.recipeID == soup.id }
+        }
+        #expect(!planned.isEmpty)
+    }
+
+    /// Another seed gives mostly other meals, not the same week with a meal swapped.
+    @Test func anotherSeedChangesMostOfTheMenu() {
+        func meals(_ seed: UInt64) -> Set<String> {
+            Set(WeekMenuPlanner.plan(request(seed: seed), recipes: Self.pool).meals.map { "\($0.day.isoString) \($0.slot) \($0.recipeID)" })
+        }
+        let first = meals(1)
+        let shared = (2...6).map { Double(meals(UInt64($0)).intersection(first).count) / Double(first.count) }
+        let average = shared.reduce(0, +) / Double(shared.count)
+        #expect(average < 0.6, "on average \(average) of the menu stayed the same")
+    }
+
     @Test func givesAnEmptyPlanWithoutDaysOrTarget() {
         var noDays = request()
         noDays.days = []

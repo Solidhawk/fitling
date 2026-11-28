@@ -193,10 +193,15 @@ public struct MenuBook: Sendable {
 
     /// New meals for one day; the other days stay as they are.
     public func renew(_ day: Day, seed: UInt64, targets: NutritionTargets) -> MenuChange {
-        plan(days: [day], replacing: entries().filter { $0.plannedOn == day }, seed: seed, targets: targets)
+        // The rest of the week counts, so the new day does not repeat what the others already have (review of the week
+        // menu by Fable 5.2, 2026-11-28).
+        let others = entries().filter { $0.plannedOn != day }.compactMap(\.plannedMeal)
+        return plan(days: [day], replacing: entries().filter { $0.plannedOn == day }, alreadyPlanned: others, seed: seed, targets: targets)
     }
 
-    private func plan(days: [Day], replacing existing: [MenuEntry], seed: UInt64, targets: NutritionTargets) -> MenuChange {
+    private func plan(
+        days: [Day], replacing existing: [MenuEntry], alreadyPlanned: [PlannedMeal] = [], seed: UInt64, targets: NutritionTargets
+    ) -> MenuChange {
         let kept = existing.filter { $0.isPinned || $0.loggedEntryID != nil }
         let request = MenuRequest(
             days: days, kcalTarget: targets.kcal, proteinTargetG: targets.proteinG,
@@ -208,6 +213,7 @@ public struct MenuBook: Sendable {
                 meal.isPinned = true
                 return meal
             },
+            alreadyPlanned: alreadyPlanned,
             seed: seed
         )
         let plan = WeekMenuPlanner.plan(request, recipes: recipes().compactMap(\.plannerRecipe))
