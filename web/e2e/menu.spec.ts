@@ -222,6 +222,25 @@ test("preferencesAreSavedAtOnce", async ({ page }) => {
     .toEqual([{ excluded_tags: ["fish"], meal_slots: ["lunch", "dinner"] }]);
 });
 
+// Vegetarian in one choice; what else is left out stays (MenuDiet, review of the week menu by Fable 5.2).
+test("aDietIsOneChoice", async ({ page }) => {
+  const user = await openMenu(page);
+  await page.getByTestId("menu.preferences").click();
+  await page.getByTestId("menu.prefs.tag.dairy").check();
+  await page.getByTestId("menu.prefs.diet").selectOption("vegetarian");
+  await expect(page.getByTestId("menu.prefs.tag.meat")).toBeChecked();
+  await expect(page.getByTestId("menu.prefs.tag.fish")).toBeChecked();
+  await expect(page.getByTestId("menu.prefs.tag.dairy")).toBeChecked();
+  await expect
+    .poll(async () => (await admin.from("menu_preferences").select("excluded_tags").eq("user_id", user.id)).data)
+    .toEqual([{ excluded_tags: ["meat", "fish", "dairy"] }]);
+  await page.getByTestId("menu.prefs.diet").selectOption("everything");
+  await expect(page.getByTestId("menu.prefs.tag.meat")).not.toBeChecked();
+  await expect
+    .poll(async () => (await admin.from("menu_preferences").select("excluded_tags").eq("user_id", user.id)).data)
+    .toEqual([{ excluded_tags: ["dairy"] }]);
+});
+
 test("aMealWhoseRecipeIsGoneStillShows", async ({ page }) => {
   // An own recipe on the menu, removed on another device afterwards: the menu still opens, the meal stays to swap.
   const entryID = crypto.randomUUID();
