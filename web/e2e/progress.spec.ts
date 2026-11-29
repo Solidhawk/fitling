@@ -161,6 +161,27 @@ test("anEmptyDateFieldMeansTodayAndAPickedDayStays", async ({ page }) => {
   await expect.poll(async () => (await admin.from("profiles").select("weight_kg").eq("id", user.id).single()).data?.weight_kg).toBe(80.4);
 });
 
+// The profile follows a weight after it is stored, which can take a while: a measurement added meanwhile is stored
+// too, and the profile ends on the last weight (UNFORGET S67).
+test("aMeasurementAddedWhileTheProfileFollowsIsStored", async ({ page }) => {
+  const user = await openTraining(page);
+  await page.getByRole("button", { name: nl("body.title") }).click();
+  await page.route("**/rest/v1/profiles*", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 2_000));
+    await route.continue();
+  });
+  await page.getByTestId("body.value").fill("80,4");
+  await page.getByRole("button", { name: nl("body.add") }).click();
+  await expect(page.getByTestId("body.measurement")).toContainText(/80,4\s?kg/);
+  await page.getByTestId("body.value").fill("80,9");
+  await page.getByRole("button", { name: nl("body.add") }).click();
+  await expect(page.getByTestId("body.measurement")).toHaveCount(2);
+  await expect(page.getByTestId("body.value")).toHaveValue("");
+  await expect
+    .poll(async () => (await admin.from("profiles").select("weight_kg").eq("id", user.id).single()).data?.weight_kg, { timeout: 15_000 })
+    .toBe(80.9);
+});
+
 // A double tap stores one measurement, not two (UNFORGET S42).
 test("aDoubleTapAddsOneMeasurement", async ({ page }) => {
   const user = await openTraining(page);
