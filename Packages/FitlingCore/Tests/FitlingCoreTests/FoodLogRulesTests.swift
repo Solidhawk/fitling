@@ -26,6 +26,52 @@ import Testing
         #expect(FoodLog.recentProductIDs(logged) == [a, b])
     }
 
+    /// What someone usually eats at a meal comes first in the log sheet of that meal (review of the app by Fable 5.2,
+    /// 2026-11-28): a product logged there on at least three different days, the most days first, then the newest.
+    @Test func theUsualProductsOfAMealAreThoseOfSeveralDays() {
+        let oats = UUID()
+        let bread = UUID()
+        let banana = UUID()
+        let once = UUID()
+        func entry(_ product: UUID, _ day: Int, at second: Int) -> (productID: UUID, day: Day, updatedAt: Date) {
+            (productID: product, day: Day(isoString: "2026-11-01")!.adding(day), updatedAt: Date(timeIntervalSince1970: TimeInterval(second)))
+        }
+        let logged = [
+            entry(oats, 0, at: 1), entry(oats, 1, at: 2), entry(oats, 2, at: 3), entry(oats, 3, at: 4),
+            entry(bread, 0, at: 5), entry(bread, 2, at: 6), entry(bread, 4, at: 7),
+            entry(banana, 1, at: 8), entry(banana, 3, at: 9), entry(banana, 5, at: 10),
+            // Three times on one day is one day.
+            entry(once, 6, at: 11), entry(once, 6, at: 12), entry(once, 6, at: 13),
+        ]
+        // Oats on four days; bread and banana on three, the banana logged last.
+        #expect(FoodLog.usualProductIDs(logged) == [oats, banana, bread])
+        #expect(FoodLog.usualProductIDs([]) == [])
+    }
+
+    /// Every usual product, most days first: the screen keeps `usualLimit` of those it still finds, so a removed product
+    /// does not take a place (review of Fable 5.2 on PR #85).
+    @Test func everyUsualProductMostDaysFirst() {
+        let products = (0..<7).map { _ in UUID() }
+        let logged = products.enumerated().flatMap { index, product in
+            (0..<(3 + index)).map { day in
+                (productID: product, day: Day(isoString: "2026-11-01")!.adding(day), updatedAt: Date(timeIntervalSince1970: TimeInterval(index * 100 + day)))
+            }
+        }
+        #expect(FoodLog.usualProductIDs(logged) == products.reversed())
+        #expect(FoodLog.usualLimit == 5 && FoodLog.usualMinimumDays == 3)
+    }
+
+    /// Equal days and equally new: the id decides, so every device shows the same order.
+    @Test func equalUsualProductsComeInTheOrderOfTheirIDs() {
+        let first = UUID(uuidString: "00000000-0000-0000-0000-000000000001")!
+        let second = UUID(uuidString: "00000000-0000-0000-0000-000000000002")!
+        let same = Date(timeIntervalSince1970: 9)
+        let logged = (0..<3).flatMap { day in
+            [second, first].map { (productID: $0, day: Day(isoString: "2026-11-01")!.adding(day), updatedAt: same) }
+        }
+        #expect(FoodLog.usualProductIDs(logged) == [first, second])
+    }
+
     /// The server searches with a regular expression: every character of the term counts as itself, a "*" too
     /// (diary.test.ts, aSearchTermIsTakenLiterally, runs the same search against PostgREST).
     @Test func aSearchPatternTakesEveryCharacterLiterally() {

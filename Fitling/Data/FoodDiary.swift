@@ -176,6 +176,21 @@ struct FoodDiary {
         return Array(FoodLog.recentProductIDs(logged).lazy.compactMap { product($0) }.prefix(Self.recentLimit))
     }
 
+    /// What the user usually eats at this meal (FoodLog.usualProductIDs), from the newest 200 entries of that meal.
+    func usualProducts(at meal: MealSlot) -> [Product] {
+        let name = meal.rawValue
+        var descriptor = FetchDescriptor<FoodEntry>(
+            predicate: #Predicate<FoodEntry> { $0.deletedAt == nil && $0.productID != nil && $0.meal == name },
+            sortBy: [SortDescriptor(\.updatedAt, order: .reverse)]
+        )
+        descriptor.fetchLimit = 200
+        let logged = ((try? context.fetch(descriptor)) ?? []).compactMap { entry -> (productID: UUID, day: Day, updatedAt: Date)? in
+            guard let productID = entry.productID, let day = Day(isoString: entry.consumedOn) else { return nil }
+            return (productID: productID, day: day, updatedAt: entry.updatedAt)
+        }
+        return Array(FoodLog.usualProductIDs(logged).lazy.compactMap { product($0) }.prefix(FoodLog.usualLimit))
+    }
+
     func favoriteProducts() -> [Product] {
         let descriptor = FetchDescriptor<FavoriteProduct>(predicate: #Predicate<FavoriteProduct> { $0.deletedAt == nil })
         var seen = Set<UUID>()

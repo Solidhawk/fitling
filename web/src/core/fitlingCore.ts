@@ -485,6 +485,8 @@ export interface FitlingCore {
   searchMatches(input: { key: string; products: { id: string; searchName: string; isVerified: boolean }[] }): { ids: string[] };
   barcode(input: { text: string }): { gtin?: string };
   recentProducts(input: { logged: { productID: string; updatedAtMs: number }[] }): { ids: string[]; limit: number };
+  /** What the user usually eats at a meal, from the entries of that meal; keep `limit` of those found (FoodLog.usualProductIDs). */
+  usualProducts(input: { logged: { productID: string; day: IsoDay; updatedAtMs: number }[] }): { ids: string[]; limit: number };
   portion(input: {
     quantityUnit: string;
     servingSize?: number;
@@ -678,6 +680,7 @@ export async function loadCore(wasm: ArrayBuffer): Promise<FitlingCore> {
     searchMatches: (input) => call("searchMatches", input) as ReturnType<FitlingCore["searchMatches"]>,
     barcode: (input) => call("barcode", input) as ReturnType<FitlingCore["barcode"]>,
     recentProducts: (input) => call("recentProducts", input) as ReturnType<FitlingCore["recentProducts"]>,
+    usualProducts: (input) => call("usualProducts", input) as ReturnType<FitlingCore["usualProducts"]>,
     portion: (input) => call("portion", input) as PortionAnswer,
     logEntry: (input) => call("logEntry", input) as ReturnType<FitlingCore["logEntry"]>,
     entryEdit: (input) => call("entryEdit", input) as ReturnType<FitlingCore["entryEdit"]>,

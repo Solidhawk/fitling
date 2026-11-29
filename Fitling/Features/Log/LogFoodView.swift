@@ -84,9 +84,10 @@ struct LogFoodView: View {
                         }
                         .listRowBackground(Color.card)
                     }
+                    productSection(usualKey(viewModel.meal), viewModel.usual)
                     productSection("log.favorites", viewModel.favorites)
                     productSection("log.recent", viewModel.recent)
-                    if viewModel.favorites.isEmpty && viewModel.recent.isEmpty {
+                    if viewModel.usual.isEmpty && viewModel.favorites.isEmpty && viewModel.recent.isEmpty {
                         Section {
                             Text("log.empty").footerStyle()
                         }
@@ -224,6 +225,16 @@ struct LogFoodView: View {
                 }
             }
             .listRowBackground(Color.card)
+        }
+    }
+
+    /// "Vaak bij het ontbijt" and the like, above Favourites.
+    private func usualKey(_ meal: MealSlot) -> LocalizedStringKey {
+        switch meal {
+        case .breakfast: "log.usual.breakfast"
+        case .lunch: "log.usual.lunch"
+        case .dinner: "log.usual.dinner"
+        case .snack: "log.usual.snack"
         }
     }
 

@@ -13,6 +13,7 @@ import {
   logRecipe,
   mealAgain,
   recentProducts,
+  usualProducts,
   removeLastWater,
   setFavorite,
   updateEntry,
@@ -100,6 +101,22 @@ describe.skipIf(!url || !key || !serviceKey)("the food diary on the server", () 
       await logProduct(client, core, { userID: id, product, quantity: 50, unit: "g", meal: "lunch", day, now: new Date(Date.UTC(2026, 10, 24, 12, minutes)) });
     }
     expect((await recentProducts(client, core)).map((product) => product.id)).toEqual([bread.id, cheese.id]);
+  });
+
+  // What someone usually eats at a meal comes first in its log sheet (FoodDiary.usualProducts, review of the app by
+  // Fable 5.2): logged there on three different days.
+  test("theUsualProductsOfAMealComeFirst", async () => {
+    const { id, client } = await user();
+    const oats = await shared(`Havermout ${crypto.randomUUID()}`);
+    const bread = await shared(`Brood ${crypto.randomUUID()}`);
+    for (const [index, date] of ["2026-11-22", "2026-11-23", "2026-11-24"].entries()) {
+      const now = new Date(Date.UTC(2026, 10, 24, 8, index));
+      await logProduct(client, core, { userID: id, product: oats, quantity: 60, unit: "g", meal: "breakfast", day: date, now });
+      await logProduct(client, core, { userID: id, product: bread, quantity: 70, unit: "g", meal: "lunch", day: date, now });
+    }
+    expect((await usualProducts(client, core, "breakfast")).map((product) => product.id)).toEqual([oats.id]);
+    expect((await usualProducts(client, core, "lunch")).map((product) => product.id)).toEqual([bread.id]);
+    expect(await usualProducts(client, core, "dinner")).toEqual([]);
   });
 
   test("favoritesCanBeSetAndCleared", async () => {
