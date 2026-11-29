@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "recipes": [
     {
       "id": "d27119e1-3945-5219-9748-6e9b40746f99",
@@ -2298,25 +2298,25 @@
         "nl": [
           "Kook de rijst volgens de verpakking.",
           "Snijd de tofu in blokjes en bak hem in de olie in 8 minuten goudbruin.",
-          "Roerbak de groente met knoflook en gember 5 minuten, voeg tofu, sojasaus en honing toe en strooi de lente-ui erover."
+          "Roerbak de groente met knoflook en gember 5 minuten, voeg tofu, sojasaus en ahornsiroop toe en strooi de lente-ui erover."
         ],
         "en": [
           "Cook the rice as the packet says.",
           "Cube the tofu and fry it in the oil for 8 minutes until golden.",
-          "Stir-fry the vegetables with the garlic and ginger for 5 minutes, add the tofu, soy sauce and honey and scatter over the spring onion."
+          "Stir-fry the vegetables with the garlic and ginger for 5 minutes, add the tofu, soy sauce and maple syrup and scatter over the spring onion."
         ],
         "de": [
           "Den Reis nach Packungsanweisung kochen.",
           "Den Tofu würfeln und im Öl 8 Minuten goldbraun braten.",
-          "Das Gemüse mit Knoblauch und Ingwer 5 Minuten pfannenrühren, Tofu, Sojasoße und Honig zugeben und mit Frühlingszwiebel bestreuen."
+          "Das Gemüse mit Knoblauch und Ingwer 5 Minuten pfannenrühren, Tofu, Sojasoße und Ahornsirup zugeben und mit Frühlingszwiebel bestreuen."
         ]
       },
       "servings": 3,
       "cookMinutes": 25,
-      "kcalPerServing": 588.8,
+      "kcalPerServing": 584.8,
       "proteinGPerServing": 33.7,
-      "carbsGPerServing": 79.1,
-      "fatGPerServing": 18.8,
+      "carbsGPerServing": 77.8,
+      "fatGPerServing": 18.9,
       "keepsWell": false,
       "mealSlots": [
         "dinner"
@@ -2429,9 +2429,9 @@
         {
           "id": "2f4cf8e1-e90e-5307-bad4-4b329bec372a",
           "name": {
-            "nl": "Honing",
-            "en": "Honey",
-            "de": "Honig"
+            "nl": "Ahornsiroop",
+            "en": "Maple syrup",
+            "de": "Ahornsirup"
           },
           "quantity": 1,
           "unit": "tbsp",
@@ -3506,6 +3506,5045 @@
           "unit": "tsp",
           "aisle": "pantry",
           "position": 7
+        }
+      ]
+    },
+    {
+      "id": "5890af21-e26f-53dd-ba43-1410dbe8cfa7",
+      "title": {
+        "nl": "Overnight oats met sojadrink en blauwe bessen",
+        "en": "Overnight oats with soy drink and blueberries",
+        "de": "Overnight Oats mit Sojadrink und Heidelbeeren"
+      },
+      "steps": {
+        "nl": [
+          "Roer havermout, chiazaad en sojadrink door elkaar in een pot of kom.",
+          "Zet de pot afgedekt een nacht in de koelkast.",
+          "Roer de volgende ochtend door en schep de blauwe bessen erop."
+        ],
+        "en": [
+          "Stir the oats, chia seeds and soy drink together in a jar or bowl.",
+          "Cover and leave in the fridge overnight.",
+          "Stir the next morning and top with the blueberries."
+        ],
+        "de": [
+          "Haferflocken, Chiasamen und Sojadrink in einem Glas oder einer Schüssel verrühren.",
+          "Abgedeckt über Nacht in den Kühlschrank stellen.",
+          "Am nächsten Morgen umrühren und die Heidelbeeren daraufgeben."
+        ]
+      },
+      "servings": 1,
+      "cookMinutes": 5,
+      "kcalPerServing": 426.8,
+      "proteinGPerServing": 16.6,
+      "carbsGPerServing": 68.3,
+      "fatGPerServing": 10.7,
+      "keepsWell": true,
+      "mealSlots": [
+        "breakfast"
+      ],
+      "tags": [
+        "soy",
+        "gluten"
+      ],
+      "photoCredit": {
+        "author": "Nervy8924",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Protein_overnight_oats.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "b40013aa-948c-58a4-98f6-e1b13d1c1056",
+          "name": {
+            "nl": "Havermout",
+            "en": "Rolled oats",
+            "de": "Haferflocken"
+          },
+          "quantity": 60,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "51cf0c0e-aa3d-5484-8ce1-35ad535c8b00",
+          "name": {
+            "nl": "Sojadrink",
+            "en": "Soy drink",
+            "de": "Sojadrink"
+          },
+          "quantity": 200,
+          "unit": "ml",
+          "aisle": "dairy",
+          "position": 1
+        },
+        {
+          "id": "89f70597-0668-5d50-888e-0f6aeaff0e65",
+          "name": {
+            "nl": "Chiazaad",
+            "en": "Chia seeds",
+            "de": "Chiasamen"
+          },
+          "quantity": 10,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 2
+        },
+        {
+          "id": "c1beefd4-cd0f-51b2-aabd-4c77ef79565c",
+          "name": {
+            "nl": "Blauwe bessen",
+            "en": "Blueberries",
+            "de": "Heidelbeeren"
+          },
+          "quantity": 75,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 3
+        }
+      ]
+    },
+    {
+      "id": "db0586e9-7c98-5cc1-bf4c-5156e92470a7",
+      "title": {
+        "nl": "Chiapudding met aardbeien en blauwe bessen",
+        "en": "Chia pudding with strawberries and blueberries",
+        "de": "Chiapudding mit Erdbeeren und Heidelbeeren"
+      },
+      "steps": {
+        "nl": [
+          "Roer chiazaad en sojadrink door elkaar, wacht 5 minuten en roer nog eens goed.",
+          "Laat minstens 2 uur, of een nacht, afgedekt opstijven in de koelkast.",
+          "Halveer de aardbeien en schep ze met de blauwe bessen en de pompoenpitten over de pudding."
+        ],
+        "en": [
+          "Stir the chia seeds into the soy drink, wait 5 minutes and stir well again.",
+          "Cover and leave to set in the fridge for at least 2 hours, or overnight.",
+          "Halve the strawberries and spoon them over the pudding with the blueberries and pumpkin seeds."
+        ],
+        "de": [
+          "Chiasamen in den Sojadrink rühren, 5 Minuten warten und noch einmal gut umrühren.",
+          "Abgedeckt mindestens 2 Stunden oder über Nacht im Kühlschrank fest werden lassen.",
+          "Die Erdbeeren halbieren und mit den Heidelbeeren und Kürbiskernen über den Pudding geben."
+        ]
+      },
+      "servings": 1,
+      "cookMinutes": 5,
+      "kcalPerServing": 427.8,
+      "proteinGPerServing": 18,
+      "carbsGPerServing": 48.1,
+      "fatGPerServing": 20.5,
+      "keepsWell": true,
+      "mealSlots": [
+        "breakfast"
+      ],
+      "tags": [
+        "soy"
+      ],
+      "photoCredit": {
+        "author": "Miscellaneous contributor",
+        "licence": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Chia_seed_pudding_in_a_tea_cup.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "7bb17382-93a1-518e-975d-668636c9834a",
+          "name": {
+            "nl": "Chiazaad",
+            "en": "Chia seeds",
+            "de": "Chiasamen"
+          },
+          "quantity": 35,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "7542d63c-0b3e-5eb5-8687-46a453a24598",
+          "name": {
+            "nl": "Sojadrink",
+            "en": "Soy drink",
+            "de": "Sojadrink"
+          },
+          "quantity": 250,
+          "unit": "ml",
+          "aisle": "dairy",
+          "position": 1
+        },
+        {
+          "id": "841b76d9-2654-5c2c-a0a1-44d7bd70bd7d",
+          "name": {
+            "nl": "Aardbeien",
+            "en": "Strawberries",
+            "de": "Erdbeeren"
+          },
+          "quantity": 75,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "91ea5642-2dce-5de9-ba8d-3d3ab923c23c",
+          "name": {
+            "nl": "Blauwe bessen",
+            "en": "Blueberries",
+            "de": "Heidelbeeren"
+          },
+          "quantity": 75,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 3
+        },
+        {
+          "id": "a6acd6e8-086f-500a-98bc-f5c8d72f9383",
+          "name": {
+            "nl": "Pompoenpitten",
+            "en": "Pumpkin seeds",
+            "de": "Kürbiskerne"
+          },
+          "quantity": 10,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 4
+        }
+      ]
+    },
+    {
+      "id": "53c0d6d7-5449-5899-bd4a-df6a79578d5f",
+      "title": {
+        "nl": "Wentelteefjes met fruit en yoghurt",
+        "en": "French toast with fruit and yoghurt",
+        "de": "Arme Ritter mit Obst und Joghurt"
+      },
+      "steps": {
+        "nl": [
+          "Klop eieren, melk en kaneel los in een diep bord.",
+          "Haal de sneetjes brood er aan beide kanten door.",
+          "Bak ze in de boter in een koekenpan in 2 tot 3 minuten per kant goudbruin.",
+          "Snijd de aardbeien en serveer ze met de blauwe bessen en de yoghurt bij de wentelteefjes."
+        ],
+        "en": [
+          "Whisk the eggs, milk and cinnamon in a shallow dish.",
+          "Dip both sides of each slice of bread in the mixture.",
+          "Fry them in the butter in a frying pan for 2 to 3 minutes per side until golden.",
+          "Slice the strawberries and serve them with the blueberries and yoghurt alongside the French toast."
+        ],
+        "de": [
+          "Eier, Milch und Zimt in einem tiefen Teller verquirlen.",
+          "Die Brotscheiben von beiden Seiten darin wenden.",
+          "In der Butter in einer Pfanne 2 bis 3 Minuten pro Seite goldbraun braten.",
+          "Die Erdbeeren schneiden und mit den Heidelbeeren und dem Joghurt zu den Armen Rittern servieren."
+        ]
+      },
+      "servings": 2,
+      "cookMinutes": 15,
+      "kcalPerServing": 386.3,
+      "proteinGPerServing": 22.3,
+      "carbsGPerServing": 45.1,
+      "fatGPerServing": 13.5,
+      "keepsWell": false,
+      "mealSlots": [
+        "breakfast"
+      ],
+      "tags": [
+        "egg",
+        "dairy",
+        "gluten"
+      ],
+      "photoCredit": {
+        "author": "Alabama Extension",
+        "licence": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Healthier_French_Toast_-_50301771713.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "5fb7b8be-c4b4-5ce2-a4db-9ca42815684d",
+          "name": {
+            "nl": "Ei",
+            "en": "Egg",
+            "de": "Ei"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "dairy",
+          "position": 0
+        },
+        {
+          "id": "def5039a-e483-5bd8-890f-396296989450",
+          "name": {
+            "nl": "Halfvolle melk",
+            "en": "Semi-skimmed milk",
+            "de": "Fettarme Milch"
+          },
+          "quantity": 100,
+          "unit": "ml",
+          "aisle": "dairy",
+          "position": 1
+        },
+        {
+          "id": "7ae689dc-18f3-5be6-8225-6de0ac344ecb",
+          "name": {
+            "nl": "Kaneel",
+            "en": "Cinnamon",
+            "de": "Zimt"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 2
+        },
+        {
+          "id": "40604319-ad20-59ff-95f5-b4375ca4a687",
+          "name": {
+            "nl": "Volkorenbrood",
+            "en": "Wholemeal bread",
+            "de": "Vollkornbrot"
+          },
+          "quantity": 4,
+          "unit": "piece",
+          "aisle": "bakery",
+          "position": 3
+        },
+        {
+          "id": "c163c372-9be1-54e2-a78b-e1d674e9bfb7",
+          "name": {
+            "nl": "Roomboter",
+            "en": "Butter",
+            "de": "Butter"
+          },
+          "quantity": 10,
+          "unit": "g",
+          "aisle": "dairy",
+          "position": 4
+        },
+        {
+          "id": "c35894b2-33e7-57a4-bff3-236de39d6714",
+          "name": {
+            "nl": "Aardbeien",
+            "en": "Strawberries",
+            "de": "Erdbeeren"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 5
+        },
+        {
+          "id": "9788b73d-fdd2-5e77-92d9-0407b07292e1",
+          "name": {
+            "nl": "Blauwe bessen",
+            "en": "Blueberries",
+            "de": "Heidelbeeren"
+          },
+          "quantity": 75,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 6
+        },
+        {
+          "id": "776b52c9-3493-59cf-82af-8ef6d996e022",
+          "name": {
+            "nl": "Magere Griekse yoghurt",
+            "en": "Low-fat Greek yoghurt",
+            "de": "Fettarmer griechischer Joghurt"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "dairy",
+          "position": 7
+        }
+      ]
+    },
+    {
+      "id": "1c5c26dc-69e1-5cb7-aa03-d49aa11cb048",
+      "title": {
+        "nl": "Birchermuesli met appel en banaan",
+        "en": "Bircher muesli with apple and banana",
+        "de": "Bircher Müsli mit Apfel und Banane"
+      },
+      "steps": {
+        "nl": [
+          "Meng havermout, melk, yoghurt en kaneel in een kom.",
+          "Rasp de appel met schil erdoor en zet de kom afgedekt een nacht in de koelkast.",
+          "Snijd 's ochtends de banaan in plakjes, hak de amandelen grof en schep ze over de muesli."
+        ],
+        "en": [
+          "Mix the oats, milk, yoghurt and cinnamon in a bowl.",
+          "Grate in the apple with its skin, cover and leave in the fridge overnight.",
+          "In the morning, slice the banana, roughly chop the almonds and scatter them over the muesli."
+        ],
+        "de": [
+          "Haferflocken, Milch, Joghurt und Zimt in einer Schüssel mischen.",
+          "Den Apfel mit Schale hineinreiben und abgedeckt über Nacht in den Kühlschrank stellen.",
+          "Morgens die Banane in Scheiben schneiden, die Mandeln grob hacken und über das Müsli geben."
+        ]
+      },
+      "servings": 2,
+      "cookMinutes": 10,
+      "kcalPerServing": 404.8,
+      "proteinGPerServing": 18.2,
+      "carbsGPerServing": 62.9,
+      "fatGPerServing": 10.9,
+      "keepsWell": true,
+      "mealSlots": [
+        "breakfast"
+      ],
+      "tags": [
+        "dairy",
+        "nuts",
+        "gluten"
+      ],
+      "photoCredit": {
+        "author": "VirtualSteve",
+        "licence": "CC BY-SA 2.5",
+        "page": "https://commons.wikimedia.org/wiki/File:Muesli.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "fe4a49a3-406f-5902-9bb8-6f47e6dfdb4f",
+          "name": {
+            "nl": "Havermout",
+            "en": "Rolled oats",
+            "de": "Haferflocken"
+          },
+          "quantity": 80,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "3ec2f5f5-46ba-516e-9702-1fa1af3afced",
+          "name": {
+            "nl": "Halfvolle melk",
+            "en": "Semi-skimmed milk",
+            "de": "Fettarme Milch"
+          },
+          "quantity": 150,
+          "unit": "ml",
+          "aisle": "dairy",
+          "position": 1
+        },
+        {
+          "id": "ae64a028-143a-50ae-8bd4-83090867a38c",
+          "name": {
+            "nl": "Magere Griekse yoghurt",
+            "en": "Low-fat Greek yoghurt",
+            "de": "Fettarmer griechischer Joghurt"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "dairy",
+          "position": 2
+        },
+        {
+          "id": "7426eeeb-4817-5363-9064-8dfb5688eedd",
+          "name": {
+            "nl": "Kaneel",
+            "en": "Cinnamon",
+            "de": "Zimt"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 3
+        },
+        {
+          "id": "9534dbc4-c2c9-5071-b8ad-f9fc2ebe4108",
+          "name": {
+            "nl": "Appel",
+            "en": "Apple",
+            "de": "Apfel"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 4
+        },
+        {
+          "id": "3ea78ced-e377-5664-b955-27ca3d34abca",
+          "name": {
+            "nl": "Banaan",
+            "en": "Banana",
+            "de": "Banane"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 5
+        },
+        {
+          "id": "9a18cb87-0f50-5815-9ff8-437294e6a60d",
+          "name": {
+            "nl": "Amandelen",
+            "en": "Almonds",
+            "de": "Mandeln"
+          },
+          "quantity": 20,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 6
+        }
+      ]
+    },
+    {
+      "id": "2f47f6ef-2751-5274-84a5-fe35f67b9f16",
+      "title": {
+        "nl": "Roerei op volkorenbrood met tomaat",
+        "en": "Scrambled eggs on wholemeal toast with tomato",
+        "de": "Rührei auf Vollkornbrot mit Tomate"
+      },
+      "steps": {
+        "nl": [
+          "Klop de eieren los met een snuf zout en peper.",
+          "Verwarm de olie in een koekenpan op laag vuur, giet de eieren erin en schep ze langzaam om tot ze net gestold zijn.",
+          "Rooster het brood, schep het roerei erop en strooi de fijngesneden lente-ui erover. Eet de tomaat in plakjes erbij."
+        ],
+        "en": [
+          "Whisk the eggs with a pinch of salt and pepper.",
+          "Heat the oil in a frying pan over low heat, pour in the eggs and stir slowly until just set.",
+          "Toast the bread, top with the scrambled eggs and sprinkle over the finely sliced spring onion. Serve the tomato sliced on the side."
+        ],
+        "de": [
+          "Die Eier mit einer Prise Salz und Pfeffer verquirlen.",
+          "Das Öl in einer Pfanne bei schwacher Hitze erwärmen, die Eier hineingeben und langsam rühren, bis sie gerade gestockt sind.",
+          "Das Brot toasten, das Rührei daraufgeben und die fein geschnittene Frühlingszwiebel darüberstreuen. Die Tomate in Scheiben dazu essen."
+        ]
+      },
+      "servings": 1,
+      "cookMinutes": 10,
+      "kcalPerServing": 449.1,
+      "proteinGPerServing": 28.7,
+      "carbsGPerServing": 36,
+      "fatGPerServing": 20.9,
+      "keepsWell": false,
+      "mealSlots": [
+        "breakfast"
+      ],
+      "tags": [
+        "egg",
+        "gluten"
+      ],
+      "photoCredit": {
+        "author": "Andy Li",
+        "licence": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Scrambled_eggs_on_toast_-_Joe%27s_Cafe_2024-04-14.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "54d37bca-0a21-584b-815d-fce3a79d04b1",
+          "name": {
+            "nl": "Ei",
+            "en": "Egg",
+            "de": "Ei"
+          },
+          "quantity": 3,
+          "unit": "piece",
+          "aisle": "dairy",
+          "position": 0
+        },
+        {
+          "id": "3fd6083a-f8d4-5269-85b1-810afb7bdfd2",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 1
+        },
+        {
+          "id": "3233794c-e3d9-5fb7-9cea-c16fc28fc246",
+          "name": {
+            "nl": "Volkorenbrood",
+            "en": "Wholemeal bread",
+            "de": "Vollkornbrot"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "bakery",
+          "position": 2
+        },
+        {
+          "id": "91d5964e-7ca6-54dc-8166-a3b5b40b7bc7",
+          "name": {
+            "nl": "Lente-ui",
+            "en": "Spring onion",
+            "de": "Frühlingszwiebel"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 3
+        },
+        {
+          "id": "d97e9daf-e4b1-5177-8ece-5ef45430ecea",
+          "name": {
+            "nl": "Tomaat",
+            "en": "Tomato",
+            "de": "Tomate"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 4
+        }
+      ]
+    },
+    {
+      "id": "1b182756-7c89-59a1-a87e-dd04c1f4a0b6",
+      "title": {
+        "nl": "Volkorenbrood met pindakaas en banaan",
+        "en": "Wholemeal bread with peanut butter and banana",
+        "de": "Vollkornbrot mit Erdnussbutter und Banane"
+      },
+      "steps": {
+        "nl": [
+          "Rooster het brood als je dat lekker vindt.",
+          "Besmeer de sneetjes met pindakaas en leg de banaan er in plakjes op."
+        ],
+        "en": [
+          "Toast the bread if you like.",
+          "Spread the slices with peanut butter and top with the sliced banana."
+        ],
+        "de": [
+          "Das Brot nach Belieben toasten.",
+          "Die Scheiben mit Erdnussbutter bestreichen und die Banane in Scheiben darauflegen."
+        ]
+      },
+      "servings": 1,
+      "cookMinutes": 5,
+      "kcalPerServing": 460.8,
+      "proteinGPerServing": 16.7,
+      "carbsGPerServing": 63.5,
+      "fatGPerServing": 18.2,
+      "keepsWell": false,
+      "mealSlots": [
+        "breakfast"
+      ],
+      "tags": [
+        "nuts",
+        "gluten"
+      ],
+      "photoCredit": {
+        "author": "Daderot",
+        "licence": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Peanut_butter_and_banana_on_toasted_homemade_bread_-_Massachusetts.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "d9e11a4f-de9a-5c57-a0f8-14ca954441a5",
+          "name": {
+            "nl": "Volkorenbrood",
+            "en": "Wholemeal bread",
+            "de": "Vollkornbrot"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "bakery",
+          "position": 0
+        },
+        {
+          "id": "9d59e888-e31e-5098-bd66-6c52cdc9f89e",
+          "name": {
+            "nl": "Pindakaas",
+            "en": "Peanut butter",
+            "de": "Erdnussbutter"
+          },
+          "quantity": 30,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 1
+        },
+        {
+          "id": "55f7859e-5ceb-5e73-a5aa-f7ebb917681b",
+          "name": {
+            "nl": "Banaan",
+            "en": "Banana",
+            "de": "Banane"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 2
+        }
+      ]
+    },
+    {
+      "id": "69065f26-e5ab-5d8b-b12e-b734d120305c",
+      "title": {
+        "nl": "Havermout met banaan en walnoten",
+        "en": "Porridge with banana and walnuts",
+        "de": "Haferbrei mit Banane und Walnüssen"
+      },
+      "steps": {
+        "nl": [
+          "Breng havermout en melk in een pannetje al roerend aan de kook.",
+          "Laat 3 tot 5 minuten zachtjes koken tot de pap dik is; roer af en toe.",
+          "Schep de pap in een kom, leg de banaan in plakjes erop en strooi grof gehakte walnoten en kaneel erover."
+        ],
+        "en": [
+          "Bring the oats and milk to the boil in a small pan, stirring.",
+          "Simmer for 3 to 5 minutes until thick, stirring now and then.",
+          "Spoon into a bowl, top with the sliced banana and sprinkle over the roughly chopped walnuts and cinnamon."
+        ],
+        "de": [
+          "Haferflocken und Milch in einem kleinen Topf unter Rühren aufkochen.",
+          "3 bis 5 Minuten leise köcheln lassen, bis der Brei dick ist; dabei ab und zu umrühren.",
+          "In eine Schüssel geben, die Banane in Scheiben darauflegen und mit grob gehackten Walnüssen und Zimt bestreuen."
+        ]
+      },
+      "servings": 1,
+      "cookMinutes": 10,
+      "kcalPerServing": 521.3,
+      "proteinGPerServing": 18.5,
+      "carbsGPerServing": 76.1,
+      "fatGPerServing": 18.4,
+      "keepsWell": false,
+      "mealSlots": [
+        "breakfast"
+      ],
+      "tags": [
+        "dairy",
+        "nuts",
+        "gluten"
+      ],
+      "photoCredit": {
+        "author": "Comotoze",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Porrrrrrage.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "7b85a1e9-a96b-5ff2-814e-a61f88c0bcd0",
+          "name": {
+            "nl": "Havermout",
+            "en": "Rolled oats",
+            "de": "Haferflocken"
+          },
+          "quantity": 50,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "cf35158b-eab9-5e07-a40f-83050f9fd3cf",
+          "name": {
+            "nl": "Halfvolle melk",
+            "en": "Semi-skimmed milk",
+            "de": "Fettarme Milch"
+          },
+          "quantity": 250,
+          "unit": "ml",
+          "aisle": "dairy",
+          "position": 1
+        },
+        {
+          "id": "e85f427e-28dd-5021-bd09-787cd0f08ea2",
+          "name": {
+            "nl": "Banaan",
+            "en": "Banana",
+            "de": "Banane"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "713c1652-c520-53f6-8adf-fbdb606c9e1f",
+          "name": {
+            "nl": "Walnoten",
+            "en": "Walnuts",
+            "de": "Walnüsse"
+          },
+          "quantity": 15,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 3
+        },
+        {
+          "id": "79fb77b7-0f51-5e7b-b2e7-3f85006e094b",
+          "name": {
+            "nl": "Kaneel",
+            "en": "Cinnamon",
+            "de": "Zimt"
+          },
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 4
+        }
+      ]
+    },
+    {
+      "id": "422217f6-a816-551a-b852-9524f2101acc",
+      "title": {
+        "nl": "Omelet met champignons",
+        "en": "Mushroom omelette",
+        "de": "Omelett mit Champignons"
+      },
+      "steps": {
+        "nl": [
+          "Snijd de champignons in plakjes en de lente-ui in ringetjes.",
+          "Bak de champignons 5 minuten in de olie in een koekenpan tot ze bruin zijn en voeg de lente-ui toe.",
+          "Klop de eieren los met zout en peper, giet ze over de champignons en laat ze op laag vuur met de deksel erop stollen.",
+          "Vouw de omelet dubbel en eet de tomaat in partjes erbij."
+        ],
+        "en": [
+          "Slice the mushrooms and the spring onion.",
+          "Fry the mushrooms in the oil in a frying pan for 5 minutes until browned and add the spring onion.",
+          "Whisk the eggs with salt and pepper, pour them over the mushrooms and let them set over low heat with the lid on.",
+          "Fold the omelette in half and serve the tomato in wedges on the side."
+        ],
+        "de": [
+          "Champignons in Scheiben und Frühlingszwiebel in Ringe schneiden.",
+          "Die Champignons im Öl in einer Pfanne 5 Minuten braun braten und die Frühlingszwiebel dazugeben.",
+          "Eier mit Salz und Pfeffer verquirlen, über die Champignons gießen und bei schwacher Hitze mit Deckel stocken lassen.",
+          "Das Omelett zusammenklappen und die Tomate in Spalten dazu essen."
+        ]
+      },
+      "servings": 1,
+      "cookMinutes": 15,
+      "kcalPerServing": 300.2,
+      "proteinGPerServing": 23.9,
+      "carbsGPerServing": 10.1,
+      "fatGPerServing": 18.9,
+      "keepsWell": false,
+      "mealSlots": [
+        "breakfast"
+      ],
+      "tags": [
+        "egg"
+      ],
+      "photoCredit": {
+        "author": "Arnaud 25",
+        "licence": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Omelette_aux_girolles_0001.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "7dc8aa7d-7a65-5cfb-b0e5-22239d139675",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "4b9fd726-16cb-5f47-ab9f-fb83152bd0cd",
+          "name": {
+            "nl": "Champignons",
+            "en": "Mushrooms",
+            "de": "Champignons"
+          },
+          "quantity": 125,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 1
+        },
+        {
+          "id": "3fd4a9d1-b6d0-510a-ad17-2718b3d2bfee",
+          "name": {
+            "nl": "Lente-ui",
+            "en": "Spring onion",
+            "de": "Frühlingszwiebel"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "47e14ae4-5460-5960-893f-5e3e41c7f8a4",
+          "name": {
+            "nl": "Ei",
+            "en": "Egg",
+            "de": "Ei"
+          },
+          "quantity": 3,
+          "unit": "piece",
+          "aisle": "dairy",
+          "position": 3
+        },
+        {
+          "id": "af47738a-83dc-5de5-9b2b-9cf537c1a8ac",
+          "name": {
+            "nl": "Tomaat",
+            "en": "Tomato",
+            "de": "Tomate"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 4
+        }
+      ]
+    },
+    {
+      "id": "14d3196c-533c-5108-9b8b-45cfc178523a",
+      "title": {
+        "nl": "Smoothiebowl met fruit en yoghurt",
+        "en": "Smoothie bowl with fruit and yoghurt",
+        "de": "Smoothie-Bowl mit Obst und Joghurt"
+      },
+      "steps": {
+        "nl": [
+          "Pureer de banaan, de helft van de blauwe bessen en aardbeien en de yoghurt in een blender tot een dikke smoothie.",
+          "Giet de smoothie in een kom.",
+          "Leg de rest van het fruit en de kiwi in plakjes erop en strooi chiazaad en grof gehakte amandelen erover."
+        ],
+        "en": [
+          "Blend the banana, half of the blueberries and strawberries and the yoghurt until thick and smooth.",
+          "Pour into a bowl.",
+          "Top with the rest of the fruit and the sliced kiwi and sprinkle over the chia seeds and roughly chopped almonds."
+        ],
+        "de": [
+          "Banane, die Hälfte der Heidelbeeren und Erdbeeren und den Joghurt im Mixer dick und cremig pürieren.",
+          "In eine Schüssel gießen.",
+          "Das restliche Obst und die Kiwi in Scheiben darauflegen und mit Chiasamen und grob gehackten Mandeln bestreuen."
+        ]
+      },
+      "servings": 1,
+      "cookMinutes": 5,
+      "kcalPerServing": 484.7,
+      "proteinGPerServing": 23.3,
+      "carbsGPerServing": 73.5,
+      "fatGPerServing": 14.9,
+      "keepsWell": false,
+      "mealSlots": [
+        "breakfast"
+      ],
+      "tags": [
+        "dairy",
+        "nuts"
+      ],
+      "photoCredit": {
+        "author": "Marife.altabano",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Smoothie_bowl.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "fb40676c-116b-595d-93ac-0b072144861a",
+          "name": {
+            "nl": "Banaan",
+            "en": "Banana",
+            "de": "Banane"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 0
+        },
+        {
+          "id": "ea7f4c1d-625d-5c88-ac77-f53f588c2b16",
+          "name": {
+            "nl": "Blauwe bessen",
+            "en": "Blueberries",
+            "de": "Heidelbeeren"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 1
+        },
+        {
+          "id": "4f0b7cfb-c783-548a-bce6-42aeb19cf625",
+          "name": {
+            "nl": "Aardbeien",
+            "en": "Strawberries",
+            "de": "Erdbeeren"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "2bf4396b-e160-5ef5-9a50-074ae11057a1",
+          "name": {
+            "nl": "Magere Griekse yoghurt",
+            "en": "Low-fat Greek yoghurt",
+            "de": "Fettarmer griechischer Joghurt"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "dairy",
+          "position": 3
+        },
+        {
+          "id": "cb67283a-0ca3-534f-9ec5-66ea8b3d5ddb",
+          "name": {
+            "nl": "Kiwi",
+            "en": "Kiwi",
+            "de": "Kiwi"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 4
+        },
+        {
+          "id": "4e35af74-c675-5888-b139-5a15c571cebc",
+          "name": {
+            "nl": "Chiazaad",
+            "en": "Chia seeds",
+            "de": "Chiasamen"
+          },
+          "quantity": 10,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 5
+        },
+        {
+          "id": "230746e0-d35b-5589-924e-30c4f907c9f5",
+          "name": {
+            "nl": "Amandelen",
+            "en": "Almonds",
+            "de": "Mandeln"
+          },
+          "quantity": 15,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 6
+        }
+      ]
+    },
+    {
+      "id": "3d02efd5-f58c-57da-878c-836a09137fa0",
+      "title": {
+        "nl": "Roerei van tofu met spinazie",
+        "en": "Tofu scramble with spinach",
+        "de": "Tofu-Rührei mit Spinat"
+      },
+      "steps": {
+        "nl": [
+          "Snijd de lente-ui in ringetjes en verkruimel de tofu met je handen.",
+          "Bak de lente-ui 1 minuut in de olie, voeg tofu en kurkuma toe en bak 5 minuten op middelhoog vuur.",
+          "Roer sojasaus en spinazie erdoor en bak tot de spinazie geslonken is.",
+          "Eet de tomaat in plakjes erbij."
+        ],
+        "en": [
+          "Slice the spring onions and crumble the tofu with your hands.",
+          "Fry the spring onions in the oil for 1 minute, add the tofu and turmeric and fry for 5 minutes over medium-high heat.",
+          "Stir in the soy sauce and spinach and cook until the spinach has wilted.",
+          "Serve the tomato sliced on the side."
+        ],
+        "de": [
+          "Frühlingszwiebeln in Ringe schneiden und den Tofu mit den Händen zerbröseln.",
+          "Frühlingszwiebeln 1 Minute im Öl braten, Tofu und Kurkuma dazugeben und 5 Minuten bei mittlerer bis starker Hitze braten.",
+          "Sojasoße und Spinat unterrühren und braten, bis der Spinat zusammengefallen ist.",
+          "Die Tomate in Scheiben dazu essen."
+        ]
+      },
+      "servings": 1,
+      "cookMinutes": 15,
+      "kcalPerServing": 381.6,
+      "proteinGPerServing": 39.5,
+      "carbsGPerServing": 16.6,
+      "fatGPerServing": 22.1,
+      "keepsWell": false,
+      "mealSlots": [
+        "breakfast"
+      ],
+      "tags": [
+        "soy"
+      ],
+      "photoCredit": {
+        "author": "Bart Everson",
+        "licence": "CC BY 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Tofu_Scramble_in_New_Orleans.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "f76a1eaf-b9bb-5548-ba25-bfb1415c15bc",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "a929583c-b2ed-5f45-84fa-58b4b0fa59b4",
+          "name": {
+            "nl": "Lente-ui",
+            "en": "Spring onion",
+            "de": "Frühlingszwiebel"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 1
+        },
+        {
+          "id": "d87a0869-2da7-5435-85c5-5dd45e9006ab",
+          "name": {
+            "nl": "Stevige tofu",
+            "en": "Firm tofu",
+            "de": "Fester Tofu"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "36671f8a-7b38-5db8-88d1-b8d6275fd72f",
+          "name": {
+            "nl": "Kurkuma",
+            "en": "Turmeric",
+            "de": "Kurkuma"
+          },
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 3
+        },
+        {
+          "id": "88eb822f-c64d-5f2d-ad79-d02d965befdb",
+          "name": {
+            "nl": "Sojasaus (tamari)",
+            "en": "Soy sauce (tamari)",
+            "de": "Sojasoße (Tamari)"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 4
+        },
+        {
+          "id": "d6c0b194-c18b-52ea-9d8c-7ae40aaf413f",
+          "name": {
+            "nl": "Spinazie",
+            "en": "Spinach",
+            "de": "Spinat"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 5
+        },
+        {
+          "id": "df6e7516-9779-53c0-a538-ce9f354dc180",
+          "name": {
+            "nl": "Tomaat",
+            "en": "Tomato",
+            "de": "Tomate"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 6
+        }
+      ]
+    },
+    {
+      "id": "c98f51d1-3af0-534d-8be0-cdb5d65e3598",
+      "title": {
+        "nl": "Uitsmijter met ham en kaas",
+        "en": "Uitsmijter: fried eggs on bread with ham and cheese",
+        "de": "Uitsmijter: Spiegeleier auf Brot mit Schinken und Käse"
+      },
+      "steps": {
+        "nl": [
+          "Beleg het brood met de ham en de kaas.",
+          "Bak de eieren in de boter in een koekenpan tot het wit gestold is.",
+          "Schuif de eieren op het brood, bestrooi met peper en zout en eet de tomaat in plakjes erbij."
+        ],
+        "en": [
+          "Top the bread with the ham and cheese.",
+          "Fry the eggs in the butter in a frying pan until the whites have set.",
+          "Slide the eggs onto the bread, season with salt and pepper and serve the tomato sliced on the side."
+        ],
+        "de": [
+          "Das Brot mit Schinken und Käse belegen.",
+          "Die Eier in der Butter in einer Pfanne braten, bis das Eiweiß gestockt ist.",
+          "Die Eier auf das Brot gleiten lassen, salzen und pfeffern und die Tomate in Scheiben dazu essen."
+        ]
+      },
+      "servings": 1,
+      "cookMinutes": 10,
+      "kcalPerServing": 524.8,
+      "proteinGPerServing": 34.4,
+      "carbsGPerServing": 35.3,
+      "fatGPerServing": 27,
+      "keepsWell": false,
+      "mealSlots": [
+        "lunch"
+      ],
+      "tags": [
+        "egg",
+        "meat",
+        "dairy",
+        "gluten"
+      ],
+      "photoCredit": {
+        "author": "Weetjesman",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Uitsmijter_ham_kaas.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "87d0367a-5ee6-5937-b62b-a0ebc4a591b9",
+          "name": {
+            "nl": "Volkorenbrood",
+            "en": "Wholemeal bread",
+            "de": "Vollkornbrot"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "bakery",
+          "position": 0
+        },
+        {
+          "id": "769f2926-ffc6-5efd-8e02-3ae321cd27a7",
+          "name": {
+            "nl": "Ham",
+            "en": "Sliced ham",
+            "de": "Kochschinken"
+          },
+          "quantity": 30,
+          "unit": "g",
+          "aisle": "meat_fish",
+          "position": 1
+        },
+        {
+          "id": "c5918753-74d4-5b86-94cc-788ca5397d57",
+          "name": {
+            "nl": "Goudse kaas",
+            "en": "Gouda cheese",
+            "de": "Gouda"
+          },
+          "quantity": 30,
+          "unit": "g",
+          "aisle": "dairy",
+          "position": 2
+        },
+        {
+          "id": "e35b8405-5d74-5bb3-8ea8-b959fe90b05c",
+          "name": {
+            "nl": "Roomboter",
+            "en": "Butter",
+            "de": "Butter"
+          },
+          "quantity": 5,
+          "unit": "g",
+          "aisle": "dairy",
+          "position": 3
+        },
+        {
+          "id": "7817b9c7-6c15-5810-b10b-e3d467183b38",
+          "name": {
+            "nl": "Ei",
+            "en": "Egg",
+            "de": "Ei"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "dairy",
+          "position": 4
+        },
+        {
+          "id": "a9780fad-3bb7-580a-9e62-49bb231a178c",
+          "name": {
+            "nl": "Tomaat",
+            "en": "Tomato",
+            "de": "Tomate"
+          },
+          "quantity": 75,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 5
+        }
+      ]
+    },
+    {
+      "id": "09dbfcb2-4a28-56f4-8f0e-d0340d3e4de0",
+      "title": {
+        "nl": "Erwtensoep met rookworst",
+        "en": "Dutch split pea soup with smoked sausage",
+        "de": "Erbsensuppe mit Räucherwurst"
+      },
+      "steps": {
+        "nl": [
+          "Spoel de spliterwten af en breng ze met de bouillon aan de kook; schep het schuim eraf.",
+          "Laat 45 minuten zachtjes koken met de deksel half op de pan.",
+          "Snijd ui, wortels, prei en aardappelen klein, voeg ze toe en laat nog 25 minuten koken tot de soep dik is; roer af en toe.",
+          "Verwarm de rookworst de laatste 10 minuten mee in de soep, snijd hem in plakjes en roer die door de soep."
+        ],
+        "en": [
+          "Rinse the split peas and bring them to the boil with the stock; skim off the foam.",
+          "Simmer for 45 minutes with the lid half on.",
+          "Chop the onion, carrots, leek and potatoes, add them and simmer for another 25 minutes until thick, stirring now and then.",
+          "Heat the smoked sausage in the soup for the last 10 minutes, slice it and stir the slices back in."
+        ],
+        "de": [
+          "Die Schälerbsen abspülen und mit der Brühe aufkochen; den Schaum abschöpfen.",
+          "45 Minuten mit halb aufgelegtem Deckel leise köcheln lassen.",
+          "Zwiebel, Karotten, Lauch und Kartoffeln klein schneiden, dazugeben und weitere 25 Minuten köcheln lassen, bis die Suppe dick ist; ab und zu umrühren.",
+          "Die Räucherwurst in den letzten 10 Minuten in der Suppe erwärmen, in Scheiben schneiden und wieder unterrühren."
+        ]
+      },
+      "servings": 4,
+      "cookMinutes": 75,
+      "kcalPerServing": 607.1,
+      "proteinGPerServing": 28.9,
+      "carbsGPerServing": 73.4,
+      "fatGPerServing": 23.2,
+      "keepsWell": true,
+      "mealSlots": [
+        "lunch",
+        "dinner"
+      ],
+      "tags": [
+        "meat"
+      ],
+      "photoCredit": {
+        "author": "Tiia Monto",
+        "licence": "CC BY-SA 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Pea_soup_2.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "926d9376-d86a-5b8c-9000-ff9bd5b32cdf",
+          "name": {
+            "nl": "Spliterwten",
+            "en": "Split peas",
+            "de": "Schälerbsen"
+          },
+          "quantity": 300,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "e4a54011-b5cb-5a2d-bf59-f41f51603ad4",
+          "name": {
+            "nl": "Groentebouillon",
+            "en": "Vegetable stock",
+            "de": "Gemüsebrühe"
+          },
+          "quantity": 1500,
+          "unit": "ml",
+          "aisle": "pantry",
+          "position": 1
+        },
+        {
+          "id": "0cdc88d0-7190-5940-bf6e-611a0f0829b6",
+          "name": {
+            "nl": "Ui",
+            "en": "Onion",
+            "de": "Zwiebel"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "9a7b6a78-54c4-5892-8fe4-4e99ee450b57",
+          "name": {
+            "nl": "Wortel",
+            "en": "Carrot",
+            "de": "Karotte"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 3
+        },
+        {
+          "id": "5ad76d6d-5618-5565-8f0d-e4120e9dee1d",
+          "name": {
+            "nl": "Prei",
+            "en": "Leek",
+            "de": "Lauch"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 4
+        },
+        {
+          "id": "3f7094f6-d720-51a1-9ec6-d7a8a714baa1",
+          "name": {
+            "nl": "Aardappelen",
+            "en": "Potatoes",
+            "de": "Kartoffeln"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 5
+        },
+        {
+          "id": "3b744d81-5fb0-5297-b539-5edfdd2f3d2a",
+          "name": {
+            "nl": "Rookworst",
+            "en": "Smoked sausage",
+            "de": "Räucherwurst"
+          },
+          "quantity": 275,
+          "unit": "g",
+          "aisle": "meat_fish",
+          "position": 6
+        }
+      ]
+    },
+    {
+      "id": "5f40a596-cf06-5c90-bebb-e50429d038c9",
+      "title": {
+        "nl": "Kippensoep met vermicelli",
+        "en": "Chicken noodle soup",
+        "de": "Hühnersuppe mit Fadennudeln"
+      },
+      "steps": {
+        "nl": [
+          "Breng de bouillon aan de kook, leg de kipfilet erin en laat 15 minuten zachtjes garen.",
+          "Haal de kip eruit en trek hem met twee vorken in draadjes.",
+          "Snijd wortels en prei klein en kook ze 8 minuten in de bouillon; voeg de laatste 4 minuten de vermicelli toe.",
+          "Doe de kip terug in de soep, breng op smaak met peper en eet het brood erbij."
+        ],
+        "en": [
+          "Bring the stock to the boil, add the chicken breast and simmer gently for 15 minutes.",
+          "Lift out the chicken and shred it with two forks.",
+          "Chop the carrots and leek and cook them in the stock for 8 minutes, adding the vermicelli for the last 4 minutes.",
+          "Return the chicken to the soup, season with pepper and serve with the bread."
+        ],
+        "de": [
+          "Die Brühe aufkochen, die Hähnchenbrust hineingeben und 15 Minuten leise garen.",
+          "Das Hähnchen herausnehmen und mit zwei Gabeln zerzupfen.",
+          "Karotten und Lauch klein schneiden und 8 Minuten in der Brühe kochen; die Fadennudeln in den letzten 4 Minuten dazugeben.",
+          "Das Hähnchen zurück in die Suppe geben, mit Pfeffer abschmecken und das Brot dazu essen."
+        ]
+      },
+      "servings": 3,
+      "cookMinutes": 35,
+      "kcalPerServing": 505.2,
+      "proteinGPerServing": 44.4,
+      "carbsGPerServing": 65.1,
+      "fatGPerServing": 6.9,
+      "keepsWell": true,
+      "mealSlots": [
+        "lunch"
+      ],
+      "tags": [
+        "meat",
+        "gluten"
+      ],
+      "photoCredit": {
+        "author": "Nichijyou123",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Chicken_Noodle_Soup_US.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "de878c1e-2059-565c-9c40-54d4947b59a5",
+          "name": {
+            "nl": "Groentebouillon",
+            "en": "Vegetable stock",
+            "de": "Gemüsebrühe"
+          },
+          "quantity": 1500,
+          "unit": "ml",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "e33310c6-a624-5dfd-814e-157a7f5634a5",
+          "name": {
+            "nl": "Kipfilet",
+            "en": "Chicken breast",
+            "de": "Hähnchenbrust"
+          },
+          "quantity": 400,
+          "unit": "g",
+          "aisle": "meat_fish",
+          "position": 1
+        },
+        {
+          "id": "d0493624-f662-56bb-b285-33021f489db0",
+          "name": {
+            "nl": "Wortel",
+            "en": "Carrot",
+            "de": "Karotte"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "20999eda-abeb-5fce-a1a7-63379e15c575",
+          "name": {
+            "nl": "Prei",
+            "en": "Leek",
+            "de": "Lauch"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 3
+        },
+        {
+          "id": "1df9d97d-96ea-53b8-b300-31c3bb76b564",
+          "name": {
+            "nl": "Soepvermicelli",
+            "en": "Soup vermicelli",
+            "de": "Fadennudeln"
+          },
+          "quantity": 75,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 4
+        },
+        {
+          "id": "7e3c07d9-03aa-505d-95b1-f3d498192f9d",
+          "name": {
+            "nl": "Volkorenbrood",
+            "en": "Wholemeal bread",
+            "de": "Vollkornbrot"
+          },
+          "quantity": 6,
+          "unit": "piece",
+          "aisle": "bakery",
+          "position": 5
+        }
+      ]
+    },
+    {
+      "id": "4e50f858-9ae1-5a7d-bde2-54c7d16a2391",
+      "title": {
+        "nl": "Pompoensoep met rode linzen",
+        "en": "Butternut squash and red lentil soup",
+        "de": "Kürbissuppe mit roten Linsen"
+      },
+      "steps": {
+        "nl": [
+          "Schil de pompoen, verwijder de zaden en snijd het vruchtvlees in blokjes. Snipper de ui en hak knoflook en gember fijn.",
+          "Fruit ui, knoflook en gember 3 minuten in de olie in een soeppan.",
+          "Voeg pompoen, linzen en bouillon toe en laat 20 minuten koken tot alles zacht is.",
+          "Roer de kokosmelk erdoor en pureer de soep met een staafmixer. Rooster de pompoenpitten in een droge pan en strooi ze erover; eet het brood erbij."
+        ],
+        "en": [
+          "Peel and deseed the squash and cut the flesh into cubes. Chop the onion and finely chop the garlic and ginger.",
+          "Soften the onion, garlic and ginger in the oil in a soup pot for 3 minutes.",
+          "Add the squash, lentils and stock and simmer for 20 minutes until everything is soft.",
+          "Stir in the coconut milk and blend the soup with a stick blender. Toast the pumpkin seeds in a dry pan, scatter them over and serve with the bread."
+        ],
+        "de": [
+          "Den Kürbis schälen, die Kerne entfernen und das Fruchtfleisch würfeln. Zwiebel würfeln, Knoblauch und Ingwer fein hacken.",
+          "Zwiebel, Knoblauch und Ingwer im Öl in einem Suppentopf 3 Minuten andünsten.",
+          "Kürbis, Linsen und Brühe dazugeben und 20 Minuten kochen, bis alles weich ist.",
+          "Die Kokosmilch einrühren und die Suppe mit dem Stabmixer pürieren. Die Kürbiskerne in einer Pfanne ohne Fett rösten, darüberstreuen und das Brot dazu essen."
+        ]
+      },
+      "servings": 4,
+      "cookMinutes": 35,
+      "kcalPerServing": 484,
+      "proteinGPerServing": 17,
+      "carbsGPerServing": 67.4,
+      "fatGPerServing": 19.8,
+      "keepsWell": true,
+      "mealSlots": [
+        "lunch"
+      ],
+      "tags": [
+        "gluten"
+      ],
+      "photoCredit": {
+        "author": "Kolforn",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:-2021-11-01_Bowl_of_homemade_pumpkin_soup,_Trimingham,_Norfolk.JPG"
+      },
+      "ingredients": [
+        {
+          "id": "8938adaf-47b1-57a1-b6c9-666aefbf9992",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "cba51045-08dd-5c95-b43a-e7e0b231e91b",
+          "name": {
+            "nl": "Ui",
+            "en": "Onion",
+            "de": "Zwiebel"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 1
+        },
+        {
+          "id": "2fe3cc85-2cbc-5c5b-b4c7-f8445db60038",
+          "name": {
+            "nl": "Knoflook",
+            "en": "Garlic",
+            "de": "Knoblauch"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "e5fe7c7e-529c-50a2-bb5c-53c821ea531b",
+          "name": {
+            "nl": "Verse gember",
+            "en": "Fresh ginger",
+            "de": "Frischer Ingwer"
+          },
+          "quantity": 10,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 3
+        },
+        {
+          "id": "15500cf3-feb1-5a30-902c-de21ae787d20",
+          "name": {
+            "nl": "Flespompoen",
+            "en": "Butternut squash",
+            "de": "Butternutkürbis"
+          },
+          "quantity": 1000,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 4
+        },
+        {
+          "id": "9ad3fb91-a664-5063-8c79-7310e475bd2e",
+          "name": {
+            "nl": "Rode linzen",
+            "en": "Red lentils",
+            "de": "Rote Linsen"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 5
+        },
+        {
+          "id": "9bd2fd87-de7b-57bb-8b05-e174063b1b9a",
+          "name": {
+            "nl": "Groentebouillon",
+            "en": "Vegetable stock",
+            "de": "Gemüsebrühe"
+          },
+          "quantity": 750,
+          "unit": "ml",
+          "aisle": "pantry",
+          "position": 6
+        },
+        {
+          "id": "184c4a0a-f397-5331-8805-b1a96bbf7328",
+          "name": {
+            "nl": "Kokosmelk",
+            "en": "Coconut milk",
+            "de": "Kokosmilch"
+          },
+          "quantity": 200,
+          "unit": "ml",
+          "aisle": "pantry",
+          "position": 7
+        },
+        {
+          "id": "d3abd31a-fe13-5e70-a2dc-62a9fd3eacbd",
+          "name": {
+            "nl": "Pompoenpitten",
+            "en": "Pumpkin seeds",
+            "de": "Kürbiskerne"
+          },
+          "quantity": 30,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 8
+        },
+        {
+          "id": "f89513a3-6399-5ca4-9f21-b6e094e20bc3",
+          "name": {
+            "nl": "Volkorenbrood",
+            "en": "Wholemeal bread",
+            "de": "Vollkornbrot"
+          },
+          "quantity": 4,
+          "unit": "piece",
+          "aisle": "bakery",
+          "position": 9
+        }
+      ]
+    },
+    {
+      "id": "98553d66-294c-54c2-8b2e-5ddb503de74e",
+      "title": {
+        "nl": "Salade niçoise met tonijn",
+        "en": "Salade niçoise with tuna",
+        "de": "Salade niçoise mit Thunfisch"
+      },
+      "steps": {
+        "nl": [
+          "Kook de aardappelen in 15 tot 20 minuten gaar, kook de eieren 8 minuten mee en de sperziebonen de laatste 8 minuten.",
+          "Spoel alles koud, pel de eieren en snijd aardappelen, eieren en tomaten in stukken.",
+          "Klop olie, citroensap, peper en zout tot een dressing.",
+          "Verdeel sla, aardappelen, bonen, tomaten, tonijn, eieren en olijven over twee borden en schep de dressing erover."
+        ],
+        "en": [
+          "Boil the potatoes for 15 to 20 minutes until tender, cooking the eggs in the same pan for 8 minutes and the green beans for the last 8 minutes.",
+          "Rinse everything under cold water, peel the eggs and cut the potatoes, eggs and tomatoes into pieces.",
+          "Whisk the oil, lemon juice, salt and pepper into a dressing.",
+          "Divide the lettuce, potatoes, beans, tomatoes, tuna, eggs and olives between two plates and spoon over the dressing."
+        ],
+        "de": [
+          "Die Kartoffeln in 15 bis 20 Minuten gar kochen, die Eier 8 Minuten mitkochen und die grünen Bohnen in den letzten 8 Minuten dazugeben.",
+          "Alles kalt abschrecken, die Eier schälen und Kartoffeln, Eier und Tomaten in Stücke schneiden.",
+          "Öl, Zitronensaft, Salz und Pfeffer zu einem Dressing verrühren.",
+          "Salat, Kartoffeln, Bohnen, Tomaten, Thunfisch, Eier und Oliven auf zwei Teller verteilen und das Dressing darübergeben."
+        ]
+      },
+      "servings": 2,
+      "cookMinutes": 25,
+      "kcalPerServing": 471.3,
+      "proteinGPerServing": 32,
+      "carbsGPerServing": 40.8,
+      "fatGPerServing": 21.3,
+      "keepsWell": false,
+      "mealSlots": [
+        "lunch",
+        "dinner"
+      ],
+      "tags": [
+        "fish",
+        "egg"
+      ],
+      "photoCredit": {
+        "author": "Katrin Gilger",
+        "licence": "CC BY-SA 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:French_Salade_nicoise_(4520629896).jpg"
+      },
+      "ingredients": [
+        {
+          "id": "ad6742e1-4894-5f84-9c9c-a6ad6b941571",
+          "name": {
+            "nl": "Aardappelen",
+            "en": "Potatoes",
+            "de": "Kartoffeln"
+          },
+          "quantity": 300,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 0
+        },
+        {
+          "id": "188155ce-b07e-5466-a6af-c624b0511bad",
+          "name": {
+            "nl": "Ei",
+            "en": "Egg",
+            "de": "Ei"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "dairy",
+          "position": 1
+        },
+        {
+          "id": "c5f79b1d-250d-5d16-9817-42abdee945be",
+          "name": {
+            "nl": "Sperziebonen",
+            "en": "Green beans",
+            "de": "Grüne Bohnen"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "99cbf513-7f4b-58c7-96be-4084d5366317",
+          "name": {
+            "nl": "Romaine sla",
+            "en": "Romaine lettuce",
+            "de": "Römersalat"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 3
+        },
+        {
+          "id": "0c35cefa-5392-500f-be65-b4b5a7cba55a",
+          "name": {
+            "nl": "Tomaat",
+            "en": "Tomato",
+            "de": "Tomate"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 4
+        },
+        {
+          "id": "13762db1-6392-5ba3-ac07-2b6c1d4c43b3",
+          "name": {
+            "nl": "Tonijn in water, uitgelekt",
+            "en": "Tuna in water, drained",
+            "de": "Thunfisch in Wasser, abgetropft"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 5
+        },
+        {
+          "id": "53b41d77-1035-5631-b38a-088165e2f1f0",
+          "name": {
+            "nl": "Zwarte olijven",
+            "en": "Black olives",
+            "de": "Schwarze Oliven"
+          },
+          "quantity": 40,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 6
+        },
+        {
+          "id": "5527a321-ab4b-5704-a874-9cc6d68d17d7",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 2,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 7
+        },
+        {
+          "id": "1a8effde-317b-5db5-a4dc-bc7b78f25441",
+          "name": {
+            "nl": "Citroensap",
+            "en": "Lemon juice",
+            "de": "Zitronensaft"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "produce",
+          "position": 8
+        }
+      ]
+    },
+    {
+      "id": "d51769f7-6e80-55d8-93e6-f7413ce84fb7",
+      "title": {
+        "nl": "Griekse salade met feta en pita",
+        "en": "Greek salad with feta and pitta",
+        "de": "Griechischer Salat mit Feta und Pita"
+      },
+      "steps": {
+        "nl": [
+          "Snijd tomaten en komkommer in grove stukken en de rode ui in dunne ringen.",
+          "Meng ze in een schaal met de olijven.",
+          "Leg de feta in plakken erop, besprenkel met olie en strooi oregano en peper erover.",
+          "Warm de pita's kort op in een broodrooster en eet ze erbij."
+        ],
+        "en": [
+          "Cut the tomatoes and cucumber into chunks and the red onion into thin rings.",
+          "Mix them in a bowl with the olives.",
+          "Lay the feta on top in slices, drizzle with the oil and sprinkle over the oregano and pepper.",
+          "Warm the pittas briefly in a toaster and serve them alongside."
+        ],
+        "de": [
+          "Tomaten und Gurke grob würfeln und die rote Zwiebel in dünne Ringe schneiden.",
+          "In einer Schüssel mit den Oliven mischen.",
+          "Den Feta in Scheiben darauflegen, mit dem Öl beträufeln und mit Oregano und Pfeffer bestreuen.",
+          "Die Pitas kurz im Toaster erwärmen und dazu essen."
+        ]
+      },
+      "servings": 2,
+      "cookMinutes": 10,
+      "kcalPerServing": 569.9,
+      "proteinGPerServing": 19.7,
+      "carbsGPerServing": 54.8,
+      "fatGPerServing": 32.9,
+      "keepsWell": false,
+      "mealSlots": [
+        "lunch"
+      ],
+      "tags": [
+        "dairy",
+        "gluten"
+      ],
+      "photoCredit": {
+        "author": "cyclonebill",
+        "licence": "CC BY-SA 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Gr%C3%A6sk_salat.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "89416b4c-3dca-510e-b944-a3e0a0f89ae6",
+          "name": {
+            "nl": "Tomaat",
+            "en": "Tomato",
+            "de": "Tomate"
+          },
+          "quantity": 300,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 0
+        },
+        {
+          "id": "426c2ed6-70e3-5602-865b-0d1335d594a2",
+          "name": {
+            "nl": "Komkommer",
+            "en": "Cucumber",
+            "de": "Gurke"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 1
+        },
+        {
+          "id": "b6ae2bd2-3701-55eb-975d-247356ef1c4d",
+          "name": {
+            "nl": "Rode ui",
+            "en": "Red onion",
+            "de": "Rote Zwiebel"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "699bb9c1-d4cb-5aeb-b10d-a277da5f9a78",
+          "name": {
+            "nl": "Zwarte olijven",
+            "en": "Black olives",
+            "de": "Schwarze Oliven"
+          },
+          "quantity": 40,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 3
+        },
+        {
+          "id": "3cfb7927-939c-507d-be22-8b090fac4289",
+          "name": {
+            "nl": "Feta",
+            "en": "Feta",
+            "de": "Feta"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "dairy",
+          "position": 4
+        },
+        {
+          "id": "7b9d0e8e-2446-5580-a55e-e89519a5c5f9",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 2,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 5
+        },
+        {
+          "id": "5e293246-3017-5831-ace1-a92d4ec77fcd",
+          "name": {
+            "nl": "Gedroogde oregano",
+            "en": "Dried oregano",
+            "de": "Getrockneter Oregano"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 6
+        },
+        {
+          "id": "e9bff1db-67a2-5153-86d7-bb6199627b5b",
+          "name": {
+            "nl": "Volkoren pita",
+            "en": "Wholemeal pitta",
+            "de": "Vollkorn-Pita"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "bakery",
+          "position": 7
+        }
+      ]
+    },
+    {
+      "id": "5fddd397-97cd-5851-af91-c6e2f5dae1b8",
+      "title": {
+        "nl": "Pastasalade met tonijn en ei",
+        "en": "Tuna pasta salad with egg",
+        "de": "Nudelsalat mit Thunfisch und Ei"
+      },
+      "steps": {
+        "nl": [
+          "Kook de penne volgens de verpakking en kook de eieren in 8 minuten hard; spoel beide koud.",
+          "Snijd paprika en komkommer in blokjes, pel de eieren en snijd ze in parten.",
+          "Roer mayonaise, citroensap, peper en zout door elkaar.",
+          "Meng pasta, tonijn, mais, groenten en dressing en leg de eieren erop."
+        ],
+        "en": [
+          "Cook the penne according to the packet and hard-boil the eggs for 8 minutes; rinse both under cold water.",
+          "Dice the pepper and cucumber, peel the eggs and cut them into wedges.",
+          "Stir the mayonnaise, lemon juice, salt and pepper together.",
+          "Mix the pasta, tuna, sweetcorn, vegetables and dressing and top with the eggs."
+        ],
+        "de": [
+          "Die Penne nach Packungsanweisung kochen und die Eier in 8 Minuten hart kochen; beides kalt abschrecken.",
+          "Paprika und Gurke würfeln, die Eier schälen und in Spalten schneiden.",
+          "Mayonnaise, Zitronensaft, Salz und Pfeffer verrühren.",
+          "Nudeln, Thunfisch, Mais, Gemüse und Dressing mischen und die Eier darauflegen."
+        ]
+      },
+      "servings": 2,
+      "cookMinutes": 20,
+      "kcalPerServing": 565.3,
+      "proteinGPerServing": 37.9,
+      "carbsGPerServing": 72.9,
+      "fatGPerServing": 13.6,
+      "keepsWell": true,
+      "mealSlots": [
+        "lunch"
+      ],
+      "tags": [
+        "fish",
+        "egg",
+        "gluten"
+      ],
+      "photoCredit": {
+        "author": "FotoosVanRobin from Netherlands",
+        "licence": "CC BY-SA 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Tuna_pasta_salad.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "49adfa64-413a-5c9b-8624-e352aeae20b9",
+          "name": {
+            "nl": "Penne",
+            "en": "Penne",
+            "de": "Penne"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "a2982a4d-dc08-51da-9cbb-993d96fc9c29",
+          "name": {
+            "nl": "Ei",
+            "en": "Egg",
+            "de": "Ei"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "dairy",
+          "position": 1
+        },
+        {
+          "id": "e07ec2c5-56ef-5f4d-993d-af91cd62c470",
+          "name": {
+            "nl": "Tonijn in water, uitgelekt",
+            "en": "Tuna in water, drained",
+            "de": "Thunfisch in Wasser, abgetropft"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 2
+        },
+        {
+          "id": "2ff315cc-7208-59ca-9543-259c2121dfab",
+          "name": {
+            "nl": "Mais uit blik, uitgelekt",
+            "en": "Canned sweetcorn, drained",
+            "de": "Mais aus der Dose, abgetropft"
+          },
+          "quantity": 140,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 3
+        },
+        {
+          "id": "5feaa460-9394-5ff5-8b0b-899f135645bf",
+          "name": {
+            "nl": "Rode paprika",
+            "en": "Red pepper",
+            "de": "Rote Paprika"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 4
+        },
+        {
+          "id": "f8fbc5d5-6193-51f4-ac0d-fa9add9fd86c",
+          "name": {
+            "nl": "Komkommer",
+            "en": "Cucumber",
+            "de": "Gurke"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 5
+        },
+        {
+          "id": "cc897c16-4d4a-54bf-8e72-75600e27f83d",
+          "name": {
+            "nl": "Halfvolle mayonaise",
+            "en": "Light mayonnaise",
+            "de": "Leichte Mayonnaise"
+          },
+          "quantity": 2,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 6
+        },
+        {
+          "id": "81739f21-2b51-5887-8319-6245b2a60ccc",
+          "name": {
+            "nl": "Citroensap",
+            "en": "Lemon juice",
+            "de": "Zitronensaft"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "produce",
+          "position": 7
+        }
+      ]
+    },
+    {
+      "id": "062e7ed2-794a-55b1-80aa-82f9006d10cc",
+      "title": {
+        "nl": "Pita met falafel en tahinsaus",
+        "en": "Falafel pitta with tahini sauce",
+        "de": "Pita mit Falafel und Tahinisoße"
+      },
+      "steps": {
+        "nl": [
+          "Verwarm de falafel volgens de verpakking in de oven of koekenpan.",
+          "Roer tahin, citroensap en 2 tot 3 eetlepels water tot een gladde saus.",
+          "Snijd sla, tomaat en komkommer klein.",
+          "Warm de pita's op, snijd ze open en vul ze met groenten en falafel; schep de saus erover."
+        ],
+        "en": [
+          "Heat the falafel according to the packet in the oven or a frying pan.",
+          "Stir the tahini, lemon juice and 2 to 3 tablespoons of water into a smooth sauce.",
+          "Chop the lettuce, tomato and cucumber.",
+          "Warm the pittas, cut them open and fill them with the vegetables and falafel; spoon over the sauce."
+        ],
+        "de": [
+          "Die Falafel nach Packungsanweisung im Ofen oder in der Pfanne erwärmen.",
+          "Tahini, Zitronensaft und 2 bis 3 Esslöffel Wasser zu einer glatten Soße verrühren.",
+          "Salat, Tomate und Gurke klein schneiden.",
+          "Die Pitas erwärmen, aufschneiden und mit Gemüse und Falafel füllen; die Soße darübergeben."
+        ]
+      },
+      "servings": 2,
+      "cookMinutes": 20,
+      "kcalPerServing": 616.4,
+      "proteinGPerServing": 23.5,
+      "carbsGPerServing": 76.9,
+      "fatGPerServing": 27.1,
+      "keepsWell": false,
+      "mealSlots": [
+        "lunch"
+      ],
+      "tags": [
+        "gluten",
+        "sesame"
+      ],
+      "photoCredit": {
+        "author": "Gilabrand at English Wikipedia",
+        "licence": "CC BY 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Pita_felafel.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "a0065b5b-5b1e-59cf-8c5d-53348cad8d81",
+          "name": {
+            "nl": "Falafel",
+            "en": "Falafel",
+            "de": "Falafel"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "other",
+          "position": 0
+        },
+        {
+          "id": "7df8c330-d61a-51d4-8f5a-4eb2953b1ecf",
+          "name": {
+            "nl": "Tahin",
+            "en": "Tahini",
+            "de": "Tahini"
+          },
+          "quantity": 30,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 1
+        },
+        {
+          "id": "4b613bb4-4bb5-55ff-8123-7aacab108f38",
+          "name": {
+            "nl": "Citroensap",
+            "en": "Lemon juice",
+            "de": "Zitronensaft"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "318e4917-f113-5074-a424-fda5c81ae5d0",
+          "name": {
+            "nl": "Romaine sla",
+            "en": "Romaine lettuce",
+            "de": "Römersalat"
+          },
+          "quantity": 50,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 3
+        },
+        {
+          "id": "8b3709fa-4224-5a48-9358-3d717ba9cb48",
+          "name": {
+            "nl": "Tomaat",
+            "en": "Tomato",
+            "de": "Tomate"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 4
+        },
+        {
+          "id": "0e1a473e-48e6-5dcb-ba29-b5576fc521f5",
+          "name": {
+            "nl": "Komkommer",
+            "en": "Cucumber",
+            "de": "Gurke"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 5
+        },
+        {
+          "id": "a0b531c4-8ca8-5896-a0fb-1ffe8b5822a2",
+          "name": {
+            "nl": "Volkoren pita",
+            "en": "Wholemeal pitta",
+            "de": "Vollkorn-Pita"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "bakery",
+          "position": 6
+        }
+      ]
+    },
+    {
+      "id": "85b1118f-0d8b-5d8a-bf90-1bcc44ef3955",
+      "title": {
+        "nl": "Broodje gezond",
+        "en": "Roll with ham, cheese, egg and salad",
+        "de": "Brötchen mit Schinken, Käse, Ei und Salat"
+      },
+      "steps": {
+        "nl": [
+          "Kook de eieren in 8 minuten hard, spoel ze koud, pel ze en snijd ze in plakjes.",
+          "Snijd de bollen open en besmeer ze dun met mayonaise.",
+          "Beleg ze met sla, ham, kaas en plakjes tomaat, komkommer en ei."
+        ],
+        "en": [
+          "Hard-boil the eggs for 8 minutes, rinse under cold water, peel and slice them.",
+          "Cut the rolls open and spread thinly with mayonnaise.",
+          "Fill with lettuce, ham, cheese and slices of tomato, cucumber and egg."
+        ],
+        "de": [
+          "Die Eier in 8 Minuten hart kochen, kalt abschrecken, schälen und in Scheiben schneiden.",
+          "Die Brötchen aufschneiden und dünn mit Mayonnaise bestreichen.",
+          "Mit Salat, Schinken, Käse und Scheiben von Tomate, Gurke und Ei belegen."
+        ]
+      },
+      "servings": 2,
+      "cookMinutes": 15,
+      "kcalPerServing": 429.4,
+      "proteinGPerServing": 24.7,
+      "carbsGPerServing": 36.1,
+      "fatGPerServing": 21.6,
+      "keepsWell": false,
+      "mealSlots": [
+        "lunch"
+      ],
+      "tags": [
+        "meat",
+        "dairy",
+        "egg",
+        "gluten"
+      ],
+      "photoCredit": {
+        "author": "Ziko van Dijk",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:20220822_Broodje_gezond_(cropped).jpg"
+      },
+      "ingredients": [
+        {
+          "id": "eefd9294-c0b4-5612-8d38-92d53d381263",
+          "name": {
+            "nl": "Ei",
+            "en": "Egg",
+            "de": "Ei"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "dairy",
+          "position": 0
+        },
+        {
+          "id": "be7f77f1-e8a3-5f31-b48d-fb3092486b19",
+          "name": {
+            "nl": "Volkoren bol",
+            "en": "Wholemeal roll",
+            "de": "Vollkornbrötchen"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "bakery",
+          "position": 1
+        },
+        {
+          "id": "7aaba13f-4a92-5f70-8539-be0b0b3a0b82",
+          "name": {
+            "nl": "Halfvolle mayonaise",
+            "en": "Light mayonnaise",
+            "de": "Leichte Mayonnaise"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 2
+        },
+        {
+          "id": "76da7a51-6dfe-520c-a563-8d0830ac49b8",
+          "name": {
+            "nl": "Romaine sla",
+            "en": "Romaine lettuce",
+            "de": "Römersalat"
+          },
+          "quantity": 20,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 3
+        },
+        {
+          "id": "587368c9-a719-57ad-b8f7-2856b061a338",
+          "name": {
+            "nl": "Ham",
+            "en": "Sliced ham",
+            "de": "Kochschinken"
+          },
+          "quantity": 60,
+          "unit": "g",
+          "aisle": "meat_fish",
+          "position": 4
+        },
+        {
+          "id": "2c990eaf-5c3e-5b57-984c-c9af53954c74",
+          "name": {
+            "nl": "Goudse kaas",
+            "en": "Gouda cheese",
+            "de": "Gouda"
+          },
+          "quantity": 60,
+          "unit": "g",
+          "aisle": "dairy",
+          "position": 5
+        },
+        {
+          "id": "8d471331-b036-5973-aacb-fa0969ef7846",
+          "name": {
+            "nl": "Tomaat",
+            "en": "Tomato",
+            "de": "Tomate"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 6
+        },
+        {
+          "id": "eab00f70-5719-58fd-a9ca-85e7bbdd46c4",
+          "name": {
+            "nl": "Komkommer",
+            "en": "Cucumber",
+            "de": "Gurke"
+          },
+          "quantity": 60,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 7
+        }
+      ]
+    },
+    {
+      "id": "248af8eb-fd13-5a6c-b990-beac9c3c0c4d",
+      "title": {
+        "nl": "Couscoussalade met linzen",
+        "en": "Couscous salad with lentils",
+        "de": "Couscoussalat mit Linsen"
+      },
+      "steps": {
+        "nl": [
+          "Giet de kokende bouillon over de couscous, dek af en laat 5 minuten wellen; maak los met een vork.",
+          "Snijd komkommer, tomaten en paprika in blokjes en hak de koriander fijn.",
+          "Klop olie, citroensap en komijn met peper en zout tot een dressing.",
+          "Meng couscous, linzen, groenten, koriander en dressing."
+        ],
+        "en": [
+          "Pour the boiling stock over the couscous, cover and leave for 5 minutes; fluff up with a fork.",
+          "Dice the cucumber, tomatoes and pepper and finely chop the coriander.",
+          "Whisk the oil, lemon juice and cumin with salt and pepper into a dressing.",
+          "Mix the couscous, lentils, vegetables, coriander and dressing."
+        ],
+        "de": [
+          "Die kochende Brühe über den Couscous gießen, abdecken und 5 Minuten quellen lassen; mit einer Gabel auflockern.",
+          "Gurke, Tomaten und Paprika würfeln und den Koriander fein hacken.",
+          "Öl, Zitronensaft und Kreuzkümmel mit Salz und Pfeffer zu einem Dressing verrühren.",
+          "Couscous, Linsen, Gemüse, Koriander und Dressing mischen."
+        ]
+      },
+      "servings": 2,
+      "cookMinutes": 15,
+      "kcalPerServing": 604.4,
+      "proteinGPerServing": 23.6,
+      "carbsGPerServing": 97.1,
+      "fatGPerServing": 14.8,
+      "keepsWell": true,
+      "mealSlots": [
+        "lunch",
+        "dinner"
+      ],
+      "tags": [
+        "gluten"
+      ],
+      "photoCredit": {
+        "author": "Karen and Brad Emerson",
+        "licence": "CC BY 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Couscous_and_lentil_salad_(3658113458).jpg"
+      },
+      "ingredients": [
+        {
+          "id": "b4c41774-221a-5cd3-84b3-8d3057e36fa4",
+          "name": {
+            "nl": "Couscous",
+            "en": "Couscous",
+            "de": "Couscous"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "d7ea2cf9-ef00-5ec9-95ed-391ec8efe37d",
+          "name": {
+            "nl": "Groentebouillon",
+            "en": "Vegetable stock",
+            "de": "Gemüsebrühe"
+          },
+          "quantity": 200,
+          "unit": "ml",
+          "aisle": "pantry",
+          "position": 1
+        },
+        {
+          "id": "a417910e-b9c7-5402-a303-08aa69101069",
+          "name": {
+            "nl": "Linzen uit blik, uitgelekt",
+            "en": "Canned lentils, drained",
+            "de": "Linsen aus der Dose, abgetropft"
+          },
+          "quantity": 250,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 2
+        },
+        {
+          "id": "1f584aae-7287-5307-8142-874e36d76192",
+          "name": {
+            "nl": "Komkommer",
+            "en": "Cucumber",
+            "de": "Gurke"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 3
+        },
+        {
+          "id": "947e4bff-5406-5603-9895-746ddc8babd4",
+          "name": {
+            "nl": "Tomaat",
+            "en": "Tomato",
+            "de": "Tomate"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 4
+        },
+        {
+          "id": "d5b4792c-16b0-553d-9e83-cfe79a763d09",
+          "name": {
+            "nl": "Rode paprika",
+            "en": "Red pepper",
+            "de": "Rote Paprika"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 5
+        },
+        {
+          "id": "4351aeb6-aec4-55bc-a6ee-7bb84a9ed500",
+          "name": {
+            "nl": "Verse koriander",
+            "en": "Fresh coriander",
+            "de": "Frischer Koriander"
+          },
+          "quantity": 15,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 6
+        },
+        {
+          "id": "00f1934b-44f2-54cd-8755-232d4cca3b58",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 2,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 7
+        },
+        {
+          "id": "a74a9696-7c5c-5b8f-8adc-e007647458af",
+          "name": {
+            "nl": "Citroensap",
+            "en": "Lemon juice",
+            "de": "Zitronensaft"
+          },
+          "quantity": 2,
+          "unit": "tbsp",
+          "aisle": "produce",
+          "position": 8
+        },
+        {
+          "id": "22a4e2ba-ff8e-5e29-88bb-0ab3d544d9cf",
+          "name": {
+            "nl": "Komijn",
+            "en": "Cumin",
+            "de": "Kreuzkümmel"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 9
+        }
+      ]
+    },
+    {
+      "id": "f45124a3-695f-580d-bba2-1ae0a87b9030",
+      "title": {
+        "nl": "Hutspot met karbonade",
+        "en": "Hutspot (carrot and onion mash) with pork chops",
+        "de": "Hutspot (Kartoffel-Karotten-Stampf) mit Schweinekoteletts"
+      },
+      "steps": {
+        "nl": [
+          "Schil de aardappelen en snijd ze met de wortels en uien in stukken; kook alles in 20 minuten gaar in weinig water met een snuf zout.",
+          "Bestrooi de karbonades met peper en zout en bak ze in de olie 4 tot 5 minuten per kant tot ze gaar zijn; laat ze even rusten.",
+          "Giet de groenten af, bewaar een scheutje kookvocht en stamp alles met de boter en het kookvocht tot een grove puree.",
+          "Eet de hutspot met de karbonades."
+        ],
+        "en": [
+          "Peel the potatoes and cut them, the carrots and the onions into pieces; boil everything in a little salted water for 20 minutes until tender.",
+          "Season the pork chops with salt and pepper and fry them in the oil for 4 to 5 minutes per side until cooked through; let them rest briefly.",
+          "Drain the vegetables, keeping a splash of the cooking water, and mash with the butter and the cooking water into a coarse mash.",
+          "Serve the hutspot with the pork chops."
+        ],
+        "de": [
+          "Kartoffeln schälen und mit den Karotten und Zwiebeln in Stücke schneiden; alles in wenig Salzwasser 20 Minuten gar kochen.",
+          "Die Koteletts salzen und pfeffern und im Öl 4 bis 5 Minuten pro Seite durchbraten; kurz ruhen lassen.",
+          "Das Gemüse abgießen, dabei einen Schuss Kochwasser auffangen, und mit der Butter und dem Kochwasser grob stampfen.",
+          "Den Hutspot mit den Koteletts servieren."
+        ]
+      },
+      "servings": 4,
+      "cookMinutes": 35,
+      "kcalPerServing": 553.1,
+      "proteinGPerServing": 33.1,
+      "carbsGPerServing": 63.2,
+      "fatGPerServing": 19.2,
+      "keepsWell": true,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [
+        "meat",
+        "dairy"
+      ],
+      "photoCredit": {
+        "author": "Takeaway",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:2015_0330_Hutspot_karbonade.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "84d66a1f-620f-539f-b9d1-aa31f5bbcf8b",
+          "name": {
+            "nl": "Aardappelen",
+            "en": "Potatoes",
+            "de": "Kartoffeln"
+          },
+          "quantity": 1000,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 0
+        },
+        {
+          "id": "1e3cefef-79d4-55b8-a044-a164434eb6f7",
+          "name": {
+            "nl": "Wortel",
+            "en": "Carrot",
+            "de": "Karotte"
+          },
+          "quantity": 8,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 1
+        },
+        {
+          "id": "b282e5ce-582b-5b92-81f0-cdec2589eef1",
+          "name": {
+            "nl": "Ui",
+            "en": "Onion",
+            "de": "Zwiebel"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "c763a848-c414-5504-88c2-c4a62c2b64a3",
+          "name": {
+            "nl": "Karbonade",
+            "en": "Pork chops",
+            "de": "Schweinekoteletts"
+          },
+          "quantity": 500,
+          "unit": "g",
+          "aisle": "meat_fish",
+          "position": 3
+        },
+        {
+          "id": "3bed7606-4b39-5dd4-bdbb-5f093da76496",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 4
+        },
+        {
+          "id": "02328ad4-13b1-5dfe-8871-e2bcd5147066",
+          "name": {
+            "nl": "Roomboter",
+            "en": "Butter",
+            "de": "Butter"
+          },
+          "quantity": 20,
+          "unit": "g",
+          "aisle": "dairy",
+          "position": 5
+        }
+      ]
+    },
+    {
+      "id": "ce1d41ef-b7ca-5820-aee8-868baf8947c1",
+      "title": {
+        "nl": "Andijviestamppot met spekjes en kaas",
+        "en": "Endive mash with bacon and cheese",
+        "de": "Endivien-Stampf mit Speck und Käse"
+      },
+      "steps": {
+        "nl": [
+          "Schil de aardappelen, snijd ze in stukken en kook ze in 20 minuten gaar.",
+          "Bak intussen de spekjes zonder extra vet knapperig in een koekenpan, snijd de andijvie fijn en de kaas in blokjes.",
+          "Giet de aardappelen af en stamp ze met de warme melk tot een puree.",
+          "Schep de rauwe andijvie, de spekjes met hun vet en de kaasblokjes erdoor en breng op smaak met peper."
+        ],
+        "en": [
+          "Peel the potatoes, cut them into pieces and boil for 20 minutes until tender.",
+          "Meanwhile, fry the bacon in a dry frying pan until crisp, finely shred the endive and dice the cheese.",
+          "Drain the potatoes and mash them with the warm milk.",
+          "Fold in the raw endive, the bacon with its fat and the cheese cubes and season with pepper."
+        ],
+        "de": [
+          "Kartoffeln schälen, in Stücke schneiden und in 20 Minuten gar kochen.",
+          "Inzwischen den Speck ohne Fett in einer Pfanne knusprig braten, die Endivie fein schneiden und den Käse würfeln.",
+          "Kartoffeln abgießen und mit der warmen Milch zu Püree stampfen.",
+          "Die rohe Endivie, den Speck mit dem Fett und die Käsewürfel unterheben und mit Pfeffer abschmecken."
+        ]
+      },
+      "servings": 4,
+      "cookMinutes": 30,
+      "kcalPerServing": 458.4,
+      "proteinGPerServing": 18.6,
+      "carbsGPerServing": 48.8,
+      "fatGPerServing": 21.7,
+      "keepsWell": false,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [
+        "meat",
+        "dairy"
+      ],
+      "photoCredit": {
+        "author": "Takeaway",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:2015_1021_Andijviestamppot_met_speklap.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "f8b7c3d7-c87d-5206-8c5c-fe58593c5a07",
+          "name": {
+            "nl": "Aardappelen",
+            "en": "Potatoes",
+            "de": "Kartoffeln"
+          },
+          "quantity": 1000,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 0
+        },
+        {
+          "id": "9d845f87-e783-53a4-a4fc-bc7caae083cf",
+          "name": {
+            "nl": "Spekblokjes",
+            "en": "Bacon lardons",
+            "de": "Speckwürfel"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "meat_fish",
+          "position": 1
+        },
+        {
+          "id": "6a59eb8c-20be-5997-a97e-021fea58044f",
+          "name": {
+            "nl": "Andijvie",
+            "en": "Endive (escarole)",
+            "de": "Endivie"
+          },
+          "quantity": 400,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "d052da95-ca72-5aaa-842b-3fdbe5c7c29f",
+          "name": {
+            "nl": "Goudse kaas",
+            "en": "Gouda cheese",
+            "de": "Gouda"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "dairy",
+          "position": 3
+        },
+        {
+          "id": "1a10a54d-e0d0-5af7-a2a1-7af0bda0c5c6",
+          "name": {
+            "nl": "Halfvolle melk",
+            "en": "Semi-skimmed milk",
+            "de": "Fettarme Milch"
+          },
+          "quantity": 100,
+          "unit": "ml",
+          "aisle": "dairy",
+          "position": 4
+        }
+      ]
+    },
+    {
+      "id": "ac4ba1fc-e73c-561d-8d2a-99020107db6c",
+      "title": {
+        "nl": "Nasi goreng met kip en ei",
+        "en": "Nasi goreng with chicken and egg",
+        "de": "Nasi Goreng mit Hähnchen und Ei"
+      },
+      "steps": {
+        "nl": [
+          "Kook de rijst volgens de verpakking, spoel hem koud en laat hem uitlekken; liefst een dag van tevoren.",
+          "Snijd ui, knoflook, kip, prei en wortel klein en bak de kip in de helft van de olie in een wok 5 minuten bruin.",
+          "Voeg ui, knoflook, prei, wortel en chilipoeder toe en roerbak 4 minuten; schep de rijst, sojasaus en honing erdoor en bak alles 5 minuten mee.",
+          "Bak de eieren in de rest van de olie in een koekenpan en leg op elke portie een ei; eet de komkommer in plakjes erbij."
+        ],
+        "en": [
+          "Cook the rice according to the packet, rinse under cold water and drain; ideally a day ahead.",
+          "Chop the onion, garlic, chicken, leek and carrot and brown the chicken in half the oil in a wok for 5 minutes.",
+          "Add the onion, garlic, leek, carrot and chilli powder and stir-fry for 4 minutes; stir in the rice, soy sauce and honey and fry for another 5 minutes.",
+          "Fry the eggs in the rest of the oil in a frying pan and put one on each portion; serve the cucumber sliced on the side."
+        ],
+        "de": [
+          "Den Reis nach Packungsanweisung kochen, kalt abspülen und abtropfen lassen; am besten am Vortag.",
+          "Zwiebel, Knoblauch, Hähnchen, Lauch und Karotte klein schneiden und das Hähnchen in der Hälfte des Öls im Wok 5 Minuten anbraten.",
+          "Zwiebel, Knoblauch, Lauch, Karotte und Chilipulver dazugeben und 4 Minuten pfannenrühren; Reis, Sojasoße und Honig unterrühren und alles weitere 5 Minuten braten.",
+          "Die Eier im restlichen Öl in einer Pfanne braten und auf jede Portion ein Ei legen; die Gurke in Scheiben dazu essen."
+        ]
+      },
+      "servings": 3,
+      "cookMinutes": 30,
+      "kcalPerServing": 612,
+      "proteinGPerServing": 37.6,
+      "carbsGPerServing": 84.5,
+      "fatGPerServing": 12.6,
+      "keepsWell": true,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [
+        "meat",
+        "egg",
+        "soy"
+      ],
+      "photoCredit": {
+        "author": "Helito",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Nasi_goreng_indonesia.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "0c93a257-92aa-53e3-8509-5d5b473b84aa",
+          "name": {
+            "nl": "Witte rijst",
+            "en": "White rice",
+            "de": "Weißer Reis"
+          },
+          "quantity": 250,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "2f58dde8-3158-55e7-a475-c0d3f9f03cb8",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 1
+        },
+        {
+          "id": "a1889c2f-577b-5e83-8cb1-d38670cf61d5",
+          "name": {
+            "nl": "Ui",
+            "en": "Onion",
+            "de": "Zwiebel"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "0d9b861b-6e73-5fb1-9bc3-8d71c87171d9",
+          "name": {
+            "nl": "Knoflook",
+            "en": "Garlic",
+            "de": "Knoblauch"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 3
+        },
+        {
+          "id": "1a031a2f-6c83-5c00-adab-a89875c6650f",
+          "name": {
+            "nl": "Kipfilet",
+            "en": "Chicken breast",
+            "de": "Hähnchenbrust"
+          },
+          "quantity": 300,
+          "unit": "g",
+          "aisle": "meat_fish",
+          "position": 4
+        },
+        {
+          "id": "f7a0529a-6caf-5a1c-8651-bc44c41d4539",
+          "name": {
+            "nl": "Prei",
+            "en": "Leek",
+            "de": "Lauch"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 5
+        },
+        {
+          "id": "efa73067-6963-5689-8d61-02ed3fb4b247",
+          "name": {
+            "nl": "Wortel",
+            "en": "Carrot",
+            "de": "Karotte"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 6
+        },
+        {
+          "id": "a8ccd5d8-975a-5714-b2d3-35d06ed54526",
+          "name": {
+            "nl": "Chilipoeder",
+            "en": "Chilli powder",
+            "de": "Chilipulver"
+          },
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 7
+        },
+        {
+          "id": "8adeaefb-f36f-5083-8456-75ec22e20df7",
+          "name": {
+            "nl": "Sojasaus (tamari)",
+            "en": "Soy sauce (tamari)",
+            "de": "Sojasoße (Tamari)"
+          },
+          "quantity": 2,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 8
+        },
+        {
+          "id": "ef8038be-1900-554a-97e1-0116498c6773",
+          "name": {
+            "nl": "Honing",
+            "en": "Honey",
+            "de": "Honig"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 9
+        },
+        {
+          "id": "9e4df5c7-98b9-571e-93f0-87507b8f4fff",
+          "name": {
+            "nl": "Ei",
+            "en": "Egg",
+            "de": "Ei"
+          },
+          "quantity": 3,
+          "unit": "piece",
+          "aisle": "dairy",
+          "position": 10
+        },
+        {
+          "id": "d8eeb815-455a-584c-b8e9-e746cbea3c28",
+          "name": {
+            "nl": "Komkommer",
+            "en": "Cucumber",
+            "de": "Gurke"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 11
+        }
+      ]
+    },
+    {
+      "id": "7d506ed1-a255-5e4d-8add-1768d582fad9",
+      "title": {
+        "nl": "Kipfilet met sperziebonen en aardappelen",
+        "en": "Chicken breast with green beans and potatoes",
+        "de": "Hähnchenbrust mit grünen Bohnen und Kartoffeln"
+      },
+      "steps": {
+        "nl": [
+          "Kook de aardappelen in 20 minuten gaar en de sperziebonen in 8 minuten beetgaar.",
+          "Bestrooi de kipfilet met paprikapoeder, peper en zout en bak hem in de helft van de olie in 10 tot 12 minuten gaar; keer halverwege.",
+          "Bak de fijngesneden knoflook 1 minuut in de rest van de olie en schep de sperziebonen erdoor.",
+          "Snijd de kip in plakken en eet hem met de aardappelen en bonen."
+        ],
+        "en": [
+          "Boil the potatoes for 20 minutes until tender and the green beans for 8 minutes until just cooked.",
+          "Season the chicken breast with paprika, salt and pepper and fry it in half the oil for 10 to 12 minutes until cooked through, turning halfway.",
+          "Fry the finely chopped garlic in the rest of the oil for 1 minute and toss the green beans through it.",
+          "Slice the chicken and serve it with the potatoes and beans."
+        ],
+        "de": [
+          "Die Kartoffeln in 20 Minuten gar kochen und die grünen Bohnen in 8 Minuten bissfest garen.",
+          "Die Hähnchenbrust mit Paprikapulver, Salz und Pfeffer würzen und in der Hälfte des Öls 10 bis 12 Minuten durchbraten; nach der Hälfte der Zeit wenden.",
+          "Den fein gehackten Knoblauch 1 Minute im restlichen Öl braten und die Bohnen darin schwenken.",
+          "Das Hähnchen in Scheiben schneiden und mit Kartoffeln und Bohnen servieren."
+        ]
+      },
+      "servings": 3,
+      "cookMinutes": 30,
+      "kcalPerServing": 539,
+      "proteinGPerServing": 42.9,
+      "carbsGPerServing": 63.9,
+      "fatGPerServing": 13.3,
+      "keepsWell": false,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [
+        "meat"
+      ],
+      "photoCredit": {
+        "author": "Infrogmation of New Orleans",
+        "licence": "CC BY 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Chicken_potatos_green_beans_dinner_on_plate.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "b2faf461-e9c0-5165-8a29-25a632979e94",
+          "name": {
+            "nl": "Aardappelen",
+            "en": "Potatoes",
+            "de": "Kartoffeln"
+          },
+          "quantity": 900,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 0
+        },
+        {
+          "id": "8117228a-395e-56a6-b7bd-367f8c2b9882",
+          "name": {
+            "nl": "Sperziebonen",
+            "en": "Green beans",
+            "de": "Grüne Bohnen"
+          },
+          "quantity": 450,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 1
+        },
+        {
+          "id": "0f9bf720-dfad-5a54-8e94-680641906a1e",
+          "name": {
+            "nl": "Kipfilet",
+            "en": "Chicken breast",
+            "de": "Hähnchenbrust"
+          },
+          "quantity": 450,
+          "unit": "g",
+          "aisle": "meat_fish",
+          "position": 2
+        },
+        {
+          "id": "b4ce9830-8037-5c1d-8f9d-d0a4528e8b6c",
+          "name": {
+            "nl": "Paprikapoeder",
+            "en": "Paprika",
+            "de": "Paprikapulver"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 3
+        },
+        {
+          "id": "b85fe6d7-753c-5783-b2ae-d716b4807c35",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 2,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 4
+        },
+        {
+          "id": "c91a438a-b567-556a-8b25-362d7dc8c0ff",
+          "name": {
+            "nl": "Knoflook",
+            "en": "Garlic",
+            "de": "Knoblauch"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 5
+        }
+      ]
+    },
+    {
+      "id": "f02220aa-cffe-5bdb-ad69-83b5981ebfdd",
+      "title": {
+        "nl": "Macaroni met gehakt en groente",
+        "en": "Macaroni with beef mince and vegetables",
+        "de": "Makkaroni mit Hackfleisch und Gemüse"
+      },
+      "steps": {
+        "nl": [
+          "Kook de macaroni volgens de verpakking.",
+          "Snipper ui en knoflook en snijd paprika en courgette in blokjes.",
+          "Bak het gehakt rul in een grote pan, voeg ui en knoflook toe en bak 2 minuten; voeg paprika, courgette, tomatenpuree en oregano toe en bak 3 minuten.",
+          "Schep de tomatenblokjes erdoor en laat 10 minuten zachtjes koken. Meng de macaroni erdoor en strooi de geraspte kaas erover."
+        ],
+        "en": [
+          "Cook the macaroni according to the packet.",
+          "Chop the onion and garlic and dice the pepper and courgette.",
+          "Brown the mince in a large pan, add the onion and garlic and fry for 2 minutes; add the pepper, courgette, tomato paste and oregano and fry for 3 minutes.",
+          "Stir in the chopped tomatoes and simmer for 10 minutes. Mix in the macaroni and sprinkle over the grated cheese."
+        ],
+        "de": [
+          "Die Makkaroni nach Packungsanweisung kochen.",
+          "Zwiebel und Knoblauch fein würfeln, Paprika und Zucchini würfeln.",
+          "Das Hackfleisch in einem großen Topf krümelig braten, Zwiebel und Knoblauch dazugeben und 2 Minuten braten; Paprika, Zucchini, Tomatenmark und Oregano dazugeben und 3 Minuten braten.",
+          "Die gehackten Tomaten unterrühren und 10 Minuten leise köcheln lassen. Die Makkaroni untermischen und mit dem geriebenen Käse bestreuen."
+        ]
+      },
+      "servings": 4,
+      "cookMinutes": 25,
+      "kcalPerServing": 531.1,
+      "proteinGPerServing": 31.7,
+      "carbsGPerServing": 71.4,
+      "fatGPerServing": 13.4,
+      "keepsWell": true,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [
+        "meat",
+        "dairy",
+        "gluten"
+      ],
+      "photoCredit": {
+        "author": "Viktorija N. Ivanov",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%87%D0%B5%D0%BD%D0%B8_%D0%B1%D0%BE%D0%BB%D0%BE%D1%9A%D0%B5%D0%B7%D0%B5_%D0%BC%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%BD%D0%B8.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "2984bc1f-e400-5c24-a540-2e47ddb96f48",
+          "name": {
+            "nl": "Macaroni",
+            "en": "Macaroni",
+            "de": "Makkaroni"
+          },
+          "quantity": 300,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "0f0eda13-3751-5326-9e94-7b4bc343f9f9",
+          "name": {
+            "nl": "Mager rundergehakt",
+            "en": "Lean beef mince",
+            "de": "Mageres Rinderhack"
+          },
+          "quantity": 300,
+          "unit": "g",
+          "aisle": "meat_fish",
+          "position": 1
+        },
+        {
+          "id": "cd225fe3-f976-5597-aaca-2a2cf5bb17f3",
+          "name": {
+            "nl": "Ui",
+            "en": "Onion",
+            "de": "Zwiebel"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "00ea6bac-f2ab-5550-9cd6-a7aab769c5f0",
+          "name": {
+            "nl": "Knoflook",
+            "en": "Garlic",
+            "de": "Knoblauch"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 3
+        },
+        {
+          "id": "b4b070bd-a9c3-5d0b-a308-c0b72010321f",
+          "name": {
+            "nl": "Rode paprika",
+            "en": "Red pepper",
+            "de": "Rote Paprika"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 4
+        },
+        {
+          "id": "4fb44061-d6cd-5560-8588-fdf5f140a4b9",
+          "name": {
+            "nl": "Courgette",
+            "en": "Courgette",
+            "de": "Zucchini"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 5
+        },
+        {
+          "id": "9c789844-f598-5fc2-afd7-1caac9a47e7d",
+          "name": {
+            "nl": "Tomatenpuree",
+            "en": "Tomato paste",
+            "de": "Tomatenmark"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 6
+        },
+        {
+          "id": "3aa82019-6e29-5cef-8d71-bda369acfc00",
+          "name": {
+            "nl": "Gedroogde oregano",
+            "en": "Dried oregano",
+            "de": "Getrockneter Oregano"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 7
+        },
+        {
+          "id": "04f8bdf4-b82b-5516-9ff0-5da302909306",
+          "name": {
+            "nl": "Tomatenblokjes uit blik",
+            "en": "Canned chopped tomatoes",
+            "de": "Gehackte Tomaten aus der Dose"
+          },
+          "quantity": 400,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 8
+        },
+        {
+          "id": "1e6d6d73-4050-568f-9700-8976fef84ba3",
+          "name": {
+            "nl": "Goudse kaas",
+            "en": "Gouda cheese",
+            "de": "Gouda"
+          },
+          "quantity": 60,
+          "unit": "g",
+          "aisle": "dairy",
+          "position": 9
+        }
+      ]
+    },
+    {
+      "id": "5e1adfbb-7714-5ae5-aef4-9973a20eda0c",
+      "title": {
+        "nl": "Kabeljauw met puree en rode bietjes",
+        "en": "Cod with mashed potatoes and beetroot",
+        "de": "Kabeljau mit Kartoffelpüree und Roter Bete"
+      },
+      "steps": {
+        "nl": [
+          "Schil de aardappelen, snijd ze in stukken en kook ze in 20 minuten gaar; giet af en stamp ze met de warme melk en de boter tot een puree.",
+          "Snijd de bietjes in blokjes en warm ze in een pannetje op met een scheutje van het citroensap, peper en zout.",
+          "Dep de kabeljauw droog, bestrooi met peper en zout en bak hem in de olie 3 tot 4 minuten per kant.",
+          "Besprenkel de vis met de rest van het citroensap en eet hem met de puree en de bietjes."
+        ],
+        "en": [
+          "Peel the potatoes, cut them into pieces and boil for 20 minutes until tender; drain and mash them with the warm milk and the butter.",
+          "Dice the beetroot and warm it in a small pan with a splash of the lemon juice, salt and pepper.",
+          "Pat the cod dry, season with salt and pepper and fry it in the oil for 3 to 4 minutes per side.",
+          "Drizzle the fish with the rest of the lemon juice and serve with the mash and beetroot."
+        ],
+        "de": [
+          "Die Kartoffeln schälen, in Stücke schneiden und in 20 Minuten gar kochen; abgießen und mit der warmen Milch und der Butter zu Püree stampfen.",
+          "Die Rote Bete würfeln und in einem kleinen Topf mit einem Schuss Zitronensaft, Salz und Pfeffer erwärmen.",
+          "Den Kabeljau trocken tupfen, salzen und pfeffern und im Öl 3 bis 4 Minuten pro Seite braten.",
+          "Den Fisch mit dem restlichen Zitronensaft beträufeln und mit Püree und Roter Bete servieren."
+        ]
+      },
+      "servings": 3,
+      "cookMinutes": 30,
+      "kcalPerServing": 489.9,
+      "proteinGPerServing": 35.7,
+      "carbsGPerServing": 64.4,
+      "fatGPerServing": 10.5,
+      "keepsWell": false,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [
+        "fish",
+        "dairy"
+      ],
+      "photoCredit": {
+        "author": "Benreis",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Dorschfilet_Hafenliebe_Warnem%C3%BCnde.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "21778246-5b42-5e10-931f-01dd1734c890",
+          "name": {
+            "nl": "Aardappelen",
+            "en": "Potatoes",
+            "de": "Kartoffeln"
+          },
+          "quantity": 900,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 0
+        },
+        {
+          "id": "890dec06-654a-582b-ab30-9ef936c8b111",
+          "name": {
+            "nl": "Halfvolle melk",
+            "en": "Semi-skimmed milk",
+            "de": "Fettarme Milch"
+          },
+          "quantity": 100,
+          "unit": "ml",
+          "aisle": "dairy",
+          "position": 1
+        },
+        {
+          "id": "3b799144-519f-5205-8b9d-4fd555c0224f",
+          "name": {
+            "nl": "Roomboter",
+            "en": "Butter",
+            "de": "Butter"
+          },
+          "quantity": 15,
+          "unit": "g",
+          "aisle": "dairy",
+          "position": 2
+        },
+        {
+          "id": "fb97f833-29bf-520d-a4fc-25f4db8e714f",
+          "name": {
+            "nl": "Gekookte rode bieten",
+            "en": "Cooked beetroot",
+            "de": "Gekochte Rote Bete"
+          },
+          "quantity": 300,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 3
+        },
+        {
+          "id": "ae6e707a-8221-5779-b1b7-cb1ef99c4b8b",
+          "name": {
+            "nl": "Citroensap",
+            "en": "Lemon juice",
+            "de": "Zitronensaft"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "produce",
+          "position": 4
+        },
+        {
+          "id": "2813e6ff-4f27-5989-a93d-3bd16ed927ce",
+          "name": {
+            "nl": "Kabeljauwfilet",
+            "en": "Cod fillet",
+            "de": "Kabeljaufilet"
+          },
+          "quantity": 450,
+          "unit": "g",
+          "aisle": "meat_fish",
+          "position": 5
+        },
+        {
+          "id": "3f820986-70b4-52c7-a324-6055311ae707",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 6
+        }
+      ]
+    },
+    {
+      "id": "c42045fb-d28d-5304-aa2b-7d2e3a7e8125",
+      "title": {
+        "nl": "Spaghetti met tonijn en tomaat",
+        "en": "Spaghetti with tuna and tomato",
+        "de": "Spaghetti mit Thunfisch und Tomate"
+      },
+      "steps": {
+        "nl": [
+          "Kook de spaghetti volgens de verpakking.",
+          "Snipper ui en knoflook en fruit ze 3 minuten in de olie.",
+          "Voeg tomatenblokjes en oregano toe en laat 10 minuten zachtjes koken; roer de tonijn erdoor en warm 2 minuten mee.",
+          "Meng de saus met de spaghetti en strooi de basilicum erover."
+        ],
+        "en": [
+          "Cook the spaghetti according to the packet.",
+          "Chop the onion and garlic and soften them in the oil for 3 minutes.",
+          "Add the chopped tomatoes and oregano and simmer for 10 minutes; stir in the tuna and heat through for 2 minutes.",
+          "Toss the sauce with the spaghetti and scatter over the basil."
+        ],
+        "de": [
+          "Die Spaghetti nach Packungsanweisung kochen.",
+          "Zwiebel und Knoblauch fein würfeln und 3 Minuten im Öl andünsten.",
+          "Gehackte Tomaten und Oregano dazugeben und 10 Minuten leise köcheln lassen; den Thunfisch unterrühren und 2 Minuten mit erwärmen.",
+          "Die Soße mit den Spaghetti mischen und mit Basilikum bestreuen."
+        ]
+      },
+      "servings": 3,
+      "cookMinutes": 20,
+      "kcalPerServing": 558.3,
+      "proteinGPerServing": 35,
+      "carbsGPerServing": 88.8,
+      "fatGPerServing": 6.9,
+      "keepsWell": true,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [
+        "fish",
+        "gluten"
+      ],
+      "photoCredit": {
+        "author": "Miyuki Meinaka",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_with_skipjack_tuna_sauce.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "e54fe5d9-9dd3-5a8b-8e1a-182c7e90efb9",
+          "name": {
+            "nl": "Spaghetti",
+            "en": "Spaghetti",
+            "de": "Spaghetti"
+          },
+          "quantity": 300,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "40db581d-b56f-58cd-b0a7-b2e00c60e89a",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 1
+        },
+        {
+          "id": "67046204-377b-54ff-9dba-c7686bc03eb4",
+          "name": {
+            "nl": "Ui",
+            "en": "Onion",
+            "de": "Zwiebel"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "ec13edf8-0c08-57a2-9d59-99d9c9b92790",
+          "name": {
+            "nl": "Knoflook",
+            "en": "Garlic",
+            "de": "Knoblauch"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 3
+        },
+        {
+          "id": "b1226c6e-40b6-5361-9221-7506da83e222",
+          "name": {
+            "nl": "Tomatenblokjes uit blik",
+            "en": "Canned chopped tomatoes",
+            "de": "Gehackte Tomaten aus der Dose"
+          },
+          "quantity": 400,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 4
+        },
+        {
+          "id": "9fb40df5-717b-5e1b-946e-ee09c323ecdd",
+          "name": {
+            "nl": "Gedroogde oregano",
+            "en": "Dried oregano",
+            "de": "Getrockneter Oregano"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 5
+        },
+        {
+          "id": "7fe9fa4c-4115-5f7d-8c6f-fdd7fbbab2d0",
+          "name": {
+            "nl": "Tonijn in water, uitgelekt",
+            "en": "Tuna in water, drained",
+            "de": "Thunfisch in Wasser, abgetropft"
+          },
+          "quantity": 225,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 6
+        },
+        {
+          "id": "049fcdb6-0517-5aeb-b603-f590a9b46557",
+          "name": {
+            "nl": "Verse basilicum",
+            "en": "Fresh basil",
+            "de": "Frisches Basilikum"
+          },
+          "quantity": 10,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 7
+        }
+      ]
+    },
+    {
+      "id": "a176f798-f799-53cc-a286-7120f5ad6646",
+      "title": {
+        "nl": "Dal van rode linzen met rijst",
+        "en": "Red lentil dal with rice",
+        "de": "Dal aus roten Linsen mit Reis"
+      },
+      "steps": {
+        "nl": [
+          "Kook de rijst volgens de verpakking.",
+          "Snipper de ui, hak knoflook en gember fijn en fruit ze 3 minuten in de olie; bak kerrie, komijn en kurkuma 1 minuut mee.",
+          "Voeg linzen, tomatenblokjes en bouillon toe en laat 20 minuten zachtjes koken tot de linzen uit elkaar vallen; roer af en toe.",
+          "Roer kokosmelk en spinazie erdoor tot de spinazie geslonken is, strooi de koriander erover en eet de dal met de rijst."
+        ],
+        "en": [
+          "Cook the rice according to the packet.",
+          "Chop the onion, finely chop the garlic and ginger and soften them in the oil for 3 minutes; add the curry powder, cumin and turmeric and fry for 1 minute.",
+          "Add the lentils, chopped tomatoes and stock and simmer for 20 minutes until the lentils fall apart, stirring now and then.",
+          "Stir in the coconut milk and spinach until the spinach has wilted, scatter over the coriander and serve the dal with the rice."
+        ],
+        "de": [
+          "Den Reis nach Packungsanweisung kochen.",
+          "Zwiebel würfeln, Knoblauch und Ingwer fein hacken und 3 Minuten im Öl andünsten; Currypulver, Kreuzkümmel und Kurkuma 1 Minute mitbraten.",
+          "Linsen, gehackte Tomaten und Brühe dazugeben und 20 Minuten leise köcheln lassen, bis die Linsen zerfallen; ab und zu umrühren.",
+          "Kokosmilch und Spinat unterrühren, bis der Spinat zusammengefallen ist, mit Koriander bestreuen und das Dal mit dem Reis servieren."
+        ]
+      },
+      "servings": 4,
+      "cookMinutes": 30,
+      "kcalPerServing": 611.5,
+      "proteinGPerServing": 23.9,
+      "carbsGPerServing": 97,
+      "fatGPerServing": 16.6,
+      "keepsWell": true,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [],
+      "photoCredit": {
+        "author": "Mrsagar105",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Rice_with_Lentils.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "f168c527-a289-5639-b8e7-e116e57f938d",
+          "name": {
+            "nl": "Witte rijst",
+            "en": "White rice",
+            "de": "Weißer Reis"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "e297e6c4-a49f-5ab6-8417-c5567064d8ad",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 1
+        },
+        {
+          "id": "efc6b7c7-1d89-58c2-9440-57a62a7787da",
+          "name": {
+            "nl": "Ui",
+            "en": "Onion",
+            "de": "Zwiebel"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "556be023-dd34-5530-abbd-1534f67c8264",
+          "name": {
+            "nl": "Knoflook",
+            "en": "Garlic",
+            "de": "Knoblauch"
+          },
+          "quantity": 3,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 3
+        },
+        {
+          "id": "b2d8496f-f75b-59bb-ac68-fcd9e2042ce9",
+          "name": {
+            "nl": "Verse gember",
+            "en": "Fresh ginger",
+            "de": "Frischer Ingwer"
+          },
+          "quantity": 15,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 4
+        },
+        {
+          "id": "082daa70-54d7-56b5-b486-c584b5d5e2a6",
+          "name": {
+            "nl": "Kerriepoeder",
+            "en": "Curry powder",
+            "de": "Currypulver"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 5
+        },
+        {
+          "id": "ee0383cb-1961-58ac-a555-7a085b5ec58d",
+          "name": {
+            "nl": "Komijn",
+            "en": "Cumin",
+            "de": "Kreuzkümmel"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 6
+        },
+        {
+          "id": "2d5b41de-89d6-5dfa-9e90-ea55df8be706",
+          "name": {
+            "nl": "Kurkuma",
+            "en": "Turmeric",
+            "de": "Kurkuma"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 7
+        },
+        {
+          "id": "ed18ead0-ab4f-51fb-9be4-baf82bdab129",
+          "name": {
+            "nl": "Rode linzen",
+            "en": "Red lentils",
+            "de": "Rote Linsen"
+          },
+          "quantity": 250,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 8
+        },
+        {
+          "id": "6fa759c2-9649-55b8-a7dc-1cd7e50c4733",
+          "name": {
+            "nl": "Tomatenblokjes uit blik",
+            "en": "Canned chopped tomatoes",
+            "de": "Gehackte Tomaten aus der Dose"
+          },
+          "quantity": 400,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 9
+        },
+        {
+          "id": "e0cbe2f1-d248-596b-84ab-e0b1ee5d7be6",
+          "name": {
+            "nl": "Groentebouillon",
+            "en": "Vegetable stock",
+            "de": "Gemüsebrühe"
+          },
+          "quantity": 600,
+          "unit": "ml",
+          "aisle": "pantry",
+          "position": 10
+        },
+        {
+          "id": "5f18687b-57d4-5470-a525-8cd57d97db13",
+          "name": {
+            "nl": "Kokosmelk",
+            "en": "Coconut milk",
+            "de": "Kokosmilch"
+          },
+          "quantity": 200,
+          "unit": "ml",
+          "aisle": "pantry",
+          "position": 11
+        },
+        {
+          "id": "d52623be-ec92-50e1-93c2-1e2f31c73379",
+          "name": {
+            "nl": "Spinazie",
+            "en": "Spinach",
+            "de": "Spinat"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 12
+        },
+        {
+          "id": "11907430-5775-5bdc-8d29-d45011fe2ccc",
+          "name": {
+            "nl": "Verse koriander",
+            "en": "Fresh coriander",
+            "de": "Frischer Koriander"
+          },
+          "quantity": 10,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 13
+        }
+      ]
+    },
+    {
+      "id": "ab3f819e-9b1a-5d33-8438-2a7cbcb10293",
+      "title": {
+        "nl": "Chili sin carne met bonen en linzen",
+        "en": "Chilli sin carne with beans and lentils",
+        "de": "Chili sin Carne mit Bohnen und Linsen"
+      },
+      "steps": {
+        "nl": [
+          "Kook de rijst volgens de verpakking.",
+          "Snipper ui en knoflook, snijd de paprika's in blokjes en fruit alles 5 minuten in de olie; bak komijn, chilipoeder, paprikapoeder en tomatenpuree 1 minuut mee.",
+          "Voeg tomatenblokjes, linzen en bouillon toe en laat 15 minuten zachtjes koken; roer bonen en mais erdoor en warm 5 minuten mee.",
+          "Eet de chili met de rijst, de avocado in plakjes en de lente-ui in ringetjes."
+        ],
+        "en": [
+          "Cook the rice according to the packet.",
+          "Chop the onion and garlic, dice the peppers and soften everything in the oil for 5 minutes; add the cumin, chilli powder, paprika and tomato paste and fry for 1 minute.",
+          "Add the chopped tomatoes, lentils and stock and simmer for 15 minutes; stir in the beans and sweetcorn and heat through for 5 minutes.",
+          "Serve the chilli with the rice, the avocado in slices and the spring onion in rings."
+        ],
+        "de": [
+          "Den Reis nach Packungsanweisung kochen.",
+          "Zwiebel und Knoblauch fein würfeln, die Paprika würfeln und alles 5 Minuten im Öl andünsten; Kreuzkümmel, Chilipulver, Paprikapulver und Tomatenmark 1 Minute mitbraten.",
+          "Gehackte Tomaten, Linsen und Brühe dazugeben und 15 Minuten leise köcheln lassen; Bohnen und Mais unterrühren und 5 Minuten mit erwärmen.",
+          "Das Chili mit dem Reis, der Avocado in Scheiben und der Frühlingszwiebel in Ringen servieren."
+        ]
+      },
+      "servings": 4,
+      "cookMinutes": 30,
+      "kcalPerServing": 657.8,
+      "proteinGPerServing": 25.1,
+      "carbsGPerServing": 117.4,
+      "fatGPerServing": 12.3,
+      "keepsWell": true,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [],
+      "photoCredit": {
+        "author": "Benreis",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Chilli_sine_carne_Zur_Tanne_Harsdorf.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "9b371dda-7696-5eef-b58b-8527c5422f01",
+          "name": {
+            "nl": "Witte rijst",
+            "en": "White rice",
+            "de": "Weißer Reis"
+          },
+          "quantity": 250,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "f981e511-9a07-5aed-9e31-bb6177001d83",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 1
+        },
+        {
+          "id": "6c066beb-e1f3-5fcc-87dc-7c48d252eef7",
+          "name": {
+            "nl": "Ui",
+            "en": "Onion",
+            "de": "Zwiebel"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "dc256a8c-7546-5c0a-9c61-80186fd6a9f4",
+          "name": {
+            "nl": "Knoflook",
+            "en": "Garlic",
+            "de": "Knoblauch"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 3
+        },
+        {
+          "id": "fb7466b2-f98a-5a1e-89b8-c5eeda8e848e",
+          "name": {
+            "nl": "Rode paprika",
+            "en": "Red pepper",
+            "de": "Rote Paprika"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 4
+        },
+        {
+          "id": "f1eabb00-e4d6-54c0-aefa-a498b8b5dc5e",
+          "name": {
+            "nl": "Komijn",
+            "en": "Cumin",
+            "de": "Kreuzkümmel"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 5
+        },
+        {
+          "id": "735e0573-3dca-5ffa-8cef-7bb793c31c31",
+          "name": {
+            "nl": "Chilipoeder",
+            "en": "Chilli powder",
+            "de": "Chilipulver"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 6
+        },
+        {
+          "id": "3a5dc83e-0133-5432-81dc-c3fb053d1c88",
+          "name": {
+            "nl": "Paprikapoeder",
+            "en": "Paprika",
+            "de": "Paprikapulver"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 7
+        },
+        {
+          "id": "5b9688e2-8927-5720-981d-e569cefe0266",
+          "name": {
+            "nl": "Tomatenpuree",
+            "en": "Tomato paste",
+            "de": "Tomatenmark"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 8
+        },
+        {
+          "id": "5efd9a3c-f4ec-5668-9483-03fe95cfa67c",
+          "name": {
+            "nl": "Tomatenblokjes uit blik",
+            "en": "Canned chopped tomatoes",
+            "de": "Gehackte Tomaten aus der Dose"
+          },
+          "quantity": 400,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 9
+        },
+        {
+          "id": "99865e05-0902-5e68-b5ab-716fb8057b0a",
+          "name": {
+            "nl": "Rode linzen",
+            "en": "Red lentils",
+            "de": "Rote Linsen"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 10
+        },
+        {
+          "id": "db5c0303-b7ae-5de0-902f-44405530f89f",
+          "name": {
+            "nl": "Groentebouillon",
+            "en": "Vegetable stock",
+            "de": "Gemüsebrühe"
+          },
+          "quantity": 300,
+          "unit": "ml",
+          "aisle": "pantry",
+          "position": 11
+        },
+        {
+          "id": "9e7120da-04d4-5fc7-abbd-ffef66f6aba3",
+          "name": {
+            "nl": "Kidneybonen uit blik, uitgelekt",
+            "en": "Canned kidney beans, drained",
+            "de": "Kidneybohnen aus der Dose, abgetropft"
+          },
+          "quantity": 480,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 12
+        },
+        {
+          "id": "e77d2da5-3782-5ab3-a3ac-1e8aefcf2518",
+          "name": {
+            "nl": "Mais uit blik, uitgelekt",
+            "en": "Canned sweetcorn, drained",
+            "de": "Mais aus der Dose, abgetropft"
+          },
+          "quantity": 140,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 13
+        },
+        {
+          "id": "f74dfd88-320f-51ca-875a-17c8ddf80abf",
+          "name": {
+            "nl": "Avocado",
+            "en": "Avocado",
+            "de": "Avocado"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 14
+        },
+        {
+          "id": "2efbc036-67bf-5b19-983a-e62b49d4a07e",
+          "name": {
+            "nl": "Lente-ui",
+            "en": "Spring onion",
+            "de": "Frühlingszwiebel"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 15
+        }
+      ]
+    },
+    {
+      "id": "573ed2d3-679a-57cd-90ec-35c606f97c6c",
+      "title": {
+        "nl": "Ratatouille met couscous en kikkererwten",
+        "en": "Ratatouille with couscous and chickpeas",
+        "de": "Ratatouille mit Couscous und Kichererbsen"
+      },
+      "steps": {
+        "nl": [
+          "Snijd ui, aubergine, courgette en paprika in blokjes en hak de knoflook fijn.",
+          "Bak de aubergine 5 minuten in de olie in een grote pan, voeg ui, knoflook, courgette en paprika toe en bak nog 5 minuten.",
+          "Voeg tomatenblokjes, oregano en kikkererwten toe en laat 25 minuten zachtjes stoven met de deksel op de pan.",
+          "Giet de kokende bouillon over de couscous, dek af en laat 5 minuten wellen. Strooi de basilicum over de ratatouille en eet hem met de couscous."
+        ],
+        "en": [
+          "Dice the onion, aubergine, courgette and peppers and finely chop the garlic.",
+          "Fry the aubergine in the oil in a large pan for 5 minutes, add the onion, garlic, courgette and peppers and fry for another 5 minutes.",
+          "Add the chopped tomatoes, oregano and chickpeas and simmer covered for 25 minutes.",
+          "Pour the boiling stock over the couscous, cover and leave for 5 minutes. Scatter the basil over the ratatouille and serve with the couscous."
+        ],
+        "de": [
+          "Zwiebel, Aubergine, Zucchini und Paprika würfeln und den Knoblauch fein hacken.",
+          "Die Aubergine im Öl in einem großen Topf 5 Minuten braten, Zwiebel, Knoblauch, Zucchini und Paprika dazugeben und weitere 5 Minuten braten.",
+          "Gehackte Tomaten, Oregano und Kichererbsen dazugeben und zugedeckt 25 Minuten leise schmoren lassen.",
+          "Die kochende Brühe über den Couscous gießen, abdecken und 5 Minuten quellen lassen. Die Ratatouille mit Basilikum bestreuen und mit dem Couscous servieren."
+        ]
+      },
+      "servings": 4,
+      "cookMinutes": 45,
+      "kcalPerServing": 561.6,
+      "proteinGPerServing": 21.2,
+      "carbsGPerServing": 98.2,
+      "fatGPerServing": 11.2,
+      "keepsWell": true,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [
+        "gluten"
+      ],
+      "photoCredit": {
+        "author": "Marcus Guimarães",
+        "licence": "CC BY 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Ratatouille.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "f707619c-b89f-53e7-834e-10aca18c2b9a",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 2,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "f3f49412-d74c-5d27-b26e-5cb934ba1874",
+          "name": {
+            "nl": "Ui",
+            "en": "Onion",
+            "de": "Zwiebel"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 1
+        },
+        {
+          "id": "cdda24a3-09bd-5aa5-887d-8556a9f6f437",
+          "name": {
+            "nl": "Knoflook",
+            "en": "Garlic",
+            "de": "Knoblauch"
+          },
+          "quantity": 3,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "fb56f628-7917-5ddc-943c-8b7e5f0d3845",
+          "name": {
+            "nl": "Aubergine",
+            "en": "Aubergine",
+            "de": "Aubergine"
+          },
+          "quantity": 300,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 3
+        },
+        {
+          "id": "416ac7a6-a6e2-5f33-8354-dac26075afd8",
+          "name": {
+            "nl": "Courgette",
+            "en": "Courgette",
+            "de": "Zucchini"
+          },
+          "quantity": 300,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 4
+        },
+        {
+          "id": "3a4fb078-bd32-50ba-888a-69665389d61c",
+          "name": {
+            "nl": "Rode paprika",
+            "en": "Red pepper",
+            "de": "Rote Paprika"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 5
+        },
+        {
+          "id": "10ba8d86-7236-5795-bdc1-03d6a2e17770",
+          "name": {
+            "nl": "Tomatenblokjes uit blik",
+            "en": "Canned chopped tomatoes",
+            "de": "Gehackte Tomaten aus der Dose"
+          },
+          "quantity": 400,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 6
+        },
+        {
+          "id": "72aae5ea-2181-50fc-a16e-7875eff38d86",
+          "name": {
+            "nl": "Gedroogde oregano",
+            "en": "Dried oregano",
+            "de": "Getrockneter Oregano"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 7
+        },
+        {
+          "id": "4a3d2520-58be-5320-8196-9c23ea5b4111",
+          "name": {
+            "nl": "Kikkererwten uit blik, uitgelekt",
+            "en": "Canned chickpeas, drained",
+            "de": "Kichererbsen aus der Dose, abgetropft"
+          },
+          "quantity": 480,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 8
+        },
+        {
+          "id": "93962803-e8df-596e-a313-91aba9a30d86",
+          "name": {
+            "nl": "Couscous",
+            "en": "Couscous",
+            "de": "Couscous"
+          },
+          "quantity": 250,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 9
+        },
+        {
+          "id": "df2ec885-d2b4-55bb-b779-25ab795b1d11",
+          "name": {
+            "nl": "Groentebouillon",
+            "en": "Vegetable stock",
+            "de": "Gemüsebrühe"
+          },
+          "quantity": 300,
+          "unit": "ml",
+          "aisle": "pantry",
+          "position": 10
+        },
+        {
+          "id": "1aadac09-850d-57f9-8189-c0222beb1305",
+          "name": {
+            "nl": "Verse basilicum",
+            "en": "Fresh basil",
+            "de": "Frisches Basilikum"
+          },
+          "quantity": 10,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 11
+        }
+      ]
+    },
+    {
+      "id": "fb7af559-51a3-5ccb-8179-a1e7cd72aca0",
+      "title": {
+        "nl": "Gado-gado met pindasaus",
+        "en": "Gado-gado with peanut sauce",
+        "de": "Gado-Gado mit Erdnusssoße"
+      },
+      "steps": {
+        "nl": [
+          "Kook de rijst volgens de verpakking. Kook de aardappelen in partjes in 15 minuten gaar, kook de eieren 8 minuten mee en de sperziebonen de laatste 8 minuten.",
+          "Snijd de tofu in blokjes en bak ze in de olie in 8 minuten goudbruin. Giet kokend water over de taugé en laat uitlekken.",
+          "Roer pindakaas, sojasaus, citroensap, fijngehakte knoflook en chilipoeder met 100 ml heet water tot een gladde saus.",
+          "Pel de eieren en verdeel rijst, aardappelen, bonen, taugé, tofu, komkommer in plakjes en eieren in parten over de borden; schep de saus erover."
+        ],
+        "en": [
+          "Cook the rice according to the packet. Boil the potatoes in wedges for 15 minutes until tender, cooking the eggs in the same pan for 8 minutes and the green beans for the last 8 minutes.",
+          "Cut the tofu into cubes and fry them in the oil for 8 minutes until golden. Pour boiling water over the bean sprouts and drain.",
+          "Stir the peanut butter, soy sauce, lemon juice, finely chopped garlic and chilli powder with 100 ml of hot water into a smooth sauce.",
+          "Peel the eggs and divide the rice, potatoes, beans, bean sprouts, tofu, sliced cucumber and egg wedges between the plates; spoon over the sauce."
+        ],
+        "de": [
+          "Den Reis nach Packungsanweisung kochen. Die Kartoffeln in Spalten in 15 Minuten gar kochen, die Eier 8 Minuten mitkochen und die grünen Bohnen in den letzten 8 Minuten dazugeben.",
+          "Den Tofu würfeln und im Öl in 8 Minuten goldbraun braten. Kochendes Wasser über die Sprossen gießen und abtropfen lassen.",
+          "Erdnussbutter, Sojasoße, Zitronensaft, fein gehackten Knoblauch und Chilipulver mit 100 ml heißem Wasser zu einer glatten Soße verrühren.",
+          "Die Eier schälen und Reis, Kartoffeln, Bohnen, Sprossen, Tofu, Gurke in Scheiben und Eier in Spalten auf die Teller verteilen; die Soße darübergeben."
+        ]
+      },
+      "servings": 4,
+      "cookMinutes": 30,
+      "kcalPerServing": 600.2,
+      "proteinGPerServing": 29,
+      "carbsGPerServing": 68.9,
+      "fatGPerServing": 25.9,
+      "keepsWell": false,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [
+        "egg",
+        "soy",
+        "nuts"
+      ],
+      "photoCredit": {
+        "author": "Sakurai Midori",
+        "licence": "CC BY 3.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Gado-gado_in_Jakarta.JPG"
+      },
+      "ingredients": [
+        {
+          "id": "d968ff8f-1295-59a3-936c-89ed1021c37a",
+          "name": {
+            "nl": "Witte rijst",
+            "en": "White rice",
+            "de": "Weißer Reis"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "8304db27-4adf-55b5-a69d-d778b8b3beea",
+          "name": {
+            "nl": "Aardappelen",
+            "en": "Potatoes",
+            "de": "Kartoffeln"
+          },
+          "quantity": 500,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 1
+        },
+        {
+          "id": "9b18d541-3050-558d-8d5b-3cb7c42b776b",
+          "name": {
+            "nl": "Ei",
+            "en": "Egg",
+            "de": "Ei"
+          },
+          "quantity": 4,
+          "unit": "piece",
+          "aisle": "dairy",
+          "position": 2
+        },
+        {
+          "id": "fc3c65b6-a4b0-5230-a314-5a28b993a6e9",
+          "name": {
+            "nl": "Sperziebonen",
+            "en": "Green beans",
+            "de": "Grüne Bohnen"
+          },
+          "quantity": 300,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 3
+        },
+        {
+          "id": "21ae35d7-83c5-5544-b7b1-0dfb0f469c84",
+          "name": {
+            "nl": "Stevige tofu",
+            "en": "Firm tofu",
+            "de": "Fester Tofu"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 4
+        },
+        {
+          "id": "d9d80ad2-1c46-5e6d-bd32-daf78b94f60c",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 5
+        },
+        {
+          "id": "57556d00-b698-5607-a33a-5c9a38093c2d",
+          "name": {
+            "nl": "Taugé",
+            "en": "Bean sprouts",
+            "de": "Mungbohnensprossen"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 6
+        },
+        {
+          "id": "13c4a84a-7e71-542f-a11a-547a5850de80",
+          "name": {
+            "nl": "Pindakaas",
+            "en": "Peanut butter",
+            "de": "Erdnussbutter"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 7
+        },
+        {
+          "id": "d80fbd45-7d7e-590c-aac9-031185dc0ce0",
+          "name": {
+            "nl": "Sojasaus (tamari)",
+            "en": "Soy sauce (tamari)",
+            "de": "Sojasoße (Tamari)"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 8
+        },
+        {
+          "id": "cd1e8168-164d-56ae-bb55-d120fcacd90f",
+          "name": {
+            "nl": "Citroensap",
+            "en": "Lemon juice",
+            "de": "Zitronensaft"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "produce",
+          "position": 9
+        },
+        {
+          "id": "cd2f819b-233f-5485-b6ec-8bdc1e8c2289",
+          "name": {
+            "nl": "Knoflook",
+            "en": "Garlic",
+            "de": "Knoblauch"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 10
+        },
+        {
+          "id": "1c092b2f-33f1-5e5a-bf42-241a5e1263b3",
+          "name": {
+            "nl": "Chilipoeder",
+            "en": "Chilli powder",
+            "de": "Chilipulver"
+          },
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 11
+        },
+        {
+          "id": "4c3cb822-353f-501b-a69b-0bbd93a92d8b",
+          "name": {
+            "nl": "Komkommer",
+            "en": "Cucumber",
+            "de": "Gurke"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 12
+        }
+      ]
+    },
+    {
+      "id": "c97e2006-5f92-5e1b-aa06-af91f946f97b",
+      "title": {
+        "nl": "Spaanse tortilla met tomatensalade",
+        "en": "Spanish tortilla with tomato salad",
+        "de": "Spanische Tortilla mit Tomatensalat"
+      },
+      "steps": {
+        "nl": [
+          "Schil de aardappelen en snijd ze met de ui in dunne plakjes.",
+          "Bak ze in 3 eetlepels olie in een koekenpan met de deksel erop in 20 minuten op laag vuur zacht; schep af en toe om.",
+          "Klop de eieren los met zout en peper, schep de aardappelen erdoor en giet alles terug in de pan met de laatste lepel olie; laat op laag vuur 8 minuten stollen.",
+          "Keer de tortilla met behulp van een bord om en bak de andere kant 3 minuten. Eet de tomaten in plakjes erbij."
+        ],
+        "en": [
+          "Peel the potatoes and slice them and the onion thinly.",
+          "Cook them in 3 tablespoons of the oil in a covered frying pan over low heat for 20 minutes until soft, turning now and then.",
+          "Whisk the eggs with salt and pepper, fold in the potatoes and pour everything back into the pan with the last spoonful of oil; let it set over low heat for 8 minutes.",
+          "Turn the tortilla over with the help of a plate and cook the other side for 3 minutes. Serve the tomatoes sliced on the side."
+        ],
+        "de": [
+          "Kartoffeln schälen und mit der Zwiebel in dünne Scheiben schneiden.",
+          "In 3 Esslöffeln Öl in einer Pfanne zugedeckt bei schwacher Hitze 20 Minuten weich garen; ab und zu wenden.",
+          "Eier mit Salz und Pfeffer verquirlen, die Kartoffeln unterheben und alles mit dem letzten Löffel Öl zurück in die Pfanne geben; bei schwacher Hitze 8 Minuten stocken lassen.",
+          "Die Tortilla mit Hilfe eines Tellers wenden und die andere Seite 3 Minuten braten. Die Tomaten in Scheiben dazu essen."
+        ]
+      },
+      "servings": 3,
+      "cookMinutes": 40,
+      "kcalPerServing": 482.9,
+      "proteinGPerServing": 17.9,
+      "carbsGPerServing": 43,
+      "fatGPerServing": 27.3,
+      "keepsWell": true,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [
+        "egg"
+      ],
+      "photoCredit": {
+        "author": "Juan Emilio Prades Bel",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Tortilla_Espa%C3%B1ola.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "d7c9a52f-daa7-5828-86e5-39e9619ecc9e",
+          "name": {
+            "nl": "Aardappelen",
+            "en": "Potatoes",
+            "de": "Kartoffeln"
+          },
+          "quantity": 600,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 0
+        },
+        {
+          "id": "bc5df0f0-c9a3-56cd-991e-88ff99c9b91f",
+          "name": {
+            "nl": "Ui",
+            "en": "Onion",
+            "de": "Zwiebel"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 1
+        },
+        {
+          "id": "06da8d0d-4676-5af3-a97b-8e649c44b80a",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 4,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 2
+        },
+        {
+          "id": "ba4f1387-3ef7-5dec-a646-91347b4aea79",
+          "name": {
+            "nl": "Ei",
+            "en": "Egg",
+            "de": "Ei"
+          },
+          "quantity": 6,
+          "unit": "piece",
+          "aisle": "dairy",
+          "position": 3
+        },
+        {
+          "id": "d21fc961-ec82-50c5-884b-ca5bfb3c8975",
+          "name": {
+            "nl": "Tomaat",
+            "en": "Tomato",
+            "de": "Tomate"
+          },
+          "quantity": 300,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 4
+        }
+      ]
+    },
+    {
+      "id": "14f79f9d-390b-5aa5-b847-8db79e3d1ae5",
+      "title": {
+        "nl": "Gevulde paprika's met rijst, kikkererwten en feta",
+        "en": "Stuffed peppers with rice, chickpeas and feta",
+        "de": "Gefüllte Paprika mit Reis, Kichererbsen und Feta"
+      },
+      "steps": {
+        "nl": [
+          "Kook de rijst volgens de verpakking en verwarm de oven voor op 200 °C.",
+          "Snipper ui en knoflook en fruit ze 3 minuten in de olie; bak komijn en paprikapoeder 1 minuut mee en voeg de helft van de tomatenblokjes en de kikkererwten toe.",
+          "Meng de rijst erdoor en verkruimel de helft van de feta erdoor.",
+          "Snijd de kapjes van de paprika's, haal de zaadlijsten eruit en vul de paprika's met het rijstmengsel. Zet ze in een ovenschaal op de rest van de tomaten, verkruimel de rest van de feta erover en bak ze 30 minuten in de oven."
+        ],
+        "en": [
+          "Cook the rice according to the packet and preheat the oven to 200 °C.",
+          "Chop the onion and garlic and soften them in the oil for 3 minutes; add the cumin and paprika for 1 minute, then half of the chopped tomatoes and the chickpeas.",
+          "Stir in the rice and crumble in half of the feta.",
+          "Cut the tops off the peppers, remove the seeds and fill the peppers with the rice mixture. Stand them in an oven dish on the rest of the tomatoes, crumble over the rest of the feta and bake for 30 minutes."
+        ],
+        "de": [
+          "Den Reis nach Packungsanweisung kochen und den Ofen auf 200 °C vorheizen.",
+          "Zwiebel und Knoblauch fein würfeln und 3 Minuten im Öl andünsten; Kreuzkümmel und Paprikapulver 1 Minute mitbraten, dann die Hälfte der gehackten Tomaten und die Kichererbsen dazugeben.",
+          "Den Reis untermischen und die Hälfte des Fetas hineinbröseln.",
+          "Von den Paprika einen Deckel abschneiden, die Kerne entfernen und die Paprika mit der Reismischung füllen. In einer Auflaufform auf die restlichen Tomaten stellen, den restlichen Feta darüberbröseln und 30 Minuten backen."
+        ]
+      },
+      "servings": 2,
+      "cookMinutes": 50,
+      "kcalPerServing": 686.5,
+      "proteinGPerServing": 25.1,
+      "carbsGPerServing": 104.2,
+      "fatGPerServing": 22.2,
+      "keepsWell": true,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [
+        "dairy"
+      ],
+      "photoCredit": {
+        "author": "Tahir Qalliu",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Speca_te_mbushura_(_Stuffes_peppers).jpg"
+      },
+      "ingredients": [
+        {
+          "id": "063908e2-9564-5791-8bc5-46095a88a577",
+          "name": {
+            "nl": "Witte rijst",
+            "en": "White rice",
+            "de": "Weißer Reis"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "012c0d65-e603-5fb9-a5fb-5f5209354928",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "aisle": "pantry",
+          "position": 1
+        },
+        {
+          "id": "7fd26164-3edd-5f68-95ff-8a2b9e7a4500",
+          "name": {
+            "nl": "Ui",
+            "en": "Onion",
+            "de": "Zwiebel"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "8c72a33e-b6f2-55e4-90d9-d00f53f8db02",
+          "name": {
+            "nl": "Knoflook",
+            "en": "Garlic",
+            "de": "Knoblauch"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 3
+        },
+        {
+          "id": "05840bb9-d8a8-508a-84b2-1f9f12b65d20",
+          "name": {
+            "nl": "Komijn",
+            "en": "Cumin",
+            "de": "Kreuzkümmel"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 4
+        },
+        {
+          "id": "bcce2cb6-0b54-5c41-8880-3245a073ddd4",
+          "name": {
+            "nl": "Paprikapoeder",
+            "en": "Paprika",
+            "de": "Paprikapulver"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 5
+        },
+        {
+          "id": "96654c38-b2de-5e81-a130-7b501371e840",
+          "name": {
+            "nl": "Tomatenblokjes uit blik",
+            "en": "Canned chopped tomatoes",
+            "de": "Gehackte Tomaten aus der Dose"
+          },
+          "quantity": 400,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 6
+        },
+        {
+          "id": "4053e80f-010f-5896-aa97-c9f53dc823b8",
+          "name": {
+            "nl": "Kikkererwten uit blik, uitgelekt",
+            "en": "Canned chickpeas, drained",
+            "de": "Kichererbsen aus der Dose, abgetropft"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 7
+        },
+        {
+          "id": "ecd9b843-7b41-5d08-aedb-794cad3f2d52",
+          "name": {
+            "nl": "Feta",
+            "en": "Feta",
+            "de": "Feta"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "dairy",
+          "position": 8
+        },
+        {
+          "id": "fda3eccf-ff84-5462-84f8-d185e45774c5",
+          "name": {
+            "nl": "Rode paprika",
+            "en": "Red pepper",
+            "de": "Rote Paprika"
+          },
+          "quantity": 4,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 9
+        }
+      ]
+    },
+    {
+      "id": "955d58e1-74ef-5a77-82f3-9fcc3f289dc8",
+      "title": {
+        "nl": "Gekookte eieren met cherrytomaten",
+        "en": "Boiled eggs with cherry tomatoes",
+        "de": "Gekochte Eier mit Kirschtomaten"
+      },
+      "steps": {
+        "nl": [
+          "Kook de eieren 8 minuten, spoel ze koud en pel ze.",
+          "Halveer ze, bestrooi met peper en zout en eet de tomaatjes erbij."
+        ],
+        "en": [
+          "Boil the eggs for 8 minutes, rinse under cold water and peel.",
+          "Halve them, season with salt and pepper and serve with the cherry tomatoes."
+        ],
+        "de": [
+          "Die Eier 8 Minuten kochen, kalt abschrecken und schälen.",
+          "Halbieren, salzen und pfeffern und die Kirschtomaten dazu essen."
+        ]
+      },
+      "servings": 1,
+      "cookMinutes": 10,
+      "kcalPerServing": 161,
+      "proteinGPerServing": 13.4,
+      "carbsGPerServing": 4.6,
+      "fatGPerServing": 9.7,
+      "keepsWell": true,
+      "mealSlots": [
+        "snack"
+      ],
+      "tags": [
+        "egg"
+      ],
+      "photoCredit": {
+        "author": "Ramesh NG",
+        "licence": "CC BY-SA 2.0",
+        "page": "https://commons.wikimedia.org/wiki/File:Boiled_Egg_-_Crossection.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "c4667f0a-4396-5f90-bbed-c626f39ca3c2",
+          "name": {
+            "nl": "Ei",
+            "en": "Egg",
+            "de": "Ei"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "dairy",
+          "position": 0
+        },
+        {
+          "id": "151fe11d-5039-528b-a81c-372ecc03d417",
+          "name": {
+            "nl": "Cherrytomaten",
+            "en": "Cherry tomatoes",
+            "de": "Kirschtomaten"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 1
+        }
+      ]
+    },
+    {
+      "id": "a1c68f04-fc90-572f-ad64-6abe5f929279",
+      "title": {
+        "nl": "Studentenhaver",
+        "en": "Trail mix",
+        "de": "Studentenfutter"
+      },
+      "steps": {
+        "nl": [
+          "Meng amandelen, pompoenpitten en rozijnen in een pot met deksel.",
+          "Neem per keer een zesde deel, een handje van ongeveer 40 gram."
+        ],
+        "en": [
+          "Mix the almonds, pumpkin seeds and raisins in a jar with a lid.",
+          "Take a sixth at a time, a handful of about 40 grams."
+        ],
+        "de": [
+          "Mandeln, Kürbiskerne und Rosinen in einem Glas mit Deckel mischen.",
+          "Pro Portion ein Sechstel nehmen, eine Handvoll von etwa 40 Gramm."
+        ]
+      },
+      "servings": 6,
+      "cookMinutes": 5,
+      "kcalPerServing": 192.3,
+      "proteinGPerServing": 7,
+      "carbsGPerServing": 15.2,
+      "fatGPerServing": 13.3,
+      "keepsWell": true,
+      "mealSlots": [
+        "snack"
+      ],
+      "tags": [
+        "nuts"
+      ],
+      "photoCredit": {
+        "author": "Famartin",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:2021-01-06_12_15_43_Cranberry_trail_mix_with_cranberries,_peanuts,_raisins,_walnuts,_almonds,_sunflower_seeds,_pepitas_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "5c202070-5f80-5b25-9ee9-b714e6a54e51",
+          "name": {
+            "nl": "Amandelen",
+            "en": "Almonds",
+            "de": "Mandeln"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 0
+        },
+        {
+          "id": "2f6d3ae4-fa23-5d39-ab59-181c8d4a927f",
+          "name": {
+            "nl": "Pompoenpitten",
+            "en": "Pumpkin seeds",
+            "de": "Kürbiskerne"
+          },
+          "quantity": 60,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 1
+        },
+        {
+          "id": "5f2cd8ec-256a-5fe6-9047-7ba0986ab628",
+          "name": {
+            "nl": "Rozijnen",
+            "en": "Raisins",
+            "de": "Rosinen"
+          },
+          "quantity": 80,
+          "unit": "g",
+          "aisle": "pantry",
+          "position": 2
+        }
+      ]
+    },
+    {
+      "id": "6dc7c81b-b647-58f6-b83c-96172df7e260",
+      "title": {
+        "nl": "Fruitsalade",
+        "en": "Fruit salad",
+        "de": "Obstsalat"
+      },
+      "steps": {
+        "nl": [
+          "Schil de kiwi's en de sinaasappel en snijd ze met de appel en de aardbeien in stukjes.",
+          "Meng alles met de druiven en het citroensap in een kom."
+        ],
+        "en": [
+          "Peel the kiwis and the orange and cut them, the apple and the strawberries into pieces.",
+          "Mix everything with the grapes and the lemon juice in a bowl."
+        ],
+        "de": [
+          "Kiwis und Orange schälen und mit dem Apfel und den Erdbeeren in Stücke schneiden.",
+          "Alles mit den Weintrauben und dem Zitronensaft in einer Schüssel mischen."
+        ]
+      },
+      "servings": 2,
+      "cookMinutes": 10,
+      "kcalPerServing": 184.5,
+      "proteinGPerServing": 2.6,
+      "carbsGPerServing": 46.6,
+      "fatGPerServing": 0.9,
+      "keepsWell": false,
+      "mealSlots": [
+        "snack"
+      ],
+      "tags": [],
+      "photoCredit": {
+        "author": "Renee Comet (Photographer)",
+        "licence": "Public domain",
+        "page": "https://commons.wikimedia.org/wiki/File:Fruit_salad_(1).jpg"
+      },
+      "ingredients": [
+        {
+          "id": "89f31025-2a12-567c-868e-b9e7188fb725",
+          "name": {
+            "nl": "Appel",
+            "en": "Apple",
+            "de": "Apfel"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 0
+        },
+        {
+          "id": "03c1af6b-ca3a-51b8-b9af-91b143e9aec4",
+          "name": {
+            "nl": "Kiwi",
+            "en": "Kiwi",
+            "de": "Kiwi"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 1
+        },
+        {
+          "id": "e1eb715b-674a-5a09-a5ab-73da8b9b1fd0",
+          "name": {
+            "nl": "Sinaasappel",
+            "en": "Orange",
+            "de": "Orange"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "6ff42aef-ea7d-5fc7-b285-ce1f14aab60c",
+          "name": {
+            "nl": "Aardbeien",
+            "en": "Strawberries",
+            "de": "Erdbeeren"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 3
+        },
+        {
+          "id": "9748b9cf-f1bf-5dc5-94a0-06a1d8bd75a6",
+          "name": {
+            "nl": "Druiven",
+            "en": "Grapes",
+            "de": "Weintrauben"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "aisle": "produce",
+          "position": 4
+        },
+        {
+          "id": "4d85c460-549d-5dcd-a1a1-4df8b73fe715",
+          "name": {
+            "nl": "Citroensap",
+            "en": "Lemon juice",
+            "de": "Zitronensaft"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "produce",
+          "position": 5
+        }
+      ]
+    },
+    {
+      "id": "768f3395-19ca-5deb-aacb-ba175fcd6375",
+      "title": {
+        "nl": "Edamame met citroen en chili",
+        "en": "Edamame with lemon and chilli",
+        "de": "Edamame mit Zitrone und Chili"
+      },
+      "steps": {
+        "nl": [
+          "Kook de edamame 4 tot 5 minuten in water met zout en laat uitlekken.",
+          "Schep olie, citroensap, chilipoeder en een snuf zout erdoor."
+        ],
+        "en": [
+          "Boil the edamame in salted water for 4 to 5 minutes and drain.",
+          "Toss with the oil, lemon juice, chilli powder and a pinch of salt."
+        ],
+        "de": [
+          "Die Edamame 4 bis 5 Minuten in Salzwasser kochen und abtropfen lassen.",
+          "Mit Öl, Zitronensaft, Chilipulver und einer Prise Salz mischen."
+        ]
+      },
+      "servings": 1,
+      "cookMinutes": 10,
+      "kcalPerServing": 203.3,
+      "proteinGPerServing": 17,
+      "carbsGPerServing": 12.4,
+      "fatGPerServing": 11.3,
+      "keepsWell": false,
+      "mealSlots": [
+        "snack"
+      ],
+      "tags": [
+        "soy"
+      ],
+      "photoCredit": {
+        "author": "Fumikas Sagisavas",
+        "licence": "CC0",
+        "page": "https://commons.wikimedia.org/wiki/File:Shelled_edamame_beans.jpg"
+      },
+      "ingredients": [
+        {
+          "id": "499ca498-684f-5a90-852c-ad497ac82fbd",
+          "name": {
+            "nl": "Gepelde edamame",
+            "en": "Shelled edamame",
+            "de": "Geschälte Edamame"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "aisle": "frozen",
+          "position": 0
+        },
+        {
+          "id": "c0e15a32-7511-5bb8-8868-90ae8d085c8f",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 1
+        },
+        {
+          "id": "16376c40-8c26-5a66-b7ca-e9ac3ed1d76c",
+          "name": {
+            "nl": "Citroensap",
+            "en": "Lemon juice",
+            "de": "Zitronensaft"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "aisle": "produce",
+          "position": 2
+        },
+        {
+          "id": "e87c8c1e-6cdd-5ac2-8b89-3effda93007a",
+          "name": {
+            "nl": "Chilipoeder",
+            "en": "Chilli powder",
+            "de": "Chilipulver"
+          },
+          "quantity": 0.5,
+          "unit": "tsp",
+          "aisle": "pantry",
+          "position": 3
         }
       ]
     }

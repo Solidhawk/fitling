@@ -29,12 +29,47 @@
    "carbs": 14.66,
    "fat": 0.52
   },
+  "168165": {
+   "description": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",
+   "kcal": 299.0,
+   "protein": 3.3,
+   "fat": 0.25,
+   "carbs": 79.32
+  },
+  "168238": {
+   "description": "Pork, fresh, loin, center loin (chops), bone-in, separable lean and fat, raw",
+   "kcal": 170.0,
+   "protein": 20.71,
+   "fat": 9.03,
+   "carbs": 0.0
+  },
+  "168277": {
+   "description": "Pork, cured, bacon, unprepared",
+   "kcal": 393.0,
+   "protein": 13.66,
+   "fat": 37.13,
+   "carbs": 0.0
+  },
   "168409": {
    "description": "Cucumber, with peel, raw",
    "kcal": 15.0,
    "protein": 0.65,
    "carbs": 3.63,
    "fat": 0.11
+  },
+  "168410": {
+   "description": "Edamame, frozen, unprepared",
+   "kcal": 109.0,
+   "protein": 11.22,
+   "fat": 4.73,
+   "carbs": 7.61
+  },
+  "168412": {
+   "description": "Endive, raw",
+   "kcal": 17.0,
+   "protein": 1.25,
+   "fat": 0.2,
+   "carbs": 3.35
   },
   "168421": {
    "description": "Kale, raw",
@@ -78,12 +113,40 @@
    "carbs": 79.34,
    "fat": 0.58
   },
+  "169094": {
+   "description": "Olives, ripe, canned (small-extra large)",
+   "kcal": 116.0,
+   "protein": 0.84,
+   "fat": 10.9,
+   "carbs": 6.04
+  },
+  "169097": {
+   "description": "Oranges, raw, all commercial varieties",
+   "kcal": 47.0,
+   "protein": 0.94,
+   "fat": 0.12,
+   "carbs": 11.75
+  },
+  "169146": {
+   "description": "Beets, cooked, boiled, drained",
+   "kcal": 44.0,
+   "protein": 1.68,
+   "fat": 0.18,
+   "carbs": 9.96
+  },
   "169214": {
    "description": "Corn, sweet, yellow, canned, whole kernel, drained solids",
    "kcal": 67.0,
    "protein": 2.29,
    "carbs": 14.34,
    "fat": 1.22
+  },
+  "169228": {
+   "description": "Eggplant, raw",
+   "kcal": 25.0,
+   "protein": 0.98,
+   "fat": 0.18,
+   "carbs": 5.88
   },
   "169230": {
    "description": "Garlic, raw",
@@ -99,6 +162,13 @@
    "carbs": 17.77,
    "fat": 0.75
   },
+  "169246": {
+   "description": "Leeks, (bulb and lower leaf-portion), raw",
+   "kcal": 61.0,
+   "protein": 1.5,
+   "fat": 0.3,
+   "carbs": 14.15
+  },
   "169247": {
    "description": "Lettuce, cos or romaine, raw",
    "kcal": 17.0,
@@ -113,12 +183,40 @@
    "carbs": 3.26,
    "fat": 0.34
   },
+  "169291": {
+   "description": "Squash, summer, zucchini, includes skin, raw",
+   "kcal": 17.0,
+   "protein": 1.21,
+   "fat": 0.32,
+   "carbs": 3.11
+  },
+  "169295": {
+   "description": "Squash, winter, butternut, raw",
+   "kcal": 45.0,
+   "protein": 1.0,
+   "fat": 0.1,
+   "carbs": 11.69
+  },
   "169640": {
    "description": "Honey",
    "kcal": 304.0,
    "protein": 0.3,
    "carbs": 82.4,
    "fat": 0.0
+  },
+  "169661": {
+   "description": "Syrups, maple",
+   "kcal": 260.0,
+   "protein": 0.04,
+   "fat": 0.06,
+   "carbs": 67.04
+  },
+  "169699": {
+   "description": "Couscous, dry",
+   "kcal": 376.0,
+   "protein": 12.76,
+   "fat": 0.64,
+   "carbs": 77.43
   },
   "169703": {
    "description": "Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)",
@@ -133,6 +231,20 @@
    "protein": 13.04,
    "carbs": 74.67,
    "fat": 1.51
+  },
+  "169957": {
+   "description": "Mung beans, mature seeds, sprouted, raw",
+   "kcal": 30.0,
+   "protein": 3.04,
+   "fat": 0.18,
+   "carbs": 5.94
+  },
+  "169961": {
+   "description": "Beans, snap, green, raw",
+   "kcal": 31.0,
+   "protein": 1.83,
+   "fat": 0.22,
+   "carbs": 6.97
   },
   "169997": {
    "description": "Coriander (cilantro) leaves, raw",
@@ -183,6 +295,13 @@
    "carbs": 2.81,
    "fat": 21.33
   },
+  "170187": {
+   "description": "Nuts, walnuts, english",
+   "kcal": 654.0,
+   "protein": 15.23,
+   "fat": 65.21,
+   "carbs": 13.71
+  },
   "170379": {
    "description": "Broccoli, raw",
    "kcal": 34.0,
@@ -217,6 +336,20 @@
    "protein": 1.64,
    "carbs": 7.29,
    "fat": 0.28
+  },
+  "170554": {
+   "description": "Seeds, chia seeds, dried",
+   "kcal": 486.0,
+   "protein": 16.54,
+   "fat": 30.74,
+   "carbs": 42.12
+  },
+  "170556": {
+   "description": "Seeds, pumpkin and squash seed kernels, dried",
+   "kcal": 559.0,
+   "protein": 30.23,
+   "fat": 49.05,
+   "carbs": 10.71
   },
   "170567": {
    "description": "Nuts, almonds",
@@ -259,6 +392,13 @@
    "protein": 22.5,
    "carbs": 0.0,
    "fat": 2.62
+  },
+  "171241": {
+   "description": "Cheese, gouda",
+   "kcal": 356.0,
+   "protein": 24.94,
+   "fat": 27.44,
+   "carbs": 2.22
   },
   "171247": {
    "description": "Cheese, parmesan, grated",
@@ -358,6 +498,13 @@
    "carbs": 14.49,
    "fat": 0.33
   },
+  "171955": {
+   "description": "Fish, cod, Atlantic, raw",
+   "kcal": 82.0,
+   "protein": 17.81,
+   "fat": 0.67,
+   "carbs": 0.0
+  },
   "171986": {
    "description": "Fish, tuna, light, canned in water, without salt, drained solids",
    "kcal": 116.0,
@@ -379,6 +526,41 @@
    "carbs": 2.65,
    "fat": 0.64
   },
+  "172421": {
+   "description": "Lentils, mature seeds, cooked, boiled, without salt",
+   "kcal": 116.0,
+   "protein": 9.02,
+   "fat": 0.38,
+   "carbs": 20.13
+  },
+  "172428": {
+   "description": "Peas, green, split, mature seeds, raw",
+   "kcal": 364.0,
+   "protein": 23.12,
+   "fat": 3.89,
+   "carbs": 61.63
+  },
+  "172446": {
+   "description": "Soymilk, original and vanilla, unfortified",
+   "kcal": 54.0,
+   "protein": 3.27,
+   "fat": 1.75,
+   "carbs": 6.28
+  },
+  "172455": {
+   "description": "Falafel, home-prepared",
+   "kcal": 333.0,
+   "protein": 13.31,
+   "fat": 17.8,
+   "carbs": 31.84
+  },
+  "172470": {
+   "description": "Peanut butter, smooth style, without salt",
+   "kcal": 598.0,
+   "protein": 22.21,
+   "fat": 51.36,
+   "carbs": 22.31
+  },
   "172475": {
    "description": "Tofu, raw, firm, prepared with calcium sulfate",
    "kcal": 144.0,
@@ -399,6 +581,13 @@
    "protein": 12.45,
    "carbs": 42.71,
    "fat": 3.5
+  },
+  "172794": {
+   "description": "Rolls, dinner, whole-wheat",
+   "kcal": 266.0,
+   "protein": 8.7,
+   "fat": 4.7,
+   "carbs": 51.1
   },
   "173410": {
    "description": "Butter, salted",
@@ -427,6 +616,13 @@
    "protein": 7.05,
    "carbs": 22.53,
    "fat": 2.77
+  },
+  "173864": {
+   "description": "Ham, sliced, regular (approximately 11% fat)",
+   "kcal": 164.0,
+   "protein": 16.6,
+   "fat": 8.8,
+   "carbs": 3.63
   },
   "173904": {
    "description": "Cereals, oats, regular and quick, not fortified, dry",
@@ -476,6 +672,20 @@
    "protein": 12.0,
    "carbs": 2.42,
    "fat": 28.73
+  },
+  "174683": {
+   "description": "Grapes, red or green (European type, such as Thompson seedless), raw",
+   "kcal": 69.0,
+   "protein": 0.72,
+   "fat": 0.16,
+   "carbs": 18.1
+  },
+  "174916": {
+   "description": "Bread, pita, whole-wheat",
+   "kcal": 262.0,
+   "protein": 9.8,
+   "fat": 1.71,
+   "carbs": 55.89
   },
   "175167": {
    "description": "Fish, salmon, Atlantic, farmed, raw",
