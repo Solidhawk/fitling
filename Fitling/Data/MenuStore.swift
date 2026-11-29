@@ -143,10 +143,11 @@ struct MenuStore {
         return menuBook(entries: all.compactMap(\.menuEntry)).entries().compactMap { byID[$0.id] }
     }
 
-    /// From today on: MenuBook only looks at today and the days after it, and earlier weeks keep growing.
+    /// From two weeks before today on: MenuBook shows today and the days after it, and plans with the days before
+    /// (MenuBook.recentMeals). Earlier weeks keep growing, so they are not read.
     private func entryModels() -> [MealPlanEntry] {
         let userID = userID
-        let first = today.isoString
+        let first = today.adding(-MenuBook.memoryDays).isoString
         return (try? context.fetch(FetchDescriptor<MealPlanEntry>(
             predicate: #Predicate<MealPlanEntry> { $0.userID == userID && $0.deletedAt == nil && $0.plannedOn >= first }
         ))) ?? []

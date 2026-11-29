@@ -189,7 +189,9 @@ export function Shopping({ core, userID, menu, onBack }: { core: FitlingCore; us
     if (!list || filling.current) return;
     filling.current = true;
     void act(async () => {
-      const ingredients = await loadRecipeIngredients(supabase, menu.entries.map((entry) => entry.recipeID));
+      // The menu holds the two weeks before today too (loadMenu); only today and later go on the list.
+      const planned = menu.entries.filter((entry) => entry.plannedOn >= menu.today);
+      const ingredients = await loadRecipeIngredients(supabase, planned.map((entry) => entry.recipeID));
       const change = core.shoppingRefill({
         shopping: { today: today(), items: list.items, offers: [], supermarkets: [], favoriteSupermarketIDs: [], confirmedOfferIDs: [] },
         menu,

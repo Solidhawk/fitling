@@ -71,6 +71,17 @@ describe.skipIf(!url || !key || !serviceKey)("the week menu on the server", () =
     expect(after.entries.filter((entry) => entry.id !== pinned.id).every((entry) => !planned.entries.some((old) => old.id === entry.id))).toBe(true);
   });
 
+  // A new menu takes the two weeks before into account (MenuBook.recentMeals), so they are read too.
+  test("theMenuRemembersTheTwoWeeksBefore", async () => {
+    const { id, client } = await user();
+    for (const day of ["2026-11-24", "2026-11-10"]) {
+      const earlier = await loadMenu(client, day);
+      await applyMenuChange(client, id, core.menuGenerate({ menu: { ...input(id, earlier), today: day }, days: 1, seed: "5", targets }), new Date());
+    }
+    const rows = await loadMenu(client, today);
+    expect(rows.entries.map((entry) => entry.plannedOn)).toEqual(["2026-11-24", "2026-11-24", "2026-11-24"]);
+  });
+
   test("aSwappedMealIsPinnedAndARemovedOneGoes", async () => {
     const { id, client } = await user();
     await applyMenuChange(client, id, core.menuGenerate({ menu: input(id, await loadMenu(client, today)), days: 1, seed: "3", targets }), new Date());
