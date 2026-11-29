@@ -27,6 +27,29 @@ final class AccessibilityAuditTests: XCTestCase {
         return false
     }
 
+    /// Runs Apple's audit on what is on screen and returns its findings, each starting with `place`. On a busy
+    /// simulator the audit sometimes stops with "Audit failed to complete in time" (code -56; twice on the night of
+    /// 2026-11-29, each time passing on a rerun): then it tries again, up to three attempts. Findings of an attempt
+    /// that did not finish are dropped, so none is counted twice; any other error fails the test as before.
+    @MainActor
+    private func auditFindings(_ app: XCUIApplication, types: XCUIAccessibilityAuditType, place: String, attempt: Int = 1) throws -> [String] {
+        var found: [String] = []
+        do {
+            try app.performAccessibilityAudit(for: types) { issue in
+                if self.ignored(issue, in: app) { return true }
+                let element = issue.element.map { "\($0.elementType.rawValue) '\($0.label)' \($0.identifier) \($0.frame)" } ?? "-"
+                found.append("\(place) | \(issue.auditType.rawValue) | \(issue.compactDescription) | \(element) | \(issue.detailedDescription)")
+                return true
+            }
+        } catch let error as NSError where error.domain == "com.apple.xcode.xctest.accessibilityAudit" && error.code == -56 && attempt < 3 {
+            // In the result bundle, so it shows when this happens more often (review of Fable 5.2 on PR #86).
+            XCTContext.runActivity(named: "toegankelijkheid \(place): audit niet op tijd klaar, poging \(attempt + 1)") { _ in }
+            sleep(2)
+            return try auditFindings(app, types: types, place: place, attempt: attempt + 1)
+        }
+        return found
+    }
+
     @MainActor
     private func audit(_ extra: [String], named name: String, types: XCUIAccessibilityAuditType) throws {
         let app = XCUIApplication()
@@ -41,12 +64,7 @@ final class AccessibilityAuditTests: XCTestCase {
             shot.name = "toegankelijkheid-\(name)-\(tab)"
             shot.lifetime = .keepAlways
             add(shot)
-            try app.performAccessibilityAudit(for: types) { issue in
-                if self.ignored(issue, in: app) { return true }
-                let element = issue.element.map { "\($0.elementType.rawValue) '\($0.label)' \($0.identifier) \($0.frame)" } ?? "-"
-                findings.append("\(tab) | \(issue.auditType.rawValue) | \(issue.compactDescription) | \(element) | \(issue.detailedDescription)")
-                return true
-            }
+            findings += try auditFindings(app, types: types, place: tab)
         }
         let report = XCTAttachment(string: findings.isEmpty ? "geen bevindingen" : findings.joined(separator: "\n"))
         report.name = "toegankelijkheid-\(name)"
@@ -68,14 +86,7 @@ final class AccessibilityAuditTests: XCTestCase {
         shot.name = "toegankelijkheid-scherm-\(name)"
         shot.lifetime = .keepAlways
         add(shot)
-        var found: [String] = []
-        try app.performAccessibilityAudit(for: .all.subtracting([.textClipped, .dynamicType])) { issue in
-            if self.ignored(issue, in: app) { return true }
-            let element = issue.element.map { "\($0.elementType.rawValue) '\($0.label)' \($0.identifier) \($0.frame)" } ?? "-"
-            found.append("\(name) | \(issue.auditType.rawValue) | \(issue.compactDescription) | \(element) | \(issue.detailedDescription)")
-            return true
-        }
-        findings += found
+        findings += try auditFindings(app, types: .all.subtracting([.textClipped, .dynamicType]), place: name)
         close()
         sleep(1)
     }
