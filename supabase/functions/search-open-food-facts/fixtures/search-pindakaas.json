@@ -1,0 +1,69 @@
+{
+  "hits": [
+    {
+      "code": "8718026421106",
+      "brands": [
+        "xx:bio"
+      ],
+      "lc": "nl",
+      "product_name": "Pindakaas met stukjes pinda",
+      "product_name_nl": "Pindakaas met stukjes pinda",
+      "product_name_en": "Pindakaas",
+      "image_front_small_url": "https://images.openfoodfacts.org/images/products/871/802/642/1106/front_nl.14.200.jpg",
+      "_score": 17.771952
+    },
+    {
+      "code": "8717163800324",
+      "brands": [
+        "xx:CalvÃ©"
+      ],
+      "lc": "nl",
+      "product_name": "Pindakaas 100% Stukjes pinda",
+      "product_name_en": "Pindakaas",
+      "product_name_nl": "Pindakaas 100% Stukjes pinda",
+      "image_front_small_url": "https://images.openfoodfacts.org/images/products/871/716/380/0324/front_nl.50.200.jpg",
+      "_score": 17.771952
+    },
+    {
+      "code": "4056489340591",
+      "brands": [
+        "xx:Maribel"
+      ],
+      "lc": "pt",
+      "product_name": "Manteiga de amendoim cremosa",
+      "product_name_nl": "100% Pindakaas Naturel",
+      "product_name_en": "Pindakaas",
+      "image_front_small_url": "https://images.openfoodfacts.org/images/products/405/648/934/0591/front_pt.62.200.jpg",
+      "_score": 17.771952
+    },
+    {
+      "code": "8718452837519",
+      "brands": [
+        "jumbo-pindakaas"
+      ],
+      "lc": "en",
+      "product_name": "Pindakaas",
+      "product_name_en": "Pindakaas",
+      "_score": 17.771952
+    },
+    {
+      "code": "8710624219109",
+      "brands": [
+        "xx:g-woon"
+      ],
+      "lc": "nl",
+      "product_name": "Pindakaas",
+      "product_name_en": "pindakaas",
+      "product_name_nl": "Pindakaas",
+      "image_front_small_url": "https://images.openfoodfacts.org/images/products/871/062/421/9109/front_nl.19.200.jpg",
+      "_score": 17.771952
+    }
+  ],
+  "page": 1,
+  "page_size": 5,
+  "page_count": 55,
+  "count": 274,
+  "is_count_exact": true,
+  "timed_out": false,
+  "took": 16
+}

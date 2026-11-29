@@ -1,6 +1,6 @@
 import { expect, type Page, test } from "./fixtures";
 import { sharedRecipe } from "./menu";
-import { admin, createUser, foodEntry, localDay, nl, sharedProduct, signIn } from "./users";
+import { admin, createUser, ean13, foodEntry, localDay, nl, sharedProduct, signIn } from "./users";
 
 /** On Vandaag with a profile and a partner, the log sheet for breakfast open. */
 async function start(page: Page) {
@@ -130,6 +130,60 @@ test("logAProductFromSearch", async ({ page }, info) => {
   await expect(page.getByTestId("day.kcal.breakfast")).toHaveText(/250\s?kcal/);
   const { data } = await admin.from("food_entries").select("name, kcal, product_id").eq("user_id", user.id).single();
   expect(data).toEqual({ name: product.name, kcal: 250, product_id: product.id });
+});
+
+const searchOpenFoodFacts = "**/functions/v1/search-open-food-facts";
+
+/**
+ * What Fitling does not have yet comes from Open Food Facts: tapped, the product is looked up as after a scan. The
+ * shared product stands in for what lookup-product stores; its own name does not match the search, so only the hit
+ * of Open Food Facts leads to it. A hit for a product already in the list is not shown twice.
+ */
+test("aProductFromOpenFoodFactsIsLookedUpAndLogged", async ({ page }, info) => {
+  const user = await start(page);
+  const gtin = ean13();
+  const product = await sharedProduct("Opgehaald", { gtin, kcal_100: 600 });
+  const shownGtin = ean13();
+  const shown = await sharedProduct("Proefpinda", { gtin: shownGtin });
+  const word = shown.name.split(" ")[1];
+  let asked: unknown;
+  await page.route(searchOpenFoodFacts, (route) => {
+    asked = route.request().postDataJSON();
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        products: [
+          { gtin, name: { nl: `Pindakaas ${word}` }, brand: "Jumbo", image_url: null },
+          { gtin: shownGtin, name: { nl: "Al in de lijst" }, brand: null, image_url: null },
+        ],
+      }),
+    });
+  });
+  await search(page, `Proefpinda ${word}`);
+  await expect(page.getByRole("heading", { name: nl("log.results.openFoodFacts") })).toBeVisible();
+  expect(asked).toMatchObject({ query: `Proefpinda ${word}` });
+  const sheet = page.locator('[data-screen="logFood"]');
+  await expect(sheet.getByRole("button", { name: /Al in de lijst/ })).toHaveCount(0);
+  await page.screenshot({ path: `test-results/screens/${info.project.name}-open-food-facts.png`, fullPage: true });
+  await sheet.getByRole("button", { name: new RegExp(`Pindakaas ${word}`) }).click();
+  await expect(page.locator('[data-page="portion"] .nav-title')).toHaveText(product.name);
+  await page.getByTestId("portion.save").click();
+  await expect(page.locator('[data-screen="logFood"]')).toHaveCount(0);
+  const { data } = await admin.from("food_entries").select("product_id, kcal").eq("user_id", user.id).single();
+  expect(data).toEqual({ product_id: product.id, kcal: 600 });
+});
+
+// Open Food Facts unavailable: the user's and Fitling's own results stay, with a line why there are no more.
+test("openFoodFactsUnavailableIsSaidUnderTheResults", async ({ page }) => {
+  await start(page);
+  const product = await sharedProduct("Rijstwafel");
+  await page.route(searchOpenFoodFacts, (route) =>
+    route.fulfill({ status: 502, contentType: "application/json", body: '{"error":"source_unavailable"}' }),
+  );
+  await search(page, product.name);
+  await expect(page.getByRole("heading", { name: nl("log.results.online") })).toBeVisible();
+  await expect(page.getByText(nl("log.results.openFoodFacts.failed"))).toBeVisible();
 });
 
 /** A shared product from NEVO with exactly this name; `word` keeps it apart from other tests' products. */

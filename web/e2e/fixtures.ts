@@ -8,7 +8,7 @@ export { expect, type Page } from "@playwright/test";
  * which the app passes to console.warn (fitlingCore.ts). A page that no longer answers, stuck in a loop, leaves no
  * error and no snapshot, so that is said too, and so is every request that failed.
  */
-export const test = base.extend<{ homeScreen: boolean; fromHomeScreen: void; pageErrors: void }>({
+export const test = base.extend<{ homeScreen: boolean; fromHomeScreen: void; openFoodFacts: void; pageErrors: void }>({
   /**
    * Opened from the home screen, as everyone uses the app on a phone: in the phone's browser it only shows how to put
    * it there (install.ts). A test of that screen sets this to false.
@@ -19,6 +19,19 @@ export const test = base.extend<{ homeScreen: boolean; fromHomeScreen: void; pag
       if (homeScreen) {
         await context.addInitScript(() => Object.defineProperty(Navigator.prototype, "standalone", { configurable: true, get: () => true }));
       }
+      await use();
+    },
+    { auto: true },
+  ],
+  /**
+   * The local Supabase runs the Edge Functions, and search-open-food-facts asks the real Open Food Facts: every search
+   * finds nothing there, unless a test answers for itself (a route added later goes first).
+   */
+  openFoodFacts: [
+    async ({ page }, use) => {
+      await page.route("**/functions/v1/search-open-food-facts", (route) =>
+        route.fulfill({ status: 200, contentType: "application/json", body: '{"products":[]}' }),
+      );
       await use();
     },
     { auto: true },
