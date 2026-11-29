@@ -50,6 +50,37 @@ test('een ingrediënt in grammen in het ene recept en in stuks in het andere val
   assert.match(validate(broken, usda, photos).join('\n'), /verschillende eenheden/);
 });
 
+// Met te weinig recepten voor een voorkeur geeft het weekmenu steeds hetzelfde: met lactosevrij kon zeven dagen
+// hetzelfde ontbijt komen en veganistisch had geen ontbijt (review van het weekmenu door Fable 5.2, 2026-11-28).
+test('elke voorkeur heeft genoeg recepten per maaltijd', () => {
+  const without = (...tags) => (recipe) => !recipe.tags.some((tag) => tags.includes(tag));
+  const count = (fits, slot) => source.recipes.filter((recipe) => fits(recipe) && recipe.mealSlots.includes(slot)).length;
+  const profiles = {
+    vegetarisch: without('meat', 'fish'),
+    lactosevrij: without('dairy'),
+    'hooguit 30 minuten': (recipe) => recipe.cookMinutes <= 30,
+  };
+  const minimum = { breakfast: 7, lunch: 8, dinner: 12, snack: 5 };
+  const short = [];
+  for (const [profile, fits] of Object.entries(profiles)) {
+    for (const [slot, least] of Object.entries(minimum)) {
+      if (count(fits, slot) < least) short.push(`${profile}, ${slot}: ${count(fits, slot)} van ${least}`);
+    }
+  }
+  for (const [profile, fits] of Object.entries({ veganistisch: without('meat', 'fish', 'dairy', 'egg'), glutenvrij: without('gluten') })) {
+    if (count(fits, 'breakfast') < 4) short.push(`${profile}, breakfast: ${count(fits, 'breakfast')} van 4`);
+  }
+  assert.deepEqual(short, []);
+});
+
+// Veganistisch laat vlees, vis, zuivel en ei weg; honing heeft geen eigen tag, dus een recept zonder die tags mag geen
+// honing hebben (review van Fable 5.2 op PR #82: de roerbak met tofu telde als veganistisch).
+test('een recept dat veganistisch telt heeft geen honing', () => {
+  const vegan = source.recipes.filter((recipe) => !recipe.tags.some((tag) => ['meat', 'fish', 'dairy', 'egg'].includes(tag)));
+  const withHoney = vegan.filter((recipe) => recipe.ingredients.some((ingredient) => /honing/i.test(ingredient.name.nl)));
+  assert.deepEqual(withHoney.map((recipe) => recipe.slug), []);
+});
+
 test('elke regel van de seed heeft een even aantal aanhalingstekens', () => {
   const sql = seedSQL(catalog(source, usda, photos));
   for (const line of sql.split('\n').filter((l) => !l.startsWith('--'))) {

@@ -166,5 +166,264 @@
     "licence": "CC0",
     "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "author": "Andy Li"
+  },
+  "overnight-oats": {
+    "file": "Protein overnight oats.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Protein_overnight_oats.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Nervy8924"
+  },
+  "chia-pudding": {
+    "file": "Chia seed pudding in a tea cup.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chia_seed_pudding_in_a_tea_cup.jpg",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Miscellaneous contributor"
+  },
+  "french-toast": {
+    "file": "Healthier French Toast - 50301771713.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Healthier_French_Toast_-_50301771713.jpg",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Alabama Extension"
+  },
+  "bircher-muesli": {
+    "file": "Muesli.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Muesli.jpg",
+    "licence": "CC BY-SA 2.5",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "author": "VirtualSteve"
+  },
+  "scrambled-eggs": {
+    "file": "Scrambled eggs on toast - Joe's Cafe 2024-04-14.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Scrambled_eggs_on_toast_-_Joe%27s_Cafe_2024-04-14.jpg",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Andy Li"
+  },
+  "peanut-butter-toast": {
+    "file": "Peanut butter and banana on toasted homemade bread - Massachusetts.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Peanut_butter_and_banana_on_toasted_homemade_bread_-_Massachusetts.jpg",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Daderot"
+  },
+  "banana-porridge": {
+    "file": "Porrrrrrage.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Porrrrrrage.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Comotoze"
+  },
+  "mushroom-omelette": {
+    "file": "Omelette aux girolles 0001.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Omelette_aux_girolles_0001.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Arnaud 25"
+  },
+  "smoothie-bowl": {
+    "file": "Smoothie bowl.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Smoothie_bowl.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Marife.altabano"
+  },
+  "uitsmijter": {
+    "file": "Uitsmijter ham kaas.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Uitsmijter_ham_kaas.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Weetjesman"
+  },
+  "split-pea-soup": {
+    "file": "Pea soup 2.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pea_soup_2.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Tiia Monto"
+  },
+  "chicken-soup": {
+    "file": "Chicken Noodle Soup US.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chicken_Noodle_Soup_US.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Nichijyou123"
+  },
+  "pumpkin-soup": {
+    "file": "-2021-11-01 Bowl of homemade pumpkin soup, Trimingham, Norfolk.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:-2021-11-01_Bowl_of_homemade_pumpkin_soup,_Trimingham,_Norfolk.JPG",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Kolforn"
+  },
+  "nicoise": {
+    "file": "French Salade nicoise (4520629896).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:French_Salade_nicoise_(4520629896).jpg",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Katrin Gilger"
+  },
+  "greek-salad": {
+    "file": "Flickr - cyclonebill - Græsk salat.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Flickr_-_cyclonebill_-_Gr%C3%A6sk_salat.jpg",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "cyclonebill"
+  },
+  "tuna-pasta-salad": {
+    "file": "Tuna pasta salad.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tuna_pasta_salad.jpg",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "FotoosVanRobin from Netherlands"
+  },
+  "falafel-pita": {
+    "file": "Pita felafel.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pita_felafel.jpg",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Gilabrand at English Wikipedia"
+  },
+  "broodje-gezond": {
+    "file": "20220822 Broodje gezond (cropped).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:20220822_Broodje_gezond_(cropped).jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Ziko van Dijk"
+  },
+  "couscous-salad": {
+    "file": "Couscous and lentil salad (3658113458).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Couscous_and_lentil_salad_(3658113458).jpg",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Karen and Brad Emerson"
+  },
+  "hutspot": {
+    "file": "2015 0330 Hutspot karbonade.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2015_0330_Hutspot_karbonade.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Takeaway"
+  },
+  "endive-stamppot": {
+    "file": "2015 1021 Andijviestamppot met speklap.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2015_1021_Andijviestamppot_met_speklap.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Takeaway"
+  },
+  "nasi-goreng": {
+    "file": "Nasi goreng indonesia.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nasi_goreng_indonesia.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Helito"
+  },
+  "chicken-green-beans": {
+    "file": "Chicken potatos green beans dinner on plate.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chicken_potatos_green_beans_dinner_on_plate.jpg",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Infrogmation of New Orleans"
+  },
+  "cod-mash": {
+    "file": "Dorschfilet Hafenliebe Warnemünde.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dorschfilet_Hafenliebe_Warnem%C3%BCnde.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Benreis"
+  },
+  "tuna-tomato-pasta": {
+    "file": "Spaghetti with skipjack tuna sauce.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_with_skipjack_tuna_sauce.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Miyuki Meinaka"
+  },
+  "dal": {
+    "file": "Rice with Lentils.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Rice_with_Lentils.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Mrsagar105"
+  },
+  "macaroni": {
+    "file": "Печени болоњезе макарони.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%87%D0%B5%D0%BD%D0%B8_%D0%B1%D0%BE%D0%BB%D0%BE%D1%9A%D0%B5%D0%B7%D0%B5_%D0%BC%D0%B0%D0%BA%D0%B0%D1%80%D0%BE%D0%BD%D0%B8.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Viktorija N. Ivanov"
+  },
+  "chili-sin-carne": {
+    "file": "Chilli sine carne Zur Tanne Harsdorf.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chilli_sine_carne_Zur_Tanne_Harsdorf.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Benreis"
+  },
+  "ratatouille": {
+    "file": "Ratatouille.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Ratatouille.jpg",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Marcus Guimarães"
+  },
+  "gado-gado": {
+    "file": "Gado-gado in Jakarta.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Gado-gado_in_Jakarta.JPG",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Sakurai Midori"
+  },
+  "spanish-tortilla": {
+    "file": "Tortilla Española.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tortilla_Espa%C3%B1ola.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Juan Emilio Prades Bel"
+  },
+  "stuffed-peppers": {
+    "file": "Speca te mbushura ( Stuffes peppers).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Speca_te_mbushura_(_Stuffes_peppers).jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Tahir Qalliu"
+  },
+  "boiled-eggs": {
+    "file": "Boiled Egg - Crossection.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Boiled_Egg_-_Crossection.jpg",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Ramesh NG"
+  },
+  "trail-mix": {
+    "file": "2021-01-06 12 15 43 Cranberry trail mix with cranberries, peanuts, raisins, walnuts, almonds, sunflower seeds, pepitas in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:2021-01-06_12_15_43_Cranberry_trail_mix_with_cranberries,_peanuts,_raisins,_walnuts,_almonds,_sunflower_seeds,_pepitas_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Famartin"
+  },
+  "fruit-salad": {
+    "file": "Fruit salad (1).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Fruit_salad_(1).jpg",
+    "licence": "Public domain",
+    "licenceUrl": "",
+    "author": "Renee Comet (Photographer)"
+  },
+  "edamame": {
+    "file": "Shelled edamame beans.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Shelled_edamame_beans.jpg",
+    "licence": "CC0",
+    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Fumikas Sagisavas"
+  },
+  "tofu-scramble": {
+    "file": "Tofu Scramble in New Orleans.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tofu_Scramble_in_New_Orleans.jpg",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Bart Everson"
   }
 }
