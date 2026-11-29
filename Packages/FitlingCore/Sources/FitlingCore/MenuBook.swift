@@ -129,6 +129,9 @@ public struct LoggedMeal: Sendable, Equatable {
 public struct MenuBook: Sendable {
     /// Today and the six days after it.
     public static let menuDays = 7
+    /// How many days before today a new menu or a renewed day takes into account (`recentMeals`); the app and the web
+    /// read the planned meals from that far back.
+    public static let memoryDays = 14
 
     public let userID: UUID
     public let today: Day
@@ -178,6 +181,13 @@ public struct MenuBook: Sendable {
             .sorted { ($0.plannedOn, slotOrder[$0.meal] ?? 9) < ($1.plannedOn, slotOrder[$1.meal] ?? 9) }
     }
 
+    /// The planned meals of the two weeks before today (`memoryDays`): what was on the menu then waits its turn in a new
+    /// menu, and yesterday's meal is not today's.
+    public func recentMeals() -> [PlannedMeal] {
+        let first = today.adding(-Self.memoryDays)
+        return entryRows.filter { $0.plannedOn >= first && $0.plannedOn < today }.compactMap(\.plannedMeal)
+    }
+
     /// Recipes that fit this meal, for swapping: the same meal, another recipe.
     public func recipes(for entryID: UUID) -> [MenuRecipe] {
         guard let entry = entryRows.first(where: { $0.id == entryID }) else { return [] }
@@ -193,10 +203,15 @@ public struct MenuBook: Sendable {
 
     /// New meals for one day; the other days stay as they are.
     public func renew(_ day: Day, seed: UInt64, targets: NutritionTargets) -> MenuChange {
-        plan(days: [day], replacing: entries().filter { $0.plannedOn == day }, seed: seed, targets: targets)
+        // The rest of the week counts, so the new day does not repeat what the others already have (review of the week
+        // menu by Fable 5.2, 2026-11-28).
+        let others = entries().filter { $0.plannedOn != day }.compactMap(\.plannedMeal)
+        return plan(days: [day], replacing: entries().filter { $0.plannedOn == day }, alreadyPlanned: others, seed: seed, targets: targets)
     }
 
-    private func plan(days: [Day], replacing existing: [MenuEntry], seed: UInt64, targets: NutritionTargets) -> MenuChange {
+    private func plan(
+        days: [Day], replacing existing: [MenuEntry], alreadyPlanned: [PlannedMeal] = [], seed: UInt64, targets: NutritionTargets
+    ) -> MenuChange {
         let kept = existing.filter { $0.isPinned || $0.loggedEntryID != nil }
         let request = MenuRequest(
             days: days, kcalTarget: targets.kcal, proteinTargetG: targets.proteinG,
@@ -208,6 +223,8 @@ public struct MenuBook: Sendable {
                 meal.isPinned = true
                 return meal
             },
+            alreadyPlanned: alreadyPlanned,
+            recentMeals: recentMeals(),
             seed: seed
         )
         let plan = WeekMenuPlanner.plan(request, recipes: recipes().compactMap(\.plannerRecipe))
@@ -245,6 +262,16 @@ public struct MenuBook: Sendable {
         guard let kcal, let protein, let carbs, let fat else { return false }
         return !title.trimmingWhitespace().isEmpty && !mealSlots.isEmpty && (1...20).contains(servings) && (0...600).contains(cookMinutes)
             && (0...5000).contains(kcal) && (0...500).contains(protein) && (0...1000).contains(carbs) && (0...500).contains(fat)
+    }
+
+    /// Planned servings as people say them, "¾", "1½" or "2", for the planner works in quarters
+    /// (`WeekMenuPlanner.servingStep`); nil for any other amount, which the screen shows as a number.
+    public static func servingsText(_ servings: Double) -> String? {
+        let quarters = servings * 4
+        guard quarters.isFinite, quarters >= 1, quarters <= 400, quarters == quarters.rounded() else { return nil }
+        let count = Int(quarters)
+        let whole = count / 4 == 0 ? "" : "\(count / 4)"
+        return whole + ["", "¼", "½", "¾"][count % 4]
     }
 
     /// The amount of an ingredient as `recipe_ingredients` keeps it, to the hundredth (`numeric(8,2)`, above 0); nil

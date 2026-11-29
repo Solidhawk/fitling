@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test, vi } from "vitest";
-import { type DailyPlanInput, loadCore } from "./fitlingCore";
+import { type DailyPlanInput, loadCore, type MenuDiet } from "./fitlingCore";
 
 // Built by CI from web/core (swift build --swift-sdk wasm32-unknown-wasi).
 const file = await readFile(new URL("../../public/fitling-core.wasm", import.meta.url));
@@ -421,6 +421,69 @@ test("the week menu from the same MenuBook as the iPhone (web phase 5)", async (
   expect(core.ownRecipeComplete({ title: "Soep", servings: 2, cookMinutes: 30, kcal: 300, protein: 12, carbs: 30, fat: 10, mealSlots: ["lunch"] }).complete).toBe(true);
   expect(core.storedIngredientQuantity({ quantity: 250.004 })).toEqual({ quantity: 250 });
   expect(core.storedIngredientQuantity({ quantity: 0.004 })).toEqual({});
+});
+
+// What someone usually eats at a meal (FoodLog.usualProductIDs, review of Fable 5.2 on PR #85): every product of three
+// days or more, in lower case, and the limit to keep after the products are found.
+test("the usual products of a meal from the same FoodLog as the iPhone", async () => {
+  const core = await loadCore(wasm);
+  const oats = "00000000-0000-4000-8000-00000000000A";
+  const logged = (days: string[]) => days.map((day, index) => ({ productID: oats, day, updatedAtMs: Date.UTC(2026, 10, 1 + index) }));
+  expect(core.usualProducts({ logged: logged(["2026-11-01", "2026-11-02", "2026-11-03"]) })).toEqual({ ids: [oats.toLowerCase()], limit: 5 });
+  expect(core.usualProducts({ logged: logged(["2026-11-01", "2026-11-02", "2026-11-02"]) })).toEqual({ ids: [], limit: 5 });
+  expect(() => core.usualProducts({ logged: logged(["1 november"]) })).toThrow();
+});
+
+// Planned servings as people say them, 1¾ and not 1,75 (review of the week menu by Fable 5.2, 2026-11-28).
+test("planned servings come as a fraction", async () => {
+  const core = await loadCore(wasm);
+  const recipe = {
+    id: "00000000-0000-4000-8000-000000000201",
+    title: { nl: "Soep" },
+    servings: 2,
+    cookMinutes: 20,
+    kcalPerServing: 400,
+    proteinGPerServing: 20,
+    carbsGPerServing: 40,
+    fatGPerServing: 10,
+    keepsWell: false,
+    mealSlots: ["lunch"],
+    tags: [],
+    productIDs: [],
+  };
+  const entry = (id: string, day: string, servings: number) => ({ id, plannedOn: day, meal: "lunch", recipeID: recipe.id, servings, isLeftover: false, isPinned: false });
+  const overview = core.menuOverview({
+    menu: {
+      userID: "00000000-0000-4000-8000-0000000000ff",
+      today: "2026-11-18",
+      languages: ["nl"],
+      recipes: [recipe],
+      removedRecipes: [],
+      entries: [entry("00000000-0000-4000-8000-000000000301", "2026-11-18", 1.75), entry("00000000-0000-4000-8000-000000000302", "2026-11-19", 1.3)],
+      settings: { excludedTags: [], mealPrep: false, mealSlots: ["lunch"] },
+      excludedProductIDs: [],
+    },
+  });
+  expect(overview.days[0].entries[0]).toMatchObject({ servings: 1.75, servingsText: "1¾", kcal: 700 });
+  // Not a quarter: the screen shows the number.
+  expect(overview.days[1].entries[0].servingsText).toBeUndefined();
+});
+
+// One tap for vegetarian or vegan in the menu preferences (MenuDiet, review of the week menu by Fable 5.2).
+test("the diet of the menu preferences from the same MenuDiet as the iPhone", async () => {
+  const core = await loadCore(wasm);
+  const excludableTags = ["meat", "fish", "dairy", "egg", "gluten", "nuts", "soy", "sesame"];
+  expect(core.menuDiet({ excludedTags: ["fish", "meat", "gluten"] })).toEqual({ diet: "vegetarian", excludedTags: ["meat", "fish", "gluten"], excludableTags });
+  expect(core.menuDiet({ excludedTags: ["dairy"], choose: "vegan" })).toEqual({ diet: "vegan", excludedTags: ["meat", "fish", "dairy", "egg"], excludableTags });
+  expect(core.menuDiet({ excludedTags: ["meat", "fish", "dairy", "egg", "soy"], choose: "everything" })).toEqual({
+    diet: "everything",
+    excludedTags: ["soy"],
+    excludableTags,
+  });
+  // One toggle keeps the order and a tag this version does not know.
+  expect(core.menuTag({ excludedTags: ["alcohol", "sesame"], tag: "fish", excluded: true })).toEqual({ excludedTags: ["fish", "sesame", "alcohol"] });
+  expect(core.menuTag({ excludedTags: ["fish"], tag: "fish", excluded: false })).toEqual({ excludedTags: [] });
+  expect(() => core.menuDiet({ excludedTags: [], choose: "keto" as MenuDiet })).toThrow();
 });
 
 test("the shopping list from the same ShoppingBook as the iPhone (web phase 6)", async () => {

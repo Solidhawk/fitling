@@ -280,6 +280,24 @@ struct FoodFixture {
         #expect(fixture.diary.recentProducts().count == 2)
     }
 
+    /// What someone usually eats at a meal comes first in its log sheet: logged there on three days (review of the app
+    /// by Fable 5.2, 2026-11-28). It is not under Recent as well.
+    @Test func theUsualProductsOfAMealComeFirst() throws {
+        let oats = fixture.product("Havermout")
+        let bread = fixture.product("Brood")
+        for days in 0..<3 {
+            let day = fixture.today.adding(-days)
+            try #require(fixture.diary.log(oats, quantity: 60, unit: .gram, meal: .breakfast, on: day, languages: ["nl"]))
+            try #require(fixture.diary.log(bread, quantity: 70, unit: .gram, meal: .lunch, on: day, languages: ["nl"]))
+        }
+        #expect(fixture.diary.usualProducts(at: .breakfast).map(\.id) == [oats.id])
+        #expect(fixture.diary.usualProducts(at: .lunch).map(\.id) == [bread.id])
+        #expect(fixture.diary.usualProducts(at: .dinner).isEmpty)
+        let sheet = fixture.logViewModel(meal: .breakfast)
+        #expect(sheet.usual.map(\.id) == [oats.id])
+        #expect(sheet.recent.map(\.id) == [bread.id])
+    }
+
     @Test func favoritesCanBeSetAndCleared() {
         let product = fixture.product("Havermout")
         let portion = fixture.portion(product)

@@ -305,6 +305,9 @@ export interface MenuPreferences {
   mealSlots: string[];
 }
 
+/** What someone eats: vegetarian leaves out meat and fish, vegan also dairy and egg (MenuDiet). */
+export type MenuDiet = "everything" | "vegetarian" | "vegan";
+
 export interface RecipeSummary {
   id: string;
   title: string;
@@ -317,7 +320,18 @@ export interface RecipeSummary {
 export interface MenuOverview {
   days: {
     day: IsoDay;
-    entries: { id: string; slot: string; recipeID: string; title: string; servings: number; kcal: number; isPinned: boolean; logged: boolean }[];
+    entries: {
+      id: string;
+      slot: string;
+      recipeID: string;
+      title: string;
+      servings: number;
+      /** "1¾" for a quarter (MenuBook.servingsText); absent for another amount. */
+      servingsText?: string;
+      kcal: number;
+      isPinned: boolean;
+      logged: boolean;
+    }[];
   }[];
   recipes: RecipeSummary[];
 }
@@ -471,6 +485,8 @@ export interface FitlingCore {
   searchMatches(input: { key: string; products: { id: string; searchName: string; isVerified: boolean }[] }): { ids: string[] };
   barcode(input: { text: string }): { gtin?: string };
   recentProducts(input: { logged: { productID: string; updatedAtMs: number }[] }): { ids: string[]; limit: number };
+  /** What the user usually eats at a meal, from the entries of that meal; keep `limit` of those found (FoodLog.usualProductIDs). */
+  usualProducts(input: { logged: { productID: string; day: IsoDay; updatedAtMs: number }[] }): { ids: string[]; limit: number };
   portion(input: {
     quantityUnit: string;
     servingSize?: number;
@@ -543,6 +559,13 @@ export interface FitlingCore {
   }): { complete: boolean };
   /** The amount as `recipe_ingredients` keeps it; none for an amount it refuses. */
   storedIngredientQuantity(input: { quantity: number }): { quantity?: number };
+  /**
+   * The diet the tags left out amount to, or after `choose` the tags with that diet; other tags stay. With the tags the
+   * preferences offer, in their order (MenuDiet).
+   */
+  menuDiet(input: { excludedTags: string[]; choose?: MenuDiet }): { diet: MenuDiet; excludedTags: string[]; excludableTags: string[] };
+  /** The tags left out after one toggle in the preferences; a tag this version does not know stays (MenuDiet.setting). */
+  menuTag(input: { excludedTags: string[]; tag: string; excluded: boolean }): { excludedTags: string[] };
   shoppingOverview(input: { shopping: ShoppingInput }): ShoppingOverview;
   shoppingRefill(input: { shopping: ShoppingInput; menu: MenuInput; ingredients: RecipeIngredientRow[] }): {
     removed: string[];
@@ -657,6 +680,7 @@ export async function loadCore(wasm: ArrayBuffer): Promise<FitlingCore> {
     searchMatches: (input) => call("searchMatches", input) as ReturnType<FitlingCore["searchMatches"]>,
     barcode: (input) => call("barcode", input) as ReturnType<FitlingCore["barcode"]>,
     recentProducts: (input) => call("recentProducts", input) as ReturnType<FitlingCore["recentProducts"]>,
+    usualProducts: (input) => call("usualProducts", input) as ReturnType<FitlingCore["usualProducts"]>,
     portion: (input) => call("portion", input) as PortionAnswer,
     logEntry: (input) => call("logEntry", input) as ReturnType<FitlingCore["logEntry"]>,
     entryEdit: (input) => call("entryEdit", input) as ReturnType<FitlingCore["entryEdit"]>,
@@ -687,6 +711,8 @@ export async function loadCore(wasm: ArrayBuffer): Promise<FitlingCore> {
     menuRecipesFor: (input) => call("menuRecipesFor", input) as RecipeSummary[],
     ownRecipeComplete: (input) => call("ownRecipeComplete", input) as { complete: boolean },
     storedIngredientQuantity: (input) => call("storedIngredientQuantity", input) as { quantity?: number },
+    menuDiet: (input) => call("menuDiet", input) as { diet: MenuDiet; excludedTags: string[]; excludableTags: string[] },
+    menuTag: (input) => call("menuTag", input) as { excludedTags: string[] },
     shoppingOverview: (input) => call("shoppingOverview", input) as ShoppingOverview,
     shoppingRefill: (input) => call("shoppingRefill", input) as { removed: string[]; added: NewShoppingItem[] },
     shoppingNewItem: (input) => call("shoppingNewItem", input) as { item?: NewShoppingItem },
