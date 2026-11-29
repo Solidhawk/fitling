@@ -78,6 +78,10 @@ private struct Planner {
     /// (WeekMenuPlanner.dayShare).
     let kcalTarget: Double
     let proteinTarget: Double
+    /// How far a day may be from `kcalTarget`: 5 % of the whole day, also when the menu plans part of it. In quarter
+    /// servings one dinner often cannot land within 5 % of its own share, and 55 kcal off a dinner is no day out of its
+    /// target (review of Fable 5.2 on PR #92).
+    let kcalMargin: Double
     /// The meals that stay on other days (MenuRequest.alreadyPlanned); one on a day being planned is replaced, so it
     /// does not count.
     let others: [PlannedMeal]
@@ -123,6 +127,7 @@ private struct Planner {
         let dayShare = WeekMenuPlanner.dayShare(of: Set(slots))
         self.kcalTarget = Double(request.kcalTarget) * dayShare
         self.proteinTarget = Double(request.proteinTargetG) * dayShare
+        self.kcalMargin = Double(request.kcalTarget) * WeekMenuPlanner.kcalTolerance
     }
 
     mutating func run() -> MenuPlan {
@@ -158,7 +163,7 @@ private struct Planner {
                 }
             }
             refit(&today)
-            raiseProtein(&today)
+            raiseProtein(&today, pinned: pinned)
             meals += today
         }
 
@@ -198,13 +203,18 @@ private struct Planner {
         // With too few recipes a repeat is better than an empty plate; the penalty per use lets the meals take turns, and
         // the one of yesterday still waits (review of Fable 5.2 on PR #81).
         let pool = fresh.isEmpty ? available : fresh
-        let cooksForTwo = request.mealPrep && slot == .dinner && days.contains(day.adding(1))
-            && !pinned.contains { $0.day == day.adding(1) && $0.slot == slot }
+        let cooksForTwo = leavesLeftover(on: day, slot: slot, pinned: pinned)
         let scored = pool.map { (recipe: $0, score: score($0, day: day, slot: slot, cooksForTwo: cooksForTwo)) }
         guard let best = scored.map(\.score).min() else { return nil }
         // Any recipe about as good as the best one may come; the seed chooses among them.
         let near = scored.filter { $0.score <= best + WeekMenuPlanner.nearScore }.map(\.recipe)
         return near.min { jitter(day: day, slot: slot, recipe: $0.id) < jitter(day: day, slot: slot, recipe: $1.id) }
+    }
+
+    /// With meal prep, this dinner is eaten again tomorrow as a leftover, unless tomorrow's dinner is fixed.
+    private func leavesLeftover(on day: Day, slot: MealSlot, pinned: [PlannedMeal]) -> Bool {
+        request.mealPrep && slot == .dinner && days.contains(day.adding(1))
+            && !pinned.contains { $0.day == day.adding(1) && $0.slot == slot }
     }
 
     /// The meals of a day: planned in this run, fixed by the user, staying from the rest of the week, or planned before.
@@ -258,7 +268,7 @@ private struct Planner {
         let target = kcalTarget
         for _ in 0..<64 {
             let error = kcal(dayMeals) - target
-            if abs(error) <= target * WeekMenuPlanner.kcalTolerance { return }
+            if abs(error) <= kcalMargin { return }
             var best: (index: Int, servings: Double, error: Double)?
             for (index, meal) in dayMeals.enumerated() where !meal.isPinned {
                 guard let recipe = byID[meal.recipeID] else { continue }
@@ -274,10 +284,19 @@ private struct Planner {
         }
     }
 
+    /// A swap of one meal of a day for a recipe with more protein, and how good a first choice that recipe would be.
+    private struct ProteinSwap {
+        let meals: [PlannedMeal]
+        let protein: Double
+        let old: UUID
+        let new: PlannedMeal
+        let score: Double
+    }
+
     /// First a larger portion of what is already planned, then a swap for a recipe with more protein.
-    private mutating func raiseProtein(_ dayMeals: inout [PlannedMeal]) {
+    private mutating func raiseProtein(_ dayMeals: inout [PlannedMeal], pinned: [PlannedMeal]) {
         let target = proteinTarget
-        let ceiling = kcalTarget * (1 + WeekMenuPlanner.kcalTolerance)
+        let ceiling = kcalTarget + kcalMargin
 
         var moved = true
         while moved, protein(dayMeals) < target {
@@ -297,7 +316,7 @@ private struct Planner {
         }
 
         for _ in dayMeals.indices where protein(dayMeals) < target {
-            var best: (meals: [PlannedMeal], protein: Double, old: UUID, new: UUID)?
+            var swaps: [ProteinSwap] = []
             for (index, meal) in dayMeals.enumerated() where !meal.isPinned && !meal.isLeftover {
                 // Not a recipe of the day before or after: the swap keeps the variety of the week.
                 let around = plannedMeals(on: meal.day.adding(-1)) + plannedMeals(on: meal.day.adding(1))
@@ -311,16 +330,37 @@ private struct Planner {
                     refit(&trial)
                     guard isWithinKcal(kcal(trial)) || !isWithinKcal(kcal(dayMeals)) else { continue }
                     let gained = protein(trial)
-                    if gained > (best?.protein ?? protein(dayMeals)) {
-                        best = (trial, gained, meal.recipeID, candidate.id)
-                    }
+                    guard gained > protein(dayMeals) else { continue }
+                    let cooksForTwo = leavesLeftover(on: meal.day, slot: meal.slot, pinned: pinned)
+                    swaps.append(ProteinSwap(
+                        meals: trial, protein: gained, old: meal.recipeID, new: trial[index],
+                        score: score(candidate, day: meal.day, slot: meal.slot, cooksForTwo: cooksForTwo)
+                    ))
                 }
             }
-            guard let best else { return }
-            uses[best.old, default: 1] -= 1
-            uses[best.new, default: 0] += 1
-            dayMeals = best.meals
+            guard let chosen = choose(swaps) else { return }
+            uses[chosen.old, default: 1] -= 1
+            uses[chosen.new.recipeID, default: 0] += 1
+            dayMeals = chosen.meals
         }
+    }
+
+    /// Every swap that reaches the protein target is good enough for the day, so among them the one the first choice would
+    /// make: the best score, and the seed among those about as good (review of Fable 5.2 on PR #92). Without any, the swap
+    /// with the most protein, the first of equals.
+    private func choose(_ swaps: [ProteinSwap]) -> ProteinSwap? {
+        let reaching = swaps.filter { $0.protein >= proteinTarget }
+        if let best = reaching.map(\.score).min() {
+            return reaching.filter { $0.score <= best + WeekMenuPlanner.nearScore }.min {
+                jitter(day: $0.new.day, slot: $0.new.slot, recipe: $0.new.recipeID)
+                    < jitter(day: $1.new.day, slot: $1.new.slot, recipe: $1.new.recipeID)
+            }
+        }
+        var most: ProteinSwap?
+        for swap in swaps where swap.protein > (most?.protein ?? -.infinity) {
+            most = swap
+        }
+        return most
     }
 
     // MARK: Budget
@@ -406,7 +446,7 @@ private struct Planner {
     }
 
     private func isWithinKcal(_ kcal: Double) -> Bool {
-        abs(kcal - kcalTarget) <= kcalTarget * WeekMenuPlanner.kcalTolerance
+        abs(kcal - kcalTarget) <= kcalMargin
     }
 
     private static func slotIndex(_ slot: MealSlot) -> Int {
