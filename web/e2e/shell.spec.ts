@@ -118,6 +118,30 @@ test("tabBarRespectsSafeArea", async ({ page }) => {
   expect(usesInset).toBe(true);
 });
 
+// From the home screen the iPhone's status bar lies over the page: what scrolls up went under the clock and the battery
+// (the menu's toolbar, 2026-11-29). A band in the page's own colour covers that strip, under sheets, which have their
+// own bar. A desktop browser resolves env() to 0, so the rule itself is checked.
+test("whatScrollsGoesUnderABandBehindTheStatusBar", async ({ page }) => {
+  const band = await page.evaluate(() => {
+    const style = getComputedStyle(document.body, "::before");
+    const rule = [...document.styleSheets]
+      .flatMap((sheet) => [...sheet.cssRules])
+      .find((candidate): candidate is CSSStyleRule => candidate instanceof CSSStyleRule && candidate.selectorText === "body::before");
+    return {
+      position: style.position,
+      top: style.top,
+      sameColour: style.backgroundColor === getComputedStyle(document.body).backgroundColor,
+      zIndex: Number(style.zIndex),
+      height: rule?.style.height ?? "",
+    };
+  });
+  expect(band).toMatchObject({ position: "fixed", top: "0px", sameColour: true });
+  expect(band.height).toContain("safe-area-inset-top");
+  // Above the bars that stick to the top of a page (6), under sheets (10).
+  expect(band.zIndex).toBeGreaterThan(6);
+  expect(band.zIndex).toBeLessThan(10);
+});
+
 test("tabsAreBigEnough", async ({ page }) => {
   for (const tab of await page.getByRole("tab").all()) {
     const box = await tab.boundingBox();
