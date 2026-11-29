@@ -42,7 +42,8 @@ final class AccessibilityAuditTests: XCTestCase {
                 return true
             }
         } catch let error as NSError where error.domain == "com.apple.xcode.xctest.accessibilityAudit" && error.code == -56 && attempt < 3 {
-            print("toegankelijkheid \(place): audit niet op tijd klaar, poging \(attempt + 1)")
+            // In the result bundle, so it shows when this happens more often (review of Fable 5.2 on PR #86).
+            XCTContext.runActivity(named: "toegankelijkheid \(place): audit niet op tijd klaar, poging \(attempt + 1)") { _ in }
             sleep(2)
             return try auditFindings(app, types: types, place: place, attempt: attempt + 1)
         }
