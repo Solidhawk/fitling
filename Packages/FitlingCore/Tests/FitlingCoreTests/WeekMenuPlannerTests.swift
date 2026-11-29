@@ -243,8 +243,62 @@ import Testing
         #expect(plan.issues.isEmpty)
         for day in week {
             let kcal = plan.meals.filter { $0.day == day }.reduce(0) { $0 + $1.servings * 600 }
-            #expect(abs(kcal - 2700 * share) <= 2700 * share * WeekMenuPlanner.kcalTolerance, "\(day.isoString): \(kcal) kcal")
+            #expect(abs(kcal - 2700 * share) <= 2700 * WeekMenuPlanner.kcalTolerance, "\(day.isoString): \(kcal) kcal")
             #expect(plan.meals.filter { $0.day == day }.allSatisfy { $0.servings < WeekMenuPlanner.servingRange.upperBound })
+        }
+    }
+
+    /// The margin is 5 % of the whole day, also for a menu of one meal: in quarter servings one dinner often cannot land
+    /// within 5 % of its own share, and 55 kcal off a dinner is no day out of its target (review of Fable 5.2 on PR #92).
+    @Test func aMenuOfOneMealHasTheMarginOfTheDay() {
+        let dinners = (720...721).map { Self.recipe($0, .dinner, kcal: 400, protein: 40, minutes: 20, cents: 300) }
+        var asked = request(slots: [.dinner])
+        asked.days = Array(week.prefix(2))
+        let plan = WeekMenuPlanner.plan(asked, recipes: dinners)
+        // Two servings, the most: 800 kcal against a share of 855.6.
+        #expect(plan.meals.map(\.servings) == [2, 2])
+        #expect(plan.issues.isEmpty)
+    }
+
+    /// With one meal on the menu nothing else on the day can make up for a recipe that stays too small at two servings:
+    /// it waits while others fit. At 2800 kcal a dinner of 450 kcal came at 900 against a share of 1089, and seeds
+    /// picked it on one day in seven (review of Fable 5.2 on the branch menu-eiwitwissel).
+    @Test func aMenuOfOneMealPicksRecipesThatCanReachTheDay() {
+        let small = (730...732).map { Self.recipe($0, .dinner, kcal: 450, protein: 60, minutes: 20, cents: 300) }
+        let large = (740...743).map { Self.recipe($0, .dinner, kcal: 600, protein: 60, minutes: 20, cents: 300) }
+        for seed in 1...20 {
+            var asked = request(slots: [.dinner], seed: UInt64(seed))
+            asked.kcalTarget = 2800
+            let plan = WeekMenuPlanner.plan(asked, recipes: small + large)
+            #expect(plan.meals.count == 7)
+            #expect(!plan.issues.contains { if case .kcalOutOfRange = $0 { true } else { false } }, "seed \(seed)")
+        }
+    }
+
+    /// More protein does not make a small meal much bigger: a snack-only menu of 200 kcal grew to 300 for its protein,
+    /// within 5 % of the whole day (review of Fable 5.2 on the branch menu-eiwitwissel).
+    @Test func moreProteinGrowsAMealByAtMostFifteenPercent() {
+        var asked = request(slots: [.snack])
+        asked.days = [week[0]]
+        asked.kcalTarget = 2000
+        asked.proteinTargetG = 300
+        let plan = WeekMenuPlanner.plan(asked, recipes: [Self.recipe(750, .snack, kcal: 200, protein: 5, minutes: 0, cents: 60)])
+        #expect(plan.meals.map(\.servings) == [1])
+    }
+
+    /// A swap for more protein chooses among the recipes that reach the target as the first choice does, so the seed,
+    /// the uses and the recent meals count: not each day the recipe with the most protein, which gave A B A B C and the
+    /// same menu for every seed (review of Fable 5.2 on PR #92).
+    @Test func aProteinSwapKeepsTheVariety() {
+        let reaching = (0..<6).map { Self.recipe(700 + $0, .dinner, kcal: 600, protein: Double(45 - $0), minutes: 20, cents: 300) }
+        let short = (0..<4).map { Self.recipe(710 + $0, .dinner, kcal: 600, protein: 30, minutes: 20, cents: 300) }
+        for seed in 1...20 {
+            var asked = request(slots: [.dinner], seed: UInt64(seed))
+            asked.days = Array(week.prefix(5))
+            asked.proteinTargetG = 150
+            let plan = WeekMenuPlanner.plan(asked, recipes: reaching + short)
+            #expect(Set(plan.meals.map(\.recipeID)).count >= 4, "seed \(seed)")
+            #expect(!plan.issues.contains { if case .proteinShort = $0 { true } else { false } }, "seed \(seed)")
         }
     }
 
