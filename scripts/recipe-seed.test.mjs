@@ -73,6 +73,18 @@ test('elke voorkeur heeft genoeg recepten per maaltijd', () => {
   assert.deepEqual(short, []);
 });
 
+// Een hoog eiwitdoel met weinig kcal vraagt ongeveer 9 g eiwit per 100 kcal van een avondeten (de eigenaar, 2026-11-29:
+// 2080 kcal en 190 g eiwit, alleen het avondeten, zonder vis en noten). Met één recept dat dat haalde, gaf het weekmenu
+// A B A B C en voor elk seed hetzelfde menu.
+test('er zijn genoeg eiwitrijke avondmaaltijden, ook zonder vis en noten', () => {
+  const dense = source.recipes.filter((recipe) => {
+    if (!recipe.mealSlots.includes('dinner') || recipe.tags.some((tag) => ['fish', 'nuts'].includes(tag))) return false;
+    const { kcal, protein } = nutrition(recipe, usda);
+    return (protein / kcal) * 100 >= 9.5;
+  });
+  assert.ok(dense.length >= 7, `${dense.length} van 7: ${dense.map((recipe) => recipe.slug).join(', ')}`);
+});
+
 // Veganistisch laat vlees, vis, zuivel en ei weg; honing heeft geen eigen tag, dus een recept zonder die tags mag geen
 // honing hebben (review van Fable 5.2 op PR #82: de roerbak met tofu telde als veganistisch).
 test('een recept dat veganistisch telt heeft geen honing', () => {
