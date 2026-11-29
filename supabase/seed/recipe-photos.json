@@ -455,11 +455,11 @@
     "author": "Mike65444"
   },
   "turkey-stir-fry": {
-    "file": "Beef and Pea Pod Stir Fry (4423896316).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Beef_and_Pea_Pod_Stir_Fry_(4423896316).jpg",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-    "author": "jeffreyw"
+    "file": "DFC 2428 Sizzling stir-fried chicken with red peppers and onions served alongside a mound of steamed white rice.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:DFC_2428_Sizzling_stir-fried_chicken_with_red_peppers_and_onions_served_alongside_a_mound_of_steamed_white_rice.jpg",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "PattayaPatrol"
   },
   "tandoori-chicken": {
     "file": "TandooriChicken.jpg",
@@ -475,19 +475,12 @@
     "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "author": "Katrin Gilger"
   },
-  "cod-courgette-couscous": {
-    "file": "Cuisine of Spain-Bacalo al horno 001.JPG",
-    "page": "https://commons.wikimedia.org/wiki/File:Cuisine_of_Spain-Bacalo_al_horno_001.JPG",
-    "licence": "CC BY-SA 3.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "author": "Valdavia"
-  },
   "quinoa-chicken-edamame": {
-    "file": "Vegan Quinoa Bowl (44040185371).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Vegan_Quinoa_Bowl_(44040185371).jpg",
+    "file": "\"Pilaf\" of brown rice, quinoa, and vegetables, grilled chicken thigh meat, and sautéed broccoli sprouts 長粒玄米とキヌアのピラフもどき、鶏モモのグリル、芽キャベツのソテー.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%22Pilaf%22_of_brown_rice,_quinoa,_and_vegetables,_grilled_chicken_thigh_meat,_and_saut%C3%A9ed_broccoli_sprouts_%E9%95%B7%E7%B2%92%E7%8E%84%E7%B1%B3%E3%81%A8%E3%82%AD%E3%83%8C%E3%82%A2%E3%81%AE%E3%83%94%E3%83%A9%E3%83%95%E3%82%82%E3%81%A9%E3%81%8D%E3%80%81%E9%B6%8F%E3%83%A2%E3%83%A2%E3%81%AE%E3%82%B0%E3%83%AA%E3%83%AB%E3%80%81%E8%8A%BD%E3%82%AD%E3%83%A3%E3%83%99%E3%83%84%E3%81%AE%E3%82%BD%E3%83%86%E3%83%BC.jpg",
     "licence": "CC BY 2.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-    "author": "Ella Olsson from Stockholm, Sweden"
+    "author": "naotakem"
   },
   "cottage-cheese-pancakes": {
     "file": "Silver Dollar Pancakes with Blueberry (5076901336).jpg",
@@ -495,5 +488,12 @@
     "licence": "CC BY 2.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
     "author": "TheCulinaryGeek from Chicago, USA"
+  },
+  "oven-cod-potatoes": {
+    "file": "Cuisine of Spain-Bacalo al horno 001.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Cuisine_of_Spain-Bacalo_al_horno_001.JPG",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Valdavia"
   }
 }

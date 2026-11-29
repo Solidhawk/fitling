@@ -8583,10 +8583,10 @@
       },
       "servings": 3,
       "cookMinutes": 30,
-      "kcalPerServing": 515.8,
-      "proteinGPerServing": 54.3,
-      "carbsGPerServing": 49.1,
-      "fatGPerServing": 11.5,
+      "kcalPerServing": 552.5,
+      "proteinGPerServing": 55.1,
+      "carbsGPerServing": 56.7,
+      "fatGPerServing": 11.8,
       "keepsWell": true,
       "mealSlots": [
         "dinner"
@@ -8608,7 +8608,7 @@
             "en": "Brown rice",
             "de": "Naturreis"
           },
-          "quantity": 120,
+          "quantity": 150,
           "unit": "g",
           "aisle": "pantry",
           "position": 0
@@ -8933,21 +8933,21 @@
           "Verwarm de oven voor op 200 °C.",
           "Schil de zoete aardappel, snijd hem in blokjes en halveer de spruitjes. Meng ze op een bakplaat met de helft van de olie en rooster ze 25 minuten.",
           "Wrijf de varkenshaas in met het paprikapoeder en bak hem in de rest van de olie in 3 minuten rondom bruin.",
-          "Leg het vlees de laatste 12 minuten op de bakplaat bij de groente, tot het van binnen net gaar is.",
+          "Leg het vlees de laatste 12 tot 15 minuten op de bakplaat bij de groente, tot het van binnen net gaar is.",
           "Laat het 5 minuten rusten, snijd het in plakken en serveer met de groente."
         ],
         "en": [
           "Preheat the oven to 200 °C.",
           "Peel the sweet potato, cut it into cubes and halve the sprouts. Toss them on a baking tray with half the oil and roast for 25 minutes.",
           "Rub the tenderloin with the paprika and brown it all over in the rest of the oil for 3 minutes.",
-          "Put the meat on the tray with the vegetables for the last 12 minutes, until it is just cooked inside.",
+          "Put the meat on the tray with the vegetables for the last 12 to 15 minutes, until it is just cooked inside.",
           "Rest it for 5 minutes, slice it and serve with the vegetables."
         ],
         "de": [
           "Den Backofen auf 200 °C vorheizen.",
           "Die Süßkartoffel schälen und würfeln, den Rosenkohl halbieren. Beides auf einem Blech mit der Hälfte des Öls mischen und 25 Minuten rösten.",
           "Das Schweinefilet mit dem Paprikapulver einreiben und im restlichen Öl 3 Minuten rundherum anbraten.",
-          "Das Fleisch für die letzten 12 Minuten zum Gemüse aufs Blech legen, bis es innen gerade gar ist.",
+          "Das Fleisch für die letzten 12 bis 15 Minuten zum Gemüse aufs Blech legen, bis es innen gerade gar ist.",
           "5 Minuten ruhen lassen, in Scheiben schneiden und mit dem Gemüse servieren."
         ]
       },
@@ -9044,21 +9044,21 @@
           "Snijd de bloemkool in roosjes en kook ze in 12 minuten zacht.",
           "Kook de sperziebonen in 8 minuten beetgaar.",
           "Giet de bloemkool af en pureer hem met de melk en de boter. Breng op smaak met peper en zout.",
-          "Bak de biefstuk in de olie in een hete pan 2 tot 3 minuten per kant, of naar smaak.",
+          "Bak de biefstukken in de olie in een hete pan 2 tot 3 minuten per kant, of naar smaak.",
           "Laat het vlees 3 minuten rusten en serveer met de puree en de bonen."
         ],
         "en": [
           "Cut the cauliflower into florets and boil for 12 minutes until soft.",
           "Boil the green beans for 8 minutes until just tender.",
           "Drain the cauliflower and mash it with the milk and butter. Season with salt and pepper.",
-          "Fry the steak in the oil in a hot pan for 2 to 3 minutes per side, or to taste.",
+          "Fry the steaks in the oil in a hot pan for 2 to 3 minutes per side, or to taste.",
           "Rest the meat for 3 minutes and serve with the mash and the beans."
         ],
         "de": [
           "Den Blumenkohl in Röschen teilen und in 12 Minuten weich kochen.",
           "Die grünen Bohnen in 8 Minuten bissfest kochen.",
           "Den Blumenkohl abgießen und mit Milch und Butter pürieren. Mit Salz und Pfeffer abschmecken.",
-          "Das Steak im Öl in einer heißen Pfanne 2 bis 3 Minuten pro Seite braten, oder nach Geschmack.",
+          "Die Steaks im Öl in einer heißen Pfanne 2 bis 3 Minuten pro Seite braten, oder nach Geschmack.",
           "Das Fleisch 3 Minuten ruhen lassen und mit dem Püree und den Bohnen servieren."
         ]
       },
@@ -9160,7 +9160,7 @@
       "id": "0750b035-11f5-50ee-8a91-8f0b0c9b8ebe",
       "title": {
         "nl": "Roerbak van kalkoen met paprika, champignons en rijst",
-        "en": "Turkey stir-fry with pepper, mushrooms and rice",
+        "en": "Turkey stir-fry with peppers, mushrooms and rice",
         "de": "Putenpfanne mit Paprika, Champignons und Reis"
       },
       "steps": {
@@ -9173,7 +9173,7 @@
         ],
         "en": [
           "Cook the rice as the packet says.",
-          "Cut the turkey into strips, the onion and pepper into slices and the mushrooms into thin slices.",
+          "Cut the turkey into strips, slice the onion and peppers and thinly slice the mushrooms.",
           "Brown the turkey in the oil in a wok for 4 minutes and take it out of the pan.",
           "Stir-fry the onion, pepper and mushrooms for 5 minutes. Add the garlic and grated ginger and fry for 1 minute more.",
           "Return the turkey, stir in the soy sauce and serve with the rice."
@@ -9187,11 +9187,11 @@
         ]
       },
       "servings": 3,
-      "cookMinutes": 25,
-      "kcalPerServing": 446.2,
-      "proteinGPerServing": 47.7,
-      "carbsGPerServing": 44.8,
-      "fatGPerServing": 8.7,
+      "cookMinutes": 30,
+      "kcalPerServing": 482.9,
+      "proteinGPerServing": 48.5,
+      "carbsGPerServing": 52.4,
+      "fatGPerServing": 9.1,
       "keepsWell": true,
       "mealSlots": [
         "dinner"
@@ -9201,9 +9201,9 @@
         "soy"
       ],
       "photoCredit": {
-        "author": "jeffreyw",
-        "licence": "CC BY 2.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Beef_and_Pea_Pod_Stir_Fry_(4423896316).jpg"
+        "author": "PattayaPatrol",
+        "licence": "CC BY-SA 4.0",
+        "page": "https://commons.wikimedia.org/wiki/File:DFC_2428_Sizzling_stir-fried_chicken_with_red_peppers_and_onions_served_alongside_a_mound_of_steamed_white_rice.jpg"
       },
       "ingredients": [
         {
@@ -9213,7 +9213,7 @@
             "en": "Brown rice",
             "de": "Naturreis"
           },
-          "quantity": 120,
+          "quantity": 150,
           "unit": "g",
           "aisle": "pantry",
           "position": 0
@@ -9344,16 +9344,16 @@
           "150 g des Joghurts mit Currypulver, Paprikapulver, Kreuzkümmel, Zitronensaft, gepresstem Knoblauch und geriebenem Ingwer verrühren.",
           "Die Hähnchenbrust in große Stücke schneiden, in der Marinade wenden und mindestens 15 Minuten ziehen lassen.",
           "Den Reis nach Packungsangabe kochen. Den Backofen auf 220 °C vorheizen.",
-          "Das Hähnchen auf ein Blech mit Backpapier legen und 18 bis 20 Minuten rösten, bis es gar ist und braune Ränder hat.",
+          "Das Hähnchen auf ein Blech mit Backpapier legen und 18 bis 20 Minuten backen, bis es gar ist und braune Ränder hat.",
           "Die Gurke reiben, die Flüssigkeit ausdrücken und mit dem restlichen Joghurt und dem gehackten Koriander zu Raita verrühren.",
           "Das Hähnchen mit dem Reis und der Raita servieren."
         ]
       },
       "servings": 3,
       "cookMinutes": 40,
-      "kcalPerServing": 435.2,
-      "proteinGPerServing": 49.9,
-      "carbsGPerServing": 41.2,
+      "kcalPerServing": 471.7,
+      "proteinGPerServing": 50.6,
+      "carbsGPerServing": 49.2,
       "fatGPerServing": 6.9,
       "keepsWell": true,
       "mealSlots": [
@@ -9472,7 +9472,7 @@
             "en": "White rice",
             "de": "Weißer Reis"
           },
-          "quantity": 120,
+          "quantity": 150,
           "unit": "g",
           "aisle": "pantry",
           "position": 8
@@ -9652,48 +9652,47 @@
       ]
     },
     {
-      "id": "338483f6-7969-54f7-9f2c-742ce7d6d1e6",
+      "id": "2e9065b4-3d08-5129-a1f4-3789972c9bb7",
       "title": {
-        "nl": "Kabeljauw met courgette, tomaat en couscous",
-        "en": "Cod with courgette, tomato and couscous",
-        "de": "Kabeljau mit Zucchini, Tomate und Couscous"
+        "nl": "Kabeljauw uit de oven met aardappel en tomaat",
+        "en": "Oven-baked cod with potato and tomato",
+        "de": "Kabeljau aus dem Ofen mit Kartoffeln und Tomaten"
       },
       "steps": {
         "nl": [
-          "Giet de hete bouillon over de couscous, dek af en laat 5 minuten wellen.",
-          "Snijd de courgette in halve plakken en halveer de tomaatjes.",
-          "Bak de courgette in de helft van de olie 5 minuten. Voeg de tomaatjes en de geperste knoflook toe en bak 2 minuten mee.",
-          "Bak de kabeljauw in de rest van de olie in een andere pan 3 tot 4 minuten per kant, tot hij net uit elkaar valt.",
-          "Maak de couscous los met een vork en roer het citroensap en de gescheurde basilicum erdoor. Serveer met de groente en de vis."
+          "Verwarm de oven voor op 200 °C.",
+          "Snijd de aardappelen in dunne plakjes, meng ze in een ovenschaal met de helft van de olie en bak ze 20 minuten.",
+          "Leg de kabeljauw en de gehalveerde tomaatjes op de aardappelen. Besprenkel ze met de rest van de olie, de geperste knoflook en het citroensap.",
+          "Bak 12 tot 15 minuten, tot de vis net uit elkaar valt.",
+          "Strooi de gescheurde basilicum erover en serveer."
         ],
         "en": [
-          "Pour the hot stock over the couscous, cover and leave for 5 minutes.",
-          "Cut the courgette into half-moons and halve the tomatoes.",
-          "Fry the courgette in half the oil for 5 minutes. Add the tomatoes and crushed garlic and fry for 2 minutes more.",
-          "Fry the cod in the rest of the oil in another pan for 3 to 4 minutes per side, until it just flakes.",
-          "Fluff the couscous with a fork and stir in the lemon juice and torn basil. Serve with the vegetables and the fish."
+          "Preheat the oven to 200 °C.",
+          "Thinly slice the potatoes, toss them in an oven dish with half the oil and bake for 20 minutes.",
+          "Lay the cod and the halved tomatoes on the potatoes. Drizzle with the rest of the oil, the crushed garlic and the lemon juice.",
+          "Bake for 12 to 15 minutes, until the fish just flakes.",
+          "Scatter the torn basil over it and serve."
         ],
         "de": [
-          "Die heiße Brühe über den Couscous gießen, abdecken und 5 Minuten quellen lassen.",
-          "Die Zucchini in Halbmonde schneiden und die Tomaten halbieren.",
-          "Die Zucchini in der Hälfte des Öls 5 Minuten braten. Tomaten und gepressten Knoblauch dazugeben und 2 Minuten mitbraten.",
-          "Den Kabeljau im restlichen Öl in einer zweiten Pfanne 3 bis 4 Minuten pro Seite braten, bis er gerade zerfällt.",
-          "Den Couscous mit einer Gabel auflockern und Zitronensaft und gezupftes Basilikum unterrühren. Mit dem Gemüse und dem Fisch servieren."
+          "Den Backofen auf 200 °C vorheizen.",
+          "Die Kartoffeln in dünne Scheiben schneiden, in einer Auflaufform mit der Hälfte des Öls mischen und 20 Minuten backen.",
+          "Den Kabeljau und die halbierten Tomaten auf die Kartoffeln legen. Mit dem restlichen Öl, dem gepressten Knoblauch und dem Zitronensaft beträufeln.",
+          "12 bis 15 Minuten backen, bis der Fisch gerade zerfällt.",
+          "Das gezupfte Basilikum darüberstreuen und servieren."
         ]
       },
       "servings": 2,
-      "cookMinutes": 25,
-      "kcalPerServing": 466.2,
-      "proteinGPerServing": 45.4,
-      "carbsGPerServing": 50.1,
-      "fatGPerServing": 9,
+      "cookMinutes": 40,
+      "kcalPerServing": 441.5,
+      "proteinGPerServing": 42.1,
+      "carbsGPerServing": 49.7,
+      "fatGPerServing": 8.4,
       "keepsWell": false,
       "mealSlots": [
         "dinner"
       ],
       "tags": [
-        "fish",
-        "gluten"
+        "fish"
       ],
       "photoCredit": {
         "author": "Valdavia",
@@ -9702,43 +9701,43 @@
       },
       "ingredients": [
         {
-          "id": "4e89ba58-3178-50e9-9f19-a2edbf2abd9a",
+          "id": "5b01e5c7-45af-5c2e-9171-01d2f59b1629",
           "name": {
-            "nl": "Couscous",
-            "en": "Couscous",
-            "de": "Couscous"
+            "nl": "Aardappelen",
+            "en": "Potatoes",
+            "de": "Kartoffeln"
           },
-          "quantity": 100,
+          "quantity": 500,
           "unit": "g",
-          "aisle": "pantry",
+          "aisle": "produce",
           "position": 0
         },
         {
-          "id": "6424ef05-d01b-5465-83fa-68698961b472",
+          "id": "3531fe0d-6791-5873-822e-880aa2e8fbda",
           "name": {
-            "nl": "Groentebouillon",
-            "en": "Vegetable stock",
-            "de": "Gemüsebrühe"
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
           },
-          "quantity": 150,
-          "unit": "ml",
+          "quantity": 1,
+          "unit": "tbsp",
           "aisle": "pantry",
           "position": 1
         },
         {
-          "id": "f3c4efe1-1ad2-56d4-bb37-1e56ccfa5218",
+          "id": "7c7d8d8d-e74b-5270-b3ed-f71288b0963b",
           "name": {
-            "nl": "Courgette",
-            "en": "Courgette",
-            "de": "Zucchini"
+            "nl": "Kabeljauwfilet",
+            "en": "Cod fillet",
+            "de": "Kabeljaufilet"
           },
-          "quantity": 300,
+          "quantity": 400,
           "unit": "g",
-          "aisle": "produce",
+          "aisle": "meat_fish",
           "position": 2
         },
         {
-          "id": "6af70927-ae4d-5130-934f-e31ac4360d78",
+          "id": "cd2bcd5a-be80-513e-bad9-62cabef29d95",
           "name": {
             "nl": "Cherrytomaten",
             "en": "Cherry tomatoes",
@@ -9750,19 +9749,7 @@
           "position": 3
         },
         {
-          "id": "60e67c7c-86b3-564e-b415-6a5c89df3bf3",
-          "name": {
-            "nl": "Olijfolie",
-            "en": "Olive oil",
-            "de": "Olivenöl"
-          },
-          "quantity": 1,
-          "unit": "tbsp",
-          "aisle": "pantry",
-          "position": 4
-        },
-        {
-          "id": "5fd8d441-ca77-56ae-a2c2-6f426d1953d4",
+          "id": "00a6cf04-cee4-55ce-9756-c39c6f0d5dba",
           "name": {
             "nl": "Knoflook",
             "en": "Garlic",
@@ -9771,22 +9758,10 @@
           "quantity": 1,
           "unit": "piece",
           "aisle": "produce",
-          "position": 5
+          "position": 4
         },
         {
-          "id": "f112fd8c-3b32-5cbb-94f9-3cb2cfc7eee0",
-          "name": {
-            "nl": "Kabeljauwfilet",
-            "en": "Cod fillet",
-            "de": "Kabeljaufilet"
-          },
-          "quantity": 400,
-          "unit": "g",
-          "aisle": "meat_fish",
-          "position": 6
-        },
-        {
-          "id": "5b105b91-f71b-5473-9293-17ebff762a58",
+          "id": "d91f0fa5-d517-5dbe-a569-c6b3d96e2715",
           "name": {
             "nl": "Citroensap",
             "en": "Lemon juice",
@@ -9795,10 +9770,10 @@
           "quantity": 1,
           "unit": "tbsp",
           "aisle": "produce",
-          "position": 7
+          "position": 5
         },
         {
-          "id": "4e9d541b-2444-5fdb-be2e-feb62abf5517",
+          "id": "0032902d-8bb3-5257-8de3-d479d4bc8851",
           "name": {
             "nl": "Verse basilicum",
             "en": "Fresh basil",
@@ -9807,7 +9782,7 @@
           "quantity": 10,
           "unit": "g",
           "aisle": "produce",
-          "position": 8
+          "position": 6
         }
       ]
     },
@@ -9854,9 +9829,9 @@
         "soy"
       ],
       "photoCredit": {
-        "author": "Ella Olsson from Stockholm, Sweden",
+        "author": "naotakem",
         "licence": "CC BY 2.0",
-        "page": "https://commons.wikimedia.org/wiki/File:Vegan_Quinoa_Bowl_(44040185371).jpg"
+        "page": "https://commons.wikimedia.org/wiki/File:%22Pilaf%22_of_brown_rice,_quinoa,_and_vegetables,_grilled_chicken_thigh_meat,_and_saut%C3%A9ed_broccoli_sprouts_%E9%95%B7%E7%B2%92%E7%8E%84%E7%B1%B3%E3%81%A8%E3%82%AD%E3%83%8C%E3%82%A2%E3%81%AE%E3%83%94%E3%83%A9%E3%83%95%E3%82%82%E3%81%A9%E3%81%8D%E3%80%81%E9%B6%8F%E3%83%A2%E3%83%A2%E3%81%AE%E3%82%B0%E3%83%AA%E3%83%AB%E3%80%81%E8%8A%BD%E3%82%AD%E3%83%A3%E3%83%99%E3%83%84%E3%81%AE%E3%82%BD%E3%83%86%E3%83%BC.jpg"
       },
       "ingredients": [
         {
@@ -10029,7 +10004,7 @@
         {
           "id": "18bac0f2-a0a8-518b-af3f-0fae9886c8d0",
           "name": {
-            "nl": "Vloeibaar eiwit",
+            "nl": "Kippeneiwit (vloeibaar)",
             "en": "Liquid egg white",
             "de": "Flüssiges Eiklar"
           },
