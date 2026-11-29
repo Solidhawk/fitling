@@ -7,18 +7,20 @@ export function PickerRow<Value extends string>({
   value,
   options,
   onChange,
+  testID,
 }: {
   label: string;
   value: Value;
   options: [Value, string][];
   onChange: (value: Value) => void;
+  testID?: string;
 }) {
   return (
     <ListRow>
       <label className="labeled picker-row">
         <span>{label}</span>
         <span className="picker-value">
-          <select className="picker" value={value} onChange={(event) => onChange(event.target.value as Value)}>
+          <select className="picker" data-testid={testID} value={value} onChange={(event) => onChange(event.target.value as Value)}>
             {options.map(([option, title]) => (
               <option key={option} value={option}>
                 {title}

@@ -281,6 +281,7 @@ export function Menu({ userID }: { userID: string }) {
       {screen}
       {generating && core && loaded && plan && (
         <MenuGenerator
+          core={core}
           initial={rememberedMenuOptions()}
           targets={(goal) => targets(core, goal)}
           preferences={loaded.rows.settings}
@@ -289,8 +290,8 @@ export function Menu({ userID }: { userID: string }) {
           onCancel={() => setGenerating(false)}
         />
       )}
-      {editingPreferences && loaded && (
-        <MenuPreferencesSheet preferences={loaded.rows.settings} onChange={changePreferences} onDone={() => setEditingPreferences(false)} />
+      {editingPreferences && core && loaded && (
+        <MenuPreferencesSheet core={core} preferences={loaded.rows.settings} onChange={changePreferences} onDone={() => setEditingPreferences(false)} />
       )}
       {swapping && core && input && (
         <RecipePicker

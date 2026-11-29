@@ -232,3 +232,41 @@ struct IngredientQuantityAnswer: Encodable {
 func storedIngredientQuantity(_ request: IngredientQuantityRequest) -> IngredientQuantityAnswer {
     IngredientQuantityAnswer(quantity: MenuBook.storedIngredientQuantity(request.quantity))
 }
+
+struct MenuDietRequest: Decodable {
+    let excludedTags: [String]
+    /// The diet the user picks; without one, the diet the tags amount to.
+    let choose: String?
+}
+
+struct MenuDietAnswer: Encodable {
+    let diet: String
+    let excludedTags: [String]
+    /// The tags the preferences offer to leave out, in their order.
+    let excludableTags: [String]
+}
+
+/// The diet of the menu preferences and the tags left out, after the user picked one when there is a pick (MenuDiet).
+func menuDiet(_ request: MenuDietRequest) throws -> MenuDietAnswer {
+    var diet = MenuDiet(excluding: request.excludedTags)
+    if let choose = request.choose {
+        guard let picked = MenuDiet(rawValue: choose) else { throw CallError(description: "unknown diet \(choose)") }
+        diet = picked
+    }
+    return MenuDietAnswer(diet: diet.rawValue, excludedTags: diet.choose(from: request.excludedTags), excludableTags: MenuDiet.excludableTags)
+}
+
+struct MenuTagRequest: Decodable {
+    let excludedTags: [String]
+    let tag: String
+    let excluded: Bool
+}
+
+struct MenuTagAnswer: Encodable {
+    let excludedTags: [String]
+}
+
+/// The tags left out after one toggle in the preferences (MenuDiet.setting).
+func menuTag(_ request: MenuTagRequest) -> MenuTagAnswer {
+    MenuTagAnswer(excludedTags: MenuDiet.setting(request.tag, excluded: request.excluded, in: request.excludedTags))
+}

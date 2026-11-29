@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test, vi } from "vitest";
-import { type DailyPlanInput, loadCore } from "./fitlingCore";
+import { type DailyPlanInput, loadCore, type MenuDiet } from "./fitlingCore";
 
 // Built by CI from web/core (swift build --swift-sdk wasm32-unknown-wasi).
 const file = await readFile(new URL("../../public/fitling-core.wasm", import.meta.url));
@@ -432,6 +432,23 @@ test("the usual products of a meal from the same FoodLog as the iPhone", async (
   expect(core.usualProducts({ logged: logged(["2026-11-01", "2026-11-02", "2026-11-03"]) })).toEqual({ ids: [oats.toLowerCase()], limit: 5 });
   expect(core.usualProducts({ logged: logged(["2026-11-01", "2026-11-02", "2026-11-02"]) })).toEqual({ ids: [], limit: 5 });
   expect(() => core.usualProducts({ logged: logged(["1 november"]) })).toThrow();
+});
+
+// One tap for vegetarian or vegan in the menu preferences (MenuDiet, review of the week menu by Fable 5.2).
+test("the diet of the menu preferences from the same MenuDiet as the iPhone", async () => {
+  const core = await loadCore(wasm);
+  const excludableTags = ["meat", "fish", "dairy", "egg", "gluten", "nuts", "soy", "sesame"];
+  expect(core.menuDiet({ excludedTags: ["fish", "meat", "gluten"] })).toEqual({ diet: "vegetarian", excludedTags: ["meat", "fish", "gluten"], excludableTags });
+  expect(core.menuDiet({ excludedTags: ["dairy"], choose: "vegan" })).toEqual({ diet: "vegan", excludedTags: ["meat", "fish", "dairy", "egg"], excludableTags });
+  expect(core.menuDiet({ excludedTags: ["meat", "fish", "dairy", "egg", "soy"], choose: "everything" })).toEqual({
+    diet: "everything",
+    excludedTags: ["soy"],
+    excludableTags,
+  });
+  // One toggle keeps the order and a tag this version does not know.
+  expect(core.menuTag({ excludedTags: ["alcohol", "sesame"], tag: "fish", excluded: true })).toEqual({ excludedTags: ["fish", "sesame", "alcohol"] });
+  expect(core.menuTag({ excludedTags: ["fish"], tag: "fish", excluded: false })).toEqual({ excludedTags: [] });
+  expect(() => core.menuDiet({ excludedTags: [], choose: "keto" as MenuDiet })).toThrow();
 });
 
 test("the shopping list from the same ShoppingBook as the iPhone (web phase 6)", async () => {
