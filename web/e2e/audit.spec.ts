@@ -74,6 +74,19 @@ for (const mode of modes) {
         await expect(page.locator('[data-screen="install"]')).toBeVisible();
         await check(page, mode, "00-beginscherm", info.project.name);
       });
+
+      test.describe("inside another app", () => {
+        test.use({
+          userAgent:
+            "Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 389.0.0.29.87 (iPhone15,2; iOS 18_5; nl_NL; nl; scale=3.00; 1179x2556; 754227411)",
+        });
+
+        test("the way to Safari", async ({ page }, info) => {
+          await page.goto("./");
+          await expect(page.locator('[data-screen="install"]')).toBeVisible();
+          await check(page, mode, "00-naar-safari", info.project.name);
+        });
+      });
     });
 
     test("onboarding", async ({ page }, info) => {

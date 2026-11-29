@@ -51,5 +51,14 @@ test("a reset link from the email still sets the new password in the browser", a
   await sheet.getByLabel(nl("auth.reset.field")).fill("een-nieuw-lang-wachtwoord-2");
   await sheet.getByRole("button", { name: nl("auth.reset.submit") }).click();
   await expect(sheet).toHaveCount(0);
-  await expect(page.locator('[data-screen="install"]')).toBeVisible();
+  // The browser is signed out again (the app does nothing behind this screen), and says what to do now.
+  const screen = page.locator('[data-screen="install"]');
+  await expect(screen.getByText(nl("install.passwordChanged"))).toBeVisible();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("fitling-session"))).toBeNull();
+});
+
+// An old or used link comes back with an error instead of a session: said on this screen, not silently dropped.
+test("an expired link from the email says so", async ({ page }) => {
+  await page.goto("./#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired");
+  await expect(page.locator('[data-screen="install"]').getByText(nl("install.linkFailed"))).toBeVisible();
 });
