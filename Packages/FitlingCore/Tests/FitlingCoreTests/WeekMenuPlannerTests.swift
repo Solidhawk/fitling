@@ -204,6 +204,19 @@ import Testing
         #expect(today.issues.contains(where: Self.isOverBudget))
     }
 
+    /// With meal prep a cooked dinner and its leftover change together, and the swap does not put them right after the
+    /// same dinner of yesterday, from before the plan (review of Fable 5.2 on PR #87).
+    @Test func aCheaperSwapKeepsALeftoverAwayFromYesterday() {
+        let dinners = [(501, 100), (502, 300), (503, 600)].map { Self.recipe($0.0, .dinner, kcal: 1100, protein: 65, minutes: 20, cents: $0.1) }
+        var asked = request(slots: [.dinner], budgetCents: 1000, mealPrep: true)
+        asked.days = Array(week.prefix(2))
+        asked.recentMeals = [PlannedMeal(day: week[0].adding(-1), slot: .dinner, recipeID: Self.id(501), servings: 2)]
+        let plan = WeekMenuPlanner.plan(asked, recipes: dinners)
+        #expect(plan.meals.map(\.recipeID) == [Self.id(502), Self.id(502)])
+        #expect(plan.meals.map(\.isLeftover) == [false, true])
+        #expect(plan.issues.contains(where: Self.isOverBudget))
+    }
+
     @Test func reportsASlotWithoutRecipesOnceAndPlansTheRest() {
         let plan = WeekMenuPlanner.plan(request(), recipes: Self.lunches + Self.dinners)
         #expect(plan.issues.filter { $0 == .noRecipes(slot: .breakfast) }.count == 1)
