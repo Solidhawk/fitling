@@ -189,7 +189,7 @@ import Testing
     /// nor bring back yesterday's from before the plan (review of Fable 5.2 on PR #83). Then the menu stays over budget
     /// and says so.
     @Test func aCheaperSwapKeepsTheVariety() {
-        let dinners = [(501, 100), (502, 300), (503, 600)].map { Self.recipe($0.0, .dinner, kcal: 1100, protein: 65, minutes: 20, cents: $0.1) }
+        let dinners = [(501, 100), (502, 300), (503, 600)].map { Self.recipe($0.0, .dinner, kcal: 430, protein: 65, minutes: 20, cents: $0.1) }
         var twoDays = request(slots: [.dinner], budgetCents: 700)
         twoDays.days = Array(week.prefix(2))
         let plan = WeekMenuPlanner.plan(twoDays, recipes: dinners)
@@ -207,7 +207,7 @@ import Testing
     /// With meal prep a cooked dinner and its leftover change together, and the swap does not put them right after the
     /// same dinner of yesterday, from before the plan (review of Fable 5.2 on PR #87).
     @Test func aCheaperSwapKeepsALeftoverAwayFromYesterday() {
-        let dinners = [(501, 100), (502, 300), (503, 600)].map { Self.recipe($0.0, .dinner, kcal: 1100, protein: 65, minutes: 20, cents: $0.1) }
+        let dinners = [(501, 100), (502, 300), (503, 600)].map { Self.recipe($0.0, .dinner, kcal: 430, protein: 65, minutes: 20, cents: $0.1) }
         var asked = request(slots: [.dinner], budgetCents: 1000, mealPrep: true)
         asked.days = Array(week.prefix(2))
         asked.recentMeals = [PlannedMeal(day: week[0].adding(-1), slot: .dinner, recipeID: Self.id(501), servings: 2)]
@@ -215,6 +215,37 @@ import Testing
         #expect(plan.meals.map(\.recipeID) == [Self.id(502), Self.id(502)])
         #expect(plan.meals.map(\.isLeftover) == [false, true])
         #expect(plan.issues.contains(where: Self.isOverBudget))
+    }
+
+    /// A menu of only some meals plans their part of the day: the rest the user eats outside the menu. A snack not
+    /// planned is not eaten, so its share goes to the meals.
+    @Test func theShareOfTheDayIsThatOfThePlannedMeals() {
+        let mainMeals = 0.25 + 0.30 + 0.35
+        #expect(WeekMenuPlanner.dayShare(of: [.breakfast, .lunch, .dinner]) == 1)
+        #expect(WeekMenuPlanner.dayShare(of: Set(MealSlot.allCases)) == 1)
+        #expect(abs(WeekMenuPlanner.dayShare(of: [.dinner]) - 0.35 / mainMeals) < 1e-9)
+        #expect(abs(WeekMenuPlanner.dayShare(of: [.lunch, .dinner]) - 0.65 / mainMeals) < 1e-9)
+        #expect(abs(WeekMenuPlanner.dayShare(of: [.dinner, .snack]) - 0.45) < 1e-9)
+        #expect(abs(WeekMenuPlanner.dayShare(of: [.snack]) - 0.10) < 1e-9)
+        #expect(WeekMenuPlanner.dayShare(of: []) == 0)
+    }
+
+    /// Only dinner on the menu: each dinner is aimed at its share of the day, not at the whole day. Before, every dinner
+    /// came at the most servings and each day said it missed its target and its protein (the user's menu, 2026-11-29).
+    @Test func aMenuOfDinnersOnlyPlansTheShareOfTheDay() {
+        let dinners = (601...604).map { Self.recipe($0, .dinner, kcal: 600, protein: 40, minutes: 20, cents: 300) }
+        var asked = request(slots: [.dinner])
+        asked.kcalTarget = 2700
+        asked.proteinTargetG = 150
+        let plan = WeekMenuPlanner.plan(asked, recipes: dinners)
+        let share = WeekMenuPlanner.dayShare(of: [.dinner])
+        #expect(plan.meals.count == 7)
+        #expect(plan.issues.isEmpty)
+        for day in week {
+            let kcal = plan.meals.filter { $0.day == day }.reduce(0) { $0 + $1.servings * 600 }
+            #expect(abs(kcal - 2700 * share) <= 2700 * share * WeekMenuPlanner.kcalTolerance, "\(day.isoString): \(kcal) kcal")
+            #expect(plan.meals.filter { $0.day == day }.allSatisfy { $0.servings < WeekMenuPlanner.servingRange.upperBound })
+        }
     }
 
     @Test func reportsASlotWithoutRecipesOnceAndPlansTheRest() {
