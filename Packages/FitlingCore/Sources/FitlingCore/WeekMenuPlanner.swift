@@ -9,6 +9,9 @@ import Foundation
 public enum WeekMenuPlanner {
     /// A day counts as solved inside this share around the kcal target.
     public static let kcalTolerance = 0.05
+    /// More protein makes a meal at most this much bigger than its share of the day, also when 5 % of the whole day is
+    /// more: a snack-only menu of 200 kcal grew to 300 (review of Fable 5.2 on the branch menu-eiwitwissel).
+    static let proteinGrowth = 0.15
     public static let servingStep = 0.25
     public static let servingRange: ClosedRange<Double> = 0.5...2.0
     /// A recipe appears on at most this many days in one plan.
@@ -198,7 +201,7 @@ private struct Planner {
     }
 
     private func pick(for day: Day, slot: MealSlot, taken: [PlannedMeal], pinned: [PlannedMeal]) -> PlannerRecipe? {
-        let available = (candidates[slot] ?? []).filter { recipe in !taken.contains { $0.recipeID == recipe.id } }
+        let available = fitting(candidates[slot] ?? [], slot: slot).filter { recipe in !taken.contains { $0.recipeID == recipe.id } }
         let fresh = available.filter { (uses[$0.id] ?? 0) < WeekMenuPlanner.maxUsesPerRecipe }
         // With too few recipes a repeat is better than an empty plate; the penalty per use lets the meals take turns, and
         // the one of yesterday still waits (review of Fable 5.2 on PR #81).
@@ -209,6 +212,15 @@ private struct Planner {
         // Any recipe about as good as the best one may come; the seed chooses among them.
         let near = scored.filter { $0.score <= best + WeekMenuPlanner.nearScore }.map(\.recipe)
         return near.min { jitter(day: day, slot: slot, recipe: $0.id) < jitter(day: day, slot: slot, recipe: $1.id) }
+    }
+
+    /// With one meal on the menu, nothing else on the day makes up for a recipe that cannot land within the margin in
+    /// quarter servings between a half and two: while any recipe can, only those come. At 2800 kcal a dinner of 450 kcal
+    /// came at 900 against a share of 1089 (review of Fable 5.2 on the branch menu-eiwitwissel).
+    private func fitting(_ recipes: [PlannerRecipe], slot: MealSlot) -> [PlannerRecipe] {
+        guard slots.count == 1 else { return recipes }
+        let fits = recipes.filter { abs(fittedServings($0, slot: slot) * $0.kcalPerServing - kcalTarget) <= kcalMargin }
+        return fits.isEmpty ? recipes : fits
     }
 
     /// With meal prep, this dinner is eaten again tomorrow as a leftover, unless tomorrow's dinner is fixed.
@@ -296,7 +308,7 @@ private struct Planner {
     /// First a larger portion of what is already planned, then a swap for a recipe with more protein.
     private mutating func raiseProtein(_ dayMeals: inout [PlannedMeal], pinned: [PlannedMeal]) {
         let target = proteinTarget
-        let ceiling = kcalTarget + kcalMargin
+        let ceiling = kcalTarget + min(kcalMargin, kcalTarget * WeekMenuPlanner.proteinGrowth)
 
         var moved = true
         while moved, protein(dayMeals) < target {
