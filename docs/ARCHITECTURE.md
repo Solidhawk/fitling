@@ -128,7 +128,7 @@ Een sessie die vanzelf afloopt (bijvoorbeeld een refresh-token dat na lang offli
 
 De methodes van supabase-swift 2.55.7 die hier genoemd worden, zijn bij de eerdere bouw van fase 1 in de broncode van die versie nagekeken; de werkende code staat als naslag op branch `fase-1`.
 
-**De check "e-mail niet bekend" uit PROMPT.md wordt niet gebouwd** (beslissing van de gebruiker, D-03). Er is dus ook geen Edge Function met rate limiting voor het resetten: Supabase Auth begrenst het versturen van mails zelf. De rate limiting uit PROMPT.md is wel gebouwd waar hij geld of een externe bron beschermt: `lookup-product` en `submit-product` tellen per gebruiker per uur in `private.rate_limits`.
+**De check "e-mail niet bekend" uit PROMPT.md wordt niet gebouwd** (beslissing van de gebruiker, D-03). Er is dus ook geen Edge Function met rate limiting voor het resetten: Supabase Auth begrenst het versturen van mails zelf. De rate limiting uit PROMPT.md is wel gebouwd waar hij geld of een externe bron beschermt: `lookup-product`, `search-open-food-facts` en `submit-product` tellen per gebruiker per uur in `private.rate_limits`.
 
 ## 5. Barcode-pipeline
 
@@ -151,6 +151,27 @@ scan → Barcode.normalized → 1. lokaal (SwiftData)
 4. **Offline en onbekend.** De app zegt dat het product nog niet bekend is en biedt aan het nu als eigen product in te voeren (privé) of de scan te bewaren voor later.
 
 Onverpakte producten (groente, vlees, brood) komen uit NEVO als gedeelde rijen met `source = 'nevo'`, zonder barcode, één keer geïmporteerd door een script (fase 2).
+
+### 5.0 Zoeken op naam
+
+Zoeken op naam vindt eerst wat het toestel heeft en de gedeelde rijen (`search_products`). Merkproducten komen daar pas in als iemand ze opzoekt. Daarom vraagt het zoekscherm tegelijk Open Food Facts, via de Edge Function `search-open-food-facts`:
+
+- **Alleen voor ingelogde gebruikers:** 120 zoekopdrachten per gebruiker per uur, één per pauze in het typen. Eén letter blijft op het toestel, net als bij de gedeelde rijen.
+- **De bron is Search-a-licious** (`https://search.openfoodfacts.org/search`):
+  - Open Food Facts verwijst zoeken tijdens het typen daarheen. De oude zoekfunctie (`/cgi/search.pl`) staat tien zoekopdrachten per minuut toe en blokkeert zoeken tijdens het typen.
+  - Elk getypt woord gaat mee in kleine letters, met de tekens van de zoektaal ontsnapt.
+  - De accenten blijven staan, want de index vouwt ze niet: "crème" en "creme" vinden andere producten.
+- **Filters:**
+  - Alleen producten waarvan de voedingswaarden zijn ingevuld (`states_tags:"en:nutrition-facts-completed"`).
+  - Eerst in het land van de regio van de gebruiker (`countries:"en:netherlands"`). Vindt dat niets, dan zoekt de functie één keer zonder land.
+- **Het antwoord:**
+  - Per product de barcode (zoals `Barcode.normalized` hem maakt), de namen in de talen van de app, het eerste merk en een kleine foto. Hooguit twintig producten.
+  - Producten zonder geldige barcode of zonder naam vallen weg.
+  - De voedingswaarden staan voor de meeste producten niet in de index.
+- **Kiezen:** tikken op een product zoekt de barcode op zoals een scan (stap 1 en 2 hierboven). Zo komt het product in de gedeelde cache, en daarna vindt iedereen het ook gewoon in `search_products`.
+- **Wat de lijst laat zien:**
+  - Een product met een barcode die de lijst al toont, staat er niet nog eens bij.
+  - Geeft Open Food Facts geen antwoord, dan blijven de andere resultaten staan, met één regel waarom er niet meer zijn.
 
 ### 5.1 Normaliseren
 

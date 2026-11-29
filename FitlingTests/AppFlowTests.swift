@@ -63,7 +63,7 @@ struct FlowFixture {
 
     func root(_ state: AuthState) -> (RootViewModel, FakeAuthProvider) {
         let auth = FakeAuthProvider(state: state)
-        let food = FoodServices(source: FakeProductSource(), search: FakeProductSearch(), sharing: FakeProductSharing())
+        let food = FoodServices(source: FakeProductSource(), search: FakeProductSearch(), openFoodFacts: FakeOpenFoodFactsSearch(), sharing: FakeProductSharing())
         return (RootViewModel(
             auth: auth, sync: sync, food: food, reminders: reminders, health: health,
             shopping: ShoppingServices(sharing: FakeListSharing(userID: userID), offers: FakeOfferSource())

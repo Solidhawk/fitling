@@ -85,11 +85,11 @@ function searchName(names: string[], brand: string | null): string {
 
 const volume = /(^|[\d\s])(ml|cl|dl|l)\s*\)?$/i;
 
-/** A product from the Open Food Facts API as a row for the shared cache, or null without any name. */
-export function normalizeOffProduct(product: unknown, gtin: string, fetchedAt: Date): ProductRow | null {
-  const p = (product ?? {}) as Record<string, unknown>;
-  const nutriments = (p.nutriments ?? {}) as Record<string, unknown>;
-
+/**
+ * The names of an Open Food Facts product in the app's languages; without any, the main name under the product's own
+ * language. Empty when the product has no name at all. The search uses it too (search-open-food-facts).
+ */
+export function productNames(p: Record<string, unknown>): Record<string, string> {
   const name: Record<string, string> = {};
   for (const language of appLanguages) {
     const value = text(p[`product_name_${language}`]);
@@ -100,6 +100,15 @@ export function normalizeOffProduct(product: unknown, gtin: string, fetchedAt: D
     const language = text(p.lc) ?? 'en';
     if (fallback) name[language] = fallback;
   }
+  return name;
+}
+
+/** A product from the Open Food Facts API as a row for the shared cache, or null without any name. */
+export function normalizeOffProduct(product: unknown, gtin: string, fetchedAt: Date): ProductRow | null {
+  const p = (product ?? {}) as Record<string, unknown>;
+  const nutriments = (p.nutriments ?? {}) as Record<string, unknown>;
+
+  const name = productNames(p);
   if (Object.keys(name).length === 0) return null;
 
   const brand = text(p.brands);

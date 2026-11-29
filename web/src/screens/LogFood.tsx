@@ -4,6 +4,7 @@ import type { FitlingCore, IsoDay, MenuRecipe, RecipeSummary } from "../core/fit
 import { favoriteProducts, type FoodEntry, logAgain, type Meal, mealAgain, recentProducts, usualProducts } from "../data/diary";
 import { lookUp } from "../data/lookup";
 import { loadMenu } from "../data/menu";
+import { type OpenFoodFactsHit, searchOpenFoodFacts } from "../data/openFoodFacts";
 import { onlineSearchMinimum, type Product, productName, searchProducts } from "../data/products";
 import { supabase } from "../data/supabase";
 import { useHistoryStack } from "../historyStack";
@@ -49,6 +50,12 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
   const [listsRead, setListsRead] = useState(false);
   const [results, setResults] = useState<{ own: Product[]; online: Product[] }>({ own: [], online: [] });
   const [searching, setSearching] = useState(false);
+  // What Open Food Facts finds by name (LogFoodViewModel.openFoodFactsResults): it comes in on its own, as it takes
+  // longer than Fitling's own products.
+  const [openFoodFacts, setOpenFoodFacts] = useState<{ hits: OpenFoodFactsHit[]; failed?: true }>({ hits: [] });
+  const [searchingOpenFoodFacts, setSearchingOpenFoodFacts] = useState(false);
+  // The hit being looked up, which shows a spinner until its portion opens.
+  const [lookingUpGtin, setLookingUpGtin] = useState<string>();
   const [scanning, setScanning] = useState(false);
   const [scanAlert, setScanAlert] = useState<ScanAlert>();
   const [failed, setFailed] = useState<string>();
@@ -156,10 +163,27 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
   useEffect(() => {
     if (query.trim() === "") {
       setResults({ own: [], online: [] });
+      setOpenFoodFacts({ hits: [] });
+      // An answer still on its way no longer counts, so it does not end the spinner either (review of Fable 5.2 on
+      // PR #91).
+      setSearchingOpenFoodFacts(false);
       return;
     }
     let current = true;
     const timer = setTimeout(() => {
+      // One letter stays in this browser, for Open Food Facts too (UNFORGET A2).
+      if (core.searchKey({ text: query }).key.length >= onlineSearchMinimum) {
+        setSearchingOpenFoodFacts(true);
+        searchOpenFoodFacts(supabase, query)
+          .then(
+            (found) => current && setOpenFoodFacts(found),
+            () => current && setOpenFoodFacts({ hits: [], failed: true }),
+          )
+          .finally(() => current && setSearchingOpenFoodFacts(false));
+      } else {
+        setOpenFoodFacts({ hits: [] });
+        setSearchingOpenFoodFacts(false);
+      }
       setSearching(true);
       searchProducts(supabase, core, query, [...favorites, ...recent])
         .then(
@@ -201,6 +225,21 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
       setIsLookingUp(false);
     }
   }
+
+  /** A hit of Open Food Facts is looked up as a scanned barcode: the portion opens once Fitling has the product. */
+  async function chooseHit(hit: OpenFoodFactsHit) {
+    if (lookingUp.current) return;
+    setLookingUpGtin(hit.gtin);
+    try {
+      await handleScan(hit.gtin);
+    } finally {
+      setLookingUpGtin(undefined);
+    }
+  }
+
+  // A product the list already shows (the same barcode) is not shown again under Open Food Facts.
+  const shownGtins = new Set([...results.own, ...results.online].flatMap((product) => (product.gtin ? [product.gtin] : [])));
+  const openFoodFactsHits = openFoodFacts.hits.filter((hit) => !shownGtins.has(hit.gtin));
 
   const title = t(`meal.${meal}`);
   const productSection = (key: string, products: Product[]) =>
@@ -343,13 +382,28 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
               <>
                 {productSection("log.results.device", results.own)}
                 {productSection("log.results.online", results.online)}
-                {searching ? (
+                {openFoodFactsHits.length > 0 && (
+                  <ListSection header={t("log.results.openFoodFacts")}>
+                    {openFoodFactsHits.map((hit) => (
+                      <ProductRow
+                        key={hit.gtin}
+                        name={core.localizedText({ values: hit.name, languages: [...navigator.languages] }).text}
+                        brand={hit.brand}
+                        imageURL={hit.imageURL}
+                        busy={lookingUpGtin === hit.gtin}
+                        onClick={() => void chooseHit(hit)}
+                      />
+                    ))}
+                  </ListSection>
+                )}
+                {searching || searchingOpenFoodFacts ? (
                   <div className="loading search-loading">
                     <span className="spinner" role="progressbar" aria-label={t("common.loading")} />
                   </div>
                 ) : (
                   results.own.length === 0 &&
                   results.online.length === 0 &&
+                  openFoodFactsHits.length === 0 &&
                   // One letter only searches what this browser and the user's own products hold: say to type on,
                   // not "nothing found" (UNFORGET A2).
                   (core.searchKey({ text: query }).key.length < onlineSearchMinimum ? (
@@ -360,6 +414,7 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
                     </ListSection>
                   ))
                 )}
+                {openFoodFacts.failed && !searchingOpenFoodFacts && <ListSection footer={t("log.results.openFoodFacts.failed")} />}
               </>
             )}
           </List>

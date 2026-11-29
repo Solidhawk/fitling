@@ -116,7 +116,8 @@ struct DayView: View {
                         meal: choice.meal, day: viewModel.day,
                         diary: FoodDiary(context: sync.context, userID: viewModel.userID),
                         lookup: ProductLookup(context: sync.context, source: food.source),
-                        search: food.search
+                        search: food.search,
+                        openFoodFacts: food.openFoodFacts
                     ),
                     sharing: food.sharing,
                     onLogged: {

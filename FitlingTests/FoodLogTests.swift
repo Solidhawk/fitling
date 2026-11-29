@@ -13,6 +13,7 @@ struct FoodFixture {
     let now = Date(timeIntervalSince1970: 1_795_000_000)
     let source = FakeProductSource()
     let search = FakeProductSearch()
+    let openFoodFacts = FakeOpenFoodFactsSearch()
     let sharing = FakeProductSharing()
     var context: ModelContext { container.mainContext }
     var today: Day { Day(now, timeZone: .gmt) }
@@ -30,7 +31,7 @@ struct FoodFixture {
     }
 
     func logViewModel(meal: MealSlot = .lunch) -> LogFoodViewModel {
-        LogFoodViewModel(meal: meal, day: today, diary: diary, lookup: lookup(), search: search)
+        LogFoodViewModel(meal: meal, day: today, diary: diary, lookup: lookup(), search: search, openFoodFacts: openFoodFacts)
     }
 
     func portion(_ product: Product, meal: MealSlot = .lunch) -> PortionViewModel {
@@ -340,6 +341,78 @@ struct FoodFixture {
         await viewModel.runSearch()
         #expect(fixture.search.terms == ["ei"])
         #expect(!viewModel.asksToTypeMore)
+    }
+
+    /// What Fitling does not have yet comes from Open Food Facts, asked with the term as typed; a product the list
+    /// already shows (the same barcode) is not shown twice.
+    @Test func searchAddsOpenFoodFactsWithoutWhatIsShown() async {
+        let local = fixture.product("Pindakaas naturel", gtin: "8718452837519")
+        fixture.openFoodFacts.hits = [
+            OpenFoodFactsHit(gtin: "8718452837519", name: LocalizedText(["nl": "Pindakaas naturel"]), brand: "Jumbo", imageURL: nil),
+            OpenFoodFactsHit(gtin: "96385074", name: LocalizedText(["nl": "Pindakaas crunchy"]), brand: "Calvé", imageURL: nil),
+        ]
+        let viewModel = fixture.logViewModel()
+        viewModel.query = " Pindakáas "
+
+        await viewModel.runSearch()
+
+        #expect(viewModel.localResults.map(\.id) == [local.id])
+        #expect(viewModel.openFoodFactsResults.map(\.gtin) == ["96385074"])
+        #expect(fixture.openFoodFacts.queries == ["Pindakáas"])
+        #expect(!viewModel.openFoodFactsFailed)
+    }
+
+    /// One letter stays on the device, for Open Food Facts too.
+    @Test func oneLetterDoesNotAskOpenFoodFacts() async {
+        let viewModel = fixture.logViewModel()
+        viewModel.query = "p"
+        await viewModel.runSearch()
+        #expect(fixture.openFoodFacts.queries.isEmpty)
+        #expect(viewModel.openFoodFactsResults.isEmpty)
+    }
+
+    /// Open Food Facts unavailable: the other results stay, and the list says why there are no more.
+    @Test func openFoodFactsUnavailableIsSaid() async {
+        let product = fixture.product("Rijstwafel")
+        fixture.search.records = [product.record]
+        fixture.openFoodFacts.error = RemoteStoreError.network
+        let viewModel = fixture.logViewModel()
+        viewModel.query = "rijstwafel"
+
+        await viewModel.runSearch()
+
+        #expect(viewModel.localResults.map(\.id) == [product.id])
+        #expect(viewModel.openFoodFactsResults.isEmpty)
+        #expect(viewModel.openFoodFactsFailed)
+    }
+
+    /// Typing on cancels the search and its request to Open Food Facts: that is no failure to tell (review of Fable
+    /// 5.2 on PR #91).
+    @Test func anInterruptedSearchIsNoFailure() async {
+        fixture.openFoodFacts.waitsUntilCancelled = true
+        let viewModel = fixture.logViewModel()
+        viewModel.query = "pindakaas"
+        let search = Task { await viewModel.runSearch() }
+        search.cancel()
+        await search.value
+        #expect(fixture.openFoodFacts.queries == ["pindakaas"])
+        #expect(!viewModel.openFoodFactsFailed)
+    }
+
+    /// A hit is looked up as a scanned barcode: the product sheet opens once the server has it.
+    @Test func aHitFromOpenFoodFactsIsLookedUpAsAScan() async {
+        var record = fixture.product("Pindakaas crunchy").record
+        record.id = UUID()
+        record.gtin = "96385074"
+        fixture.source.products["96385074"] = record
+        let hit = OpenFoodFactsHit(gtin: "96385074", name: LocalizedText(["nl": "Pindakaas crunchy"]), brand: nil, imageURL: nil)
+        let viewModel = fixture.logViewModel()
+
+        await viewModel.choose(hit)
+
+        #expect(fixture.source.calls == ["96385074"])
+        #expect(viewModel.scanOutcome == .product(record.id))
+        #expect(viewModel.lookingUpGtin == nil)
     }
 
     /// A typed code that is no barcode says so and asks nothing; a misread from the camera stays silent (A3).

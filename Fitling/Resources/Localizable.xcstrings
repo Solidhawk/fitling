@@ -3344,6 +3344,50 @@
         }
       }
     },
+    "log.results.openFoodFacts": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uit Open Food Facts"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "From Open Food Facts"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus Open Food Facts"
+          }
+        }
+      }
+    },
+    "log.results.openFoodFacts.failed": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoeken in Open Food Facts lukte nu niet. Typ verder om het opnieuw te proberen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching Open Food Facts did not work just now. Keep typing to try again."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Suche in Open Food Facts hat gerade nicht geklappt. Tippe weiter, um es erneut zu versuchen."
+          }
+        }
+      }
+    },
     "log.scan": {
       "localizations": {
         "nl": {
