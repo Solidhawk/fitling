@@ -9,8 +9,10 @@ import { stopPushHere } from "./data/push";
 import { sessionKey, storedUser, supabase } from "./data/supabase";
 import { Home } from "./Home";
 import { t } from "./i18n";
+import { installGuide, thisDevice } from "./install";
 import { Alert } from "./ui/Alert";
 import { RulesLoading, useRulesCover } from "./ui/RulesLoading";
+import { InstallApp, listenForInstallOffer } from "./screens/InstallApp";
 import { NeedsConnection } from "./screens/NeedsConnection";
 import { Onboarding } from "./screens/Onboarding";
 import { PartnerSetup } from "./screens/PartnerSetup";
@@ -27,6 +29,14 @@ const auth = new AuthService(
   noNetwork,
 );
 
+/** Opened in the browser of a phone or tablet rather than from its home screen: the steps to get it there. */
+const guide = installGuide(thisDevice());
+if (guide) listenForInstallOffer();
+
+// An old or used link from an email comes back with an error instead of a session. Read before Supabase handles the
+// address, on the same turn as its client is made.
+const linkFailed = /(^#|&)error_code=/.test(location.hash);
+
 /** Picks the screen from the session and what the server has, as RootView and RootViewModel on iOS. */
 export function App() {
   const [authState, setAuthState] = useState<AuthState>(auth.state);
@@ -34,6 +44,7 @@ export function App() {
   const [screen, setScreen] = useState<Screen>({ kind: "loading" });
   const [resettingPassword, setResettingPassword] = useState(false);
   const [deletionFailed, setDeletionFailed] = useState(false);
+  const [installNotice, setInstallNotice] = useState(linkFailed ? "install.linkFailed" : undefined);
 
   useEffect(() => {
     const unsubscribe = auth.subscribe(setAuthState);
@@ -100,7 +111,7 @@ export function App() {
   }, [authState, lookup]);
 
   // The screens after sign-in need the rules; without them there is nothing to show but "no connection".
-  const needsRules = screen.kind === "onboarding" || screen.kind === "partnerSetup" || screen.kind === "home";
+  const needsRules = !guide && (screen.kind === "onboarding" || screen.kind === "partnerSetup" || screen.kind === "home");
   const rules = useCoreFailure(needsRules);
 
   // Signed in before the rules are there (a slow connection, the first time): how far they are, not a bare spinner.
@@ -111,6 +122,23 @@ export function App() {
   useLayoutEffect(() => {
     screens.current?.toggleAttribute("inert", covered);
   }, [covered]);
+
+  // In the browser of a phone the app only shows the way to the home screen. The link in a reset email still opens
+  // here, since the app on the home screen never gets it: the new password is set over this screen, and then this
+  // browser signs out again, so nothing of the app runs behind it.
+  if (guide) {
+    const leave = (notice?: string) => {
+      setResettingPassword(false);
+      setInstallNotice(notice);
+      void auth.signOut().catch(() => undefined);
+    };
+    return (
+      <>
+        <InstallApp guide={guide} notice={installNotice} />
+        {resettingPassword && <ResetPassword auth={auth} onDone={() => leave("install.passwordChanged")} onCancel={() => leave()} />}
+      </>
+    );
+  }
 
   return (
     <>

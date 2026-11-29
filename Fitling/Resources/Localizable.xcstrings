@@ -15112,6 +15112,864 @@
           }
         }
       }
+    },
+    "install.title.ios": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet Fitling op je beginscherm"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Fitling to your Home Screen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge Fitling zum Home-Bildschirm hinzu"
+          }
+        }
+      }
+    },
+    "install.title.android": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet Fitling op je startscherm"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Fitling to your home screen"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge Fitling zum Startbildschirm hinzu"
+          }
+        }
+      }
+    },
+    "install.body": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dan opent Fitling als app, ook zonder verbinding, en kan het je herinneringen sturen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitling then opens as an app, also without a connection, and can send you reminders."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dann öffnet sich Fitling als App, auch ohne Verbindung, und kann dich erinnern."
+          }
+        }
+      }
+    },
+    "install.ios.safari.share": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik op “Deel”. Zie je die knop niet, tik dan eerst op de drie puntjes."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “Share”. If you don’t see it, tap the three dots first."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf „Teilen“. Siehst du die Taste nicht, tippe zuerst auf die drei Punkte."
+          }
+        }
+      }
+    },
+    "install.ios.chrome.share": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik rechts in de adresbalk op “Delen”."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “Share” on the right of the address bar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe rechts in der Adressleiste auf „Teilen“."
+          }
+        }
+      }
+    },
+    "install.ios.edge.share": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open het menu van Edge en tik op “Delen”."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the Edge menu and tap “Share”."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne das Menü von Edge und tippe auf „Teilen“."
+          }
+        }
+      }
+    },
+    "install.ios.firefox.share": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik in de adresbalk op “Delen”."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “Share” in the address bar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe in der Adressleiste auf „Teilen“."
+          }
+        }
+      }
+    },
+    "install.ios.other.share": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open het deelmenu van je browser."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open your browser’s share menu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne das Teilen-Menü deines Browsers."
+          }
+        }
+      }
+    },
+    "install.ios.addToHomeScreen": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrol omlaag en tik op “Zet op beginscherm”."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scroll down and tap “Add to Home Screen”."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scrolle nach unten und tippe auf „Zum Home-Bildschirm“."
+          }
+        }
+      }
+    },
+    "install.ios.add": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik op “Voeg toe”."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “Add”."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf „Hinzufügen“."
+          }
+        }
+      }
+    },
+    "install.ios.safari.webApp": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laat “Open als webapp” aan staan en tik op “Voeg toe”."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave “Open as Web App” on and tap “Add”."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lass „Als Web-App öffnen“ an und tippe auf „Hinzufügen“."
+          }
+        }
+      }
+    },
+    "install.ios.elsewhere.open": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze browser kan geen apps op je beginscherm zetten. Open de pagina in Safari, via het menu van de app of met de link hieronder."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This browser can’t add apps to your Home Screen. Open the page in Safari, from the app’s menu or with the link below."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Browser kann keine Apps auf den Home-Bildschirm legen. Öffne die Seite in Safari, über das Menü der App oder mit dem Link unten."
+          }
+        }
+      }
+    },
+    "install.ios.then": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Fitling daarna vanaf je beginscherm en log daar in."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Then open Fitling from your Home Screen and sign in there."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne Fitling danach über deinen Home-Bildschirm und melde dich dort an."
+          }
+        }
+      }
+    },
+    "install.ios.fallback": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lukt het niet? Open de link in Safari."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not working? Open the link in Safari."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klappt es nicht? Öffne den Link in Safari."
+          }
+        }
+      }
+    },
+    "install.android.chrome.menu": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik op de drie puntjes rechts van de adresbalk."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the three dots to the right of the address bar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf die drei Punkte rechts neben der Adressleiste."
+          }
+        }
+      }
+    },
+    "install.android.chrome.install": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik op “Installeren en snelkoppeling maken” en dan op “Installeren”."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “Install and create shortcut”, then “Install”."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf „Installieren und Verknüpfung erstellen“ und dann auf „Installieren“."
+          }
+        }
+      }
+    },
+    "install.android.edge.menu": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik rechtsonder op het menu van Edge."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the Edge menu at the bottom right."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe unten rechts auf das Menü von Edge."
+          }
+        }
+      }
+    },
+    "install.android.edge.add": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voeg de pagina toe aan je telefoon en bevestig."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the page to your phone and confirm."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge die Seite deinem Telefon hinzu und bestätige."
+          }
+        }
+      }
+    },
+    "install.android.samsung.menu": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik rechtsonder op de drie streepjes."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the three lines at the bottom right."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe unten rechts auf die drei Striche."
+          }
+        }
+      }
+    },
+    "install.android.samsung.add": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voeg de pagina toe aan je startscherm en bevestig."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the page to your home screen and confirm."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge die Seite deinem Startbildschirm hinzu und bestätige."
+          }
+        }
+      }
+    },
+    "install.android.firefox.menu": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik op de drie puntjes."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the three dots."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf die drei Punkte."
+          }
+        }
+      }
+    },
+    "install.android.firefox.install": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tik op “Installeren” en dan op “Automatisch toevoegen”."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “Install”, then “Add automatically”."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf „Installieren“ und dann auf „Automatisch hinzufügen“."
+          }
+        }
+      }
+    },
+    "install.android.other.menu": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open het menu van je browser."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open your browser’s menu."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne das Menü deines Browsers."
+          }
+        }
+      }
+    },
+    "install.android.other.add": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies installeren of toevoegen aan startscherm."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose Install or Add to home screen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle Installieren oder zum Startbildschirm hinzufügen."
+          }
+        }
+      }
+    },
+    "install.android.elsewhere.open": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze browser kan geen apps op je startscherm zetten. Open de pagina in Chrome, via het menu van de app of met de link hieronder."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This browser can’t add apps to your home screen. Open the page in Chrome, from the app’s menu or with the link below."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Browser kann keine Apps auf den Startbildschirm legen. Öffne die Seite in Chrome, über das Menü der App oder mit dem Link unten."
+          }
+        }
+      }
+    },
+    "install.android.then": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Fitling daarna vanaf je startscherm."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Then open Fitling from your home screen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne Fitling danach über deinen Startbildschirm."
+          }
+        }
+      }
+    },
+    "install.android.fallback": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lukt het niet? Open de link in Chrome."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not working? Open the link in Chrome."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klappt es nicht? Öffne den Link in Chrome."
+          }
+        }
+      }
+    },
+    "install.android.button": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installeren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installieren"
+          }
+        }
+      }
+    },
+    "install.android.installed": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitling staat op je startscherm. Open het vanaf daar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitling is on your home screen. Open it from there."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fitling ist auf deinem Startbildschirm. Öffne es von dort."
+          }
+        }
+      }
+    },
+    "install.link": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link naar Fitling"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link to Fitling"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link zu Fitling"
+          }
+        }
+      }
+    },
+    "install.copy": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieer link"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy link"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link kopieren"
+          }
+        }
+      }
+    },
+    "install.copied": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gekopieerd"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copied"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiert"
+          }
+        }
+      }
+    },
+    "install.title.ios.elsewhere": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Fitling in Safari"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Fitling in Safari"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne Fitling in Safari"
+          }
+        }
+      }
+    },
+    "install.title.android.elsewhere": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Fitling in Chrome"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Fitling in Chrome"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffne Fitling in Chrome"
+          }
+        }
+      }
+    },
+    "install.passwordChanged": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je wachtwoord is gewijzigd. Log in de app in met je nieuwe wachtwoord."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your password has been changed. Sign in to the app with your new password."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Passwort wurde geändert. Melde dich in der App mit dem neuen Passwort an."
+          }
+        }
+      }
+    },
+    "install.linkFailed": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze link werkt niet meer. Vraag in de app een nieuwe aan."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This link no longer works. Request a new one in the app."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Link funktioniert nicht mehr. Fordere in der App einen neuen an."
+          }
+        }
+      }
+    },
+    "install.copyByHand": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Houd de link ingedrukt om hem te kopiëren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press and hold the link to copy it."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte den Link gedrückt, um ihn zu kopieren."
+          }
+        }
+      }
+    },
+    "install.ios.fallback.safari": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zit je in een andere app? Open de link dan in Safari."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inside another app? Then open the link in Safari."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bist du in einer anderen App? Dann öffne den Link in Safari."
+          }
+        }
+      }
+    },
+    "install.android.fallback.chrome": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zit je in een andere app? Open de link dan in Chrome."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inside another app? Then open the link in Chrome."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bist du in einer anderen App? Dann öffne den Link in Chrome."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

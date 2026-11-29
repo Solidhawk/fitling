@@ -2703,3 +2703,97 @@ label.labeled:has(.value-input) {
   font-weight: 600;
 }
 
+
+/* In the browser of a phone: only the way to the home screen (InstallApp.tsx). The app's own icon, as it will stand
+   there, then the steps of this browser on one card, each beside the button it is about. */
+.install {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+}
+
+/* "beginscherm" at very large text: broken with a hyphen in the user's language, not anywhere. */
+.install h1 {
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.install-icon {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-top: var(--space-xxl);
+  /* The rounded square of a home screen icon. */
+  border-radius: 22.5%;
+  box-shadow: 0 4px 12px var(--card-shadow);
+}
+
+/* What just happened here (a new password, a link that no longer works): under the title on a pastel tint, with the
+   tint's own dark lettering in light and dark mode. */
+.install-notice:not(:empty) {
+  margin-top: var(--space-m);
+  padding: var(--space-m) var(--space-l);
+  border-radius: var(--radius-ribbon);
+  background-color: var(--partner-tint-bumblebee);
+  color: var(--on-ribbon);
+}
+
+.install-lead {
+  color: var(--ink-soft);
+}
+
+.install-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  margin: var(--space-s) 0 0;
+  list-style: none;
+}
+
+/* Beside the button it is about; at very large text the step goes under it instead of being squeezed. */
+.install-steps li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-m);
+}
+
+.install-step-text {
+  flex: 1 1 12rem;
+}
+
+.install-glyph {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  background-color: var(--ground);
+  color: var(--ink);
+}
+
+.install-glyph svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.install-glyph-app {
+  border-radius: 22.5%;
+}
+
+.install-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  margin-top: var(--space-s);
+}
+
+.install-address {
+  padding: var(--space-m) var(--space-l);
+  border-radius: var(--radius-ribbon);
+  background-color: var(--card);
+  font-weight: 600;
+  user-select: all;
+  -webkit-user-select: all;
+}
