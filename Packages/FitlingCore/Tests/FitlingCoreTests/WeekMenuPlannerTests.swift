@@ -180,6 +180,30 @@ import Testing
         #expect(plan.meals.count == 21)
     }
 
+    static func isOverBudget(_ issue: MenuIssue) -> Bool {
+        if case .overBudget = issue { return true }
+        return false
+    }
+
+    /// A swap that saves money keeps the variety: it does not put the cheap dinner of the day before on the next day,
+    /// nor bring back yesterday's from before the plan (review of Fable 5.2 on PR #83). Then the menu stays over budget
+    /// and says so.
+    @Test func aCheaperSwapKeepsTheVariety() {
+        let dinners = [(501, 100), (502, 300), (503, 600)].map { Self.recipe($0.0, .dinner, kcal: 1100, protein: 65, minutes: 20, cents: $0.1) }
+        var twoDays = request(slots: [.dinner], budgetCents: 700)
+        twoDays.days = Array(week.prefix(2))
+        let plan = WeekMenuPlanner.plan(twoDays, recipes: dinners)
+        #expect(plan.meals.map(\.recipeID) == [Self.id(501), Self.id(502)])
+        #expect(plan.issues.contains(where: Self.isOverBudget))
+
+        var oneDay = request(slots: [.dinner], budgetCents: 400)
+        oneDay.days = [week[0]]
+        oneDay.recentMeals = [PlannedMeal(day: week[0].adding(-1), slot: .dinner, recipeID: Self.id(501), servings: 2)]
+        let today = WeekMenuPlanner.plan(oneDay, recipes: dinners)
+        #expect(today.meals.map(\.recipeID) == [Self.id(502)])
+        #expect(today.issues.contains(where: Self.isOverBudget))
+    }
+
     @Test func reportsASlotWithoutRecipesOnceAndPlansTheRest() {
         let plan = WeekMenuPlanner.plan(request(), recipes: Self.lunches + Self.dinners)
         #expect(plan.issues.filter { $0 == .noRecipes(slot: .breakfast) }.count == 1)
