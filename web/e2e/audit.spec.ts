@@ -75,6 +75,12 @@ for (const mode of modes) {
         await check(page, mode, "00-beginscherm", info.project.name);
       });
 
+      test("a link from an email that no longer works", async ({ page }, info) => {
+        await page.goto("./#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired");
+        await expect(page.getByText(nl("install.linkFailed"))).toBeVisible();
+        await check(page, mode, "00-link-verlopen", info.project.name);
+      });
+
       test.describe("inside another app", () => {
         test.use({
           userAgent:

@@ -61,4 +61,9 @@ test("a reset link from the email still sets the new password in the browser", a
 test("an expired link from the email says so", async ({ page }) => {
   await page.goto("./#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired");
   await expect(page.locator('[data-screen="install"]').getByText(nl("install.linkFailed"))).toBeVisible();
+  // Said once: the error leaves the address, so loading the page again shows the screen without it.
+  await expect(page).toHaveURL("http://localhost:4173/fitling/");
+  await page.reload();
+  await expect(page.locator('[data-screen="install"]')).toBeVisible();
+  await expect(page.getByText(nl("install.linkFailed"))).toHaveCount(0);
 });
