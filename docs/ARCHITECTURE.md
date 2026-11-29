@@ -286,6 +286,12 @@ De getallen van de partner (drempels, XP, levels) zijn een eerste afstelling. Bi
 
 Aanpak: **gretig kiezen per maaltijd, daarna per dag corrigeren.**
 
+Het doel van een dag is het deel van het dagdoel dat de gekozen maaltijden samen vertegenwoordigen (`WeekMenuPlanner.dayShare`; ontbijt 25 %, lunch 30 %, avondeten 35 %, tussendoortje 10 %):
+
+- **Een hoofdmaaltijd die niet op het menu staat**, eet de gebruiker toch. Haar deel valt dus weg: een menu met alleen avondeten plant 35/90 van de dag, niet de hele dag in één avondeten.
+- **Een tussendoortje dat niet op het menu staat**, eet de gebruiker niet. Zijn deel gaat naar de maaltijden: ontbijt, lunch en avondeten samen zijn de hele dag.
+- **Binnen die dag** krijgt elke gekozen maaltijd haar deel naar verhouding.
+
 1. Recepten filteren op uitsluitingen (ingrediënt of tag), kooktijd en maaltijdsoort.
 2. Per dag, grootste maaltijd eerst: een recept met een goede score. De score telt hoe goed de kcal bij dat deel van de dag passen (porties in stappen van een kwart, tussen een half en twee), hoeveel eiwit er tekortkomt (begrensd, zodat een gerecht met minder eiwit ook zijn beurt krijgt), de prijs als er een budget is, hoe vaak het recept deze week al op het menu staat, hoe vaak het in de twee weken ervoor op het menu stond (`MenuBook.recentMeals`, een restje telt niet apart en hooguit drie keer), of het de dag ervoor of erna al gegeten wordt (zwaarder dan die twee weken samen), en of gisteren in dezelfde maaltijd ook vlees of vis was. Elk recept dat hooguit 0,25 slechter scoort dan het beste is even goed; het `seed` kiest daaruit, zodat een nieuw menu echt anders is. Een recept komt hoogstens op twee dagen voor; zijn er te weinig recepten, dan komt het minst gebruikte terug. Bij een menu voor minder dagen tellen de vastgezette en gegeten maaltijden op de dagen erna daarbij mee, zoals een vernieuwde dag de rest van de week meetelt.
 3. Meal-prep: het avondeten van gisteren schuift door als restje, als het recept zich daarvoor leent. Samen is dat "één keer koken, twee dagen eten".

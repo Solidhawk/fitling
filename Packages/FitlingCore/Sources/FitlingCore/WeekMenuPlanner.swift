@@ -45,6 +45,19 @@ public enum WeekMenuPlanner {
     /// The share of the day's energy per meal; scaled to the slots that are planned.
     static let slotShares: [MealSlot: Double] = [.breakfast: 0.25, .lunch: 0.30, .dinner: 0.35, .snack: 0.10]
 
+    /// The part of the day the planned meals stand for, which the menu plans for. A main meal that is not on the menu is
+    /// still eaten, so its share stays out: a menu of dinners only plans dinner's part of the day, not the whole day in
+    /// one dinner. A snack that is not on the menu is not eaten, so its share goes to the meals: breakfast, lunch and
+    /// dinner together are the whole day.
+    public static func dayShare(of slots: Set<MealSlot>) -> Double {
+        // All main meals on the menu: exactly the whole day, with or without a snack, as before.
+        if MealSlot.allCases.allSatisfy({ $0 == .snack || slots.contains($0) }) { return 1 }
+        // Added in a fixed order, so the same meals always give the same share.
+        let planned = MealSlot.allCases.filter(slots.contains).reduce(0) { $0 + (slotShares[$1] ?? 0) }
+        let snack = slotShares[.snack] ?? 0
+        return slots.contains(.snack) ? planned : planned / (1 - snack)
+    }
+
     public static func plan(_ request: MenuRequest, recipes: [PlannerRecipe]) -> MenuPlan {
         guard !request.days.isEmpty, !request.slots.isEmpty, request.kcalTarget > 0 else {
             return MenuPlan(meals: [], issues: [])
@@ -61,6 +74,10 @@ private struct Planner {
     let byID: [UUID: PlannerRecipe]
     let candidates: [MealSlot: [PlannerRecipe]]
     let shares: [MealSlot: Double]
+    /// The kcal and protein the planned meals of a day are aimed at: their part of the day's target
+    /// (WeekMenuPlanner.dayShare).
+    let kcalTarget: Double
+    let proteinTarget: Double
     /// The meals that stay on other days (MenuRequest.alreadyPlanned); one on a day being planned is replaced, so it
     /// does not count.
     let others: [PlannedMeal]
@@ -103,6 +120,9 @@ private struct Planner {
         self.byID = byID
         self.candidates = bySlot
         self.shares = scaled
+        let dayShare = WeekMenuPlanner.dayShare(of: Set(slots))
+        self.kcalTarget = Double(request.kcalTarget) * dayShare
+        self.proteinTarget = Double(request.proteinTargetG) * dayShare
     }
 
     mutating func run() -> MenuPlan {
@@ -151,7 +171,7 @@ private struct Planner {
             if !isWithinKcal(dayKcal) {
                 issues.append(.kcalOutOfRange(day: day, kcal: Int(dayKcal.rounded())))
             }
-            let missing = Double(request.proteinTargetG) - protein(dayMeals)
+            let missing = proteinTarget - protein(dayMeals)
             if missing > 1e-9 {
                 issues.append(.proteinShort(day: day, missingG: Int(missing.rounded(.up))))
             }
@@ -197,8 +217,8 @@ private struct Planner {
     /// Lower is better. Every part is a share, so the parts can be weighed against each other.
     private func score(_ recipe: PlannerRecipe, day: Day, slot: MealSlot, cooksForTwo: Bool) -> Double {
         let share = shares[slot] ?? 0
-        let slotKcal = Double(request.kcalTarget) * share
-        let slotProtein = max(Double(request.proteinTargetG) * share, 1)
+        let slotKcal = kcalTarget * share
+        let slotProtein = max(proteinTarget * share, 1)
         let servings = fittedServings(recipe, slot: slot)
 
         var total = abs(servings * recipe.kcalPerServing - slotKcal) / slotKcal
@@ -226,7 +246,7 @@ private struct Planner {
     }
 
     private func fittedServings(_ recipe: PlannerRecipe, slot: MealSlot) -> Double {
-        let wanted = Double(request.kcalTarget) * (shares[slot] ?? 0) / recipe.kcalPerServing
+        let wanted = kcalTarget * (shares[slot] ?? 0) / recipe.kcalPerServing
         let stepped = (wanted / WeekMenuPlanner.servingStep).rounded() * WeekMenuPlanner.servingStep
         return min(max(stepped, WeekMenuPlanner.servingRange.lowerBound), WeekMenuPlanner.servingRange.upperBound)
     }
@@ -235,7 +255,7 @@ private struct Planner {
 
     /// Moves servings one step at a time, always the step that brings the day closest to the target.
     private func refit(_ dayMeals: inout [PlannedMeal]) {
-        let target = Double(request.kcalTarget)
+        let target = kcalTarget
         for _ in 0..<64 {
             let error = kcal(dayMeals) - target
             if abs(error) <= target * WeekMenuPlanner.kcalTolerance { return }
@@ -256,8 +276,8 @@ private struct Planner {
 
     /// First a larger portion of what is already planned, then a swap for a recipe with more protein.
     private mutating func raiseProtein(_ dayMeals: inout [PlannedMeal]) {
-        let target = Double(request.proteinTargetG)
-        let ceiling = Double(request.kcalTarget) * (1 + WeekMenuPlanner.kcalTolerance)
+        let target = proteinTarget
+        let ceiling = kcalTarget * (1 + WeekMenuPlanner.kcalTolerance)
 
         var moved = true
         while moved, protein(dayMeals) < target {
@@ -342,7 +362,7 @@ private struct Planner {
                         var after = trial.filter { $0.day == day }
                         refit(&after)
                         let keepsKcal = isWithinKcal(kcal(after)) || !isWithinKcal(kcal(before))
-                        let keepsProtein = protein(after) >= Double(request.proteinTargetG) || protein(after) >= protein(before)
+                        let keepsProtein = protein(after) >= proteinTarget || protein(after) >= protein(before)
                         guard keepsKcal, keepsProtein else {
                             acceptable = false
                             break
@@ -386,7 +406,7 @@ private struct Planner {
     }
 
     private func isWithinKcal(_ kcal: Double) -> Bool {
-        abs(kcal - Double(request.kcalTarget)) <= Double(request.kcalTarget) * WeekMenuPlanner.kcalTolerance
+        abs(kcal - kcalTarget) <= kcalTarget * WeekMenuPlanner.kcalTolerance
     }
 
     private static func slotIndex(_ slot: MealSlot) -> Int {

@@ -233,7 +233,7 @@ import Testing
     /// Only dinner on the menu: each dinner is aimed at its share of the day, not at the whole day. Before, every dinner
     /// came at the most servings and each day said it missed its target and its protein (the user's menu, 2026-11-29).
     @Test func aMenuOfDinnersOnlyPlansTheShareOfTheDay() {
-        let dinners = (601...604).map { Self.recipe($0, .dinner, kcal: 500, protein: 40, minutes: 20, cents: 300) }
+        let dinners = (601...604).map { Self.recipe($0, .dinner, kcal: 600, protein: 40, minutes: 20, cents: 300) }
         var asked = request(slots: [.dinner])
         asked.kcalTarget = 2700
         asked.proteinTargetG = 150
@@ -242,7 +242,7 @@ import Testing
         #expect(plan.meals.count == 7)
         #expect(plan.issues.isEmpty)
         for day in week {
-            let kcal = plan.meals.filter { $0.day == day }.reduce(0) { $0 + $1.servings * 500 }
+            let kcal = plan.meals.filter { $0.day == day }.reduce(0) { $0 + $1.servings * 600 }
             #expect(abs(kcal - 2700 * share) <= 2700 * share * WeekMenuPlanner.kcalTolerance, "\(day.isoString): \(kcal) kcal")
             #expect(plan.meals.filter { $0.day == day }.allSatisfy { $0.servings < WeekMenuPlanner.servingRange.upperBound })
         }
