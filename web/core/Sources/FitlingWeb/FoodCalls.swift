@@ -89,6 +89,8 @@ struct UsualRequest: Decodable {
 struct UsualAnswer: Encodable {
     /// In lower case, as Postgres writes a uuid.
     let ids: [String]
+    /// How many of those found to show.
+    let limit: Int
 }
 
 /// What the user usually eats at a meal (FoodLog.usualProductIDs).
@@ -96,7 +98,7 @@ func usualProducts(_ request: UsualRequest) throws -> UsualAnswer {
     let logged = try request.logged.map {
         (productID: $0.productID, day: try day($0.day, "day"), updatedAt: Date(timeIntervalSince1970: $0.updatedAtMs / 1000))
     }
-    return UsualAnswer(ids: FoodLog.usualProductIDs(logged).map { $0.uuidString.lowercased() })
+    return UsualAnswer(ids: FoodLog.usualProductIDs(logged).map { $0.uuidString.lowercased() }, limit: FoodLog.usualLimit)
 }
 
 /// Per 100 g or 100 ml; nil is unknown.

@@ -11,7 +11,7 @@ public enum FoodLog {
     public static let recentLimit = 20
     /// A product logged at one meal on at least this many different days is usual there.
     public static let usualMinimumDays = 3
-    /// At most this many usual products per meal.
+    /// The screen shows at most this many usual products per meal, of those it still finds.
     public static let usualLimit = 5
     /// The database keeps at most this many characters of a name.
     public static let nameLimit = 200
@@ -92,8 +92,8 @@ public enum FoodLog {
     }
 
     /// What someone usually eats at a meal, from the entries of that meal: the products logged on at least
-    /// `usualMinimumDays` different days, the most days first, then the most recently logged; at most `usualLimit`
-    /// (review of the app by Fable 5.2, 2026-11-28).
+    /// `usualMinimumDays` different days, the most days first, then the most recently logged (review of the app by
+    /// Fable 5.2, 2026-11-28). The caller keeps the first `usualLimit` it still has, so a removed product takes no place.
     public static func usualProductIDs(_ logged: [(productID: UUID, day: Day, updatedAt: Date)]) -> [UUID] {
         var products: [UUID: (days: Set<Day>, newest: Date)] = [:]
         for entry in logged {
@@ -105,8 +105,7 @@ public enum FoodLog {
         let usual = products.filter { $0.value.days.count >= usualMinimumDays }
             .map { (id: $0.key, days: $0.value.days.count, newest: $0.value.newest) }
         // The id last, so equal products come in the same order on every device.
-        return usual.sorted { ($0.days, $0.newest, $1.id.uuidString) > ($1.days, $1.newest, $0.id.uuidString) }
-            .prefix(usualLimit).map(\.id)
+        return usual.sorted { ($0.days, $0.newest, $1.id.uuidString) > ($1.days, $1.newest, $0.id.uuidString) }.map(\.id)
     }
 
     /// The name an entry keeps: what the product was called when it was logged, at most 200 characters as the database

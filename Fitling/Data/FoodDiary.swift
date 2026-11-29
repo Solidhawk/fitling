@@ -188,7 +188,7 @@ struct FoodDiary {
             guard let productID = entry.productID, let day = Day(isoString: entry.consumedOn) else { return nil }
             return (productID: productID, day: day, updatedAt: entry.updatedAt)
         }
-        return FoodLog.usualProductIDs(logged).compactMap { product($0) }
+        return Array(FoodLog.usualProductIDs(logged).lazy.compactMap { product($0) }.prefix(FoodLog.usualLimit))
     }
 
     func favoriteProducts() -> [Product] {

@@ -344,14 +344,14 @@ export async function usualProducts(client: SupabaseClient, core: FitlingCore, m
       .order("updated_at", { ascending: false })
       .limit(200);
     if (error) throw failure(error);
-    const { ids } = core.usualProducts({
+    const { ids, limit } = core.usualProducts({
       logged: (data as Row[]).map((row) => ({
         productID: row.product_id as string,
         day: row.consumed_on as string,
         updatedAtMs: Date.parse(row.updated_at as string),
       })),
     });
-    return productsByID(client, ids);
+    return (await productsByID(client, ids)).slice(0, limit);
   });
 }
 

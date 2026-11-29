@@ -228,7 +228,7 @@ struct LogFoodView: View {
         }
     }
 
-    /// "Hetzelfde als gisteren", or the weekday of an earlier day (UNFORGET A7).
+    /// "Vaak bij het ontbijt" and the like, above Favourites.
     private func usualKey(_ meal: MealSlot) -> LocalizedStringKey {
         switch meal {
         case .breakfast: "log.usual.breakfast"
@@ -238,6 +238,7 @@ struct LogFoodView: View {
         }
     }
 
+    /// "Hetzelfde als gisteren", or the weekday of an earlier day (UNFORGET A7).
     private func againTitle(_ day: Day) -> String {
         // Yesterday as the user lives it, not the day before the one shown (review of Fable 5.2 on PR #77).
         if day == Day(.now, timeZone: .current).adding(-1) { return String(localized: "log.again.yesterday") }

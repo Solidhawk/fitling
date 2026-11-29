@@ -471,8 +471,8 @@ export interface FitlingCore {
   searchMatches(input: { key: string; products: { id: string; searchName: string; isVerified: boolean }[] }): { ids: string[] };
   barcode(input: { text: string }): { gtin?: string };
   recentProducts(input: { logged: { productID: string; updatedAtMs: number }[] }): { ids: string[]; limit: number };
-  /** What the user usually eats at a meal, from the entries of that meal (FoodLog.usualProductIDs). */
-  usualProducts(input: { logged: { productID: string; day: IsoDay; updatedAtMs: number }[] }): { ids: string[] };
+  /** What the user usually eats at a meal, from the entries of that meal; keep `limit` of those found (FoodLog.usualProductIDs). */
+  usualProducts(input: { logged: { productID: string; day: IsoDay; updatedAtMs: number }[] }): { ids: string[]; limit: number };
   portion(input: {
     quantityUnit: string;
     servingSize?: number;
