@@ -81,8 +81,11 @@ export function Body({ core, userID, onBack }: { core: FitlingCore; userID: stri
     else await saveProfile(supabase, edit.profile, { newTargets: edit.newTargets, today: today(), now: new Date() });
   }
 
-  // One measurement at a time: a double tap stores it once.
+  // One measurement at a time: a double tap stores it once. Only while it is stored: the profile follows after it, and a
+  // measurement added meanwhile was otherwise dropped without a word (UNFORGET S67).
   const adding = useRef(false);
+  // The profile follows one weight after the other, so the last weight added is the one it keeps.
+  const following = useRef(Promise.resolve());
   function add() {
     if (stored === undefined || adding.current) return;
     adding.current = true;
@@ -93,13 +96,13 @@ export function Body({ core, userID, onBack }: { core: FitlingCore; userID: stri
       await act(async () => {
         added = await addMeasurement(supabase, userID, { kind, value: stored, day, today: now }, new Date());
         if (added) setValue("");
+      }).finally(() => {
+        adding.current = false;
       });
       // The measurement is stored and shown: a profile that cannot be read or written now follows at the next weighing,
       // and is not told as if the measurement failed, which would invite adding it twice (review of Fable 5.2 on PR #75).
-      if (added && kind === "weight") await weighed(stored, day).catch(() => undefined);
-    })().finally(() => {
-      adding.current = false;
-    });
+      if (added && kind === "weight") following.current = following.current.then(() => weighed(stored, day).catch(() => undefined));
+    })();
   }
 
   const number = new Intl.NumberFormat(language(), { maximumFractionDigits: 1 });
