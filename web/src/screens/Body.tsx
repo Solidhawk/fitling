@@ -77,12 +77,18 @@ export function Body({ core, userID, onBack }: { core: FitlingCore; userID: stri
     // A little more or less on the scale follows quietly, as editing the profile does: weighing every day would
     // otherwise ask every day (NutritionEngine.asksAfterWeighing).
     const asks = edit.newTargets !== undefined && Math.abs(edit.newTargets.kcal - profile.targets.kcal) >= core.profileRules().weighInAskKcal;
-    if (asks && edit.newTargets) setWeighing({ profile: edit.profile, newTargets: edit.newTargets, weightKg, before: profile.targets.kcal });
-    else await saveProfile(supabase, edit.profile, { newTargets: edit.newTargets, today: today(), now: new Date() });
+    if (asks && edit.newTargets) {
+      setWeighing({ profile: edit.profile, newTargets: edit.newTargets, weightKg, before: profile.targets.kcal });
+      return;
+    }
+    // This weight is the weight now: a question still open about an earlier one would otherwise write that one back
+    // (review of Fable 5.2 on PR #96).
+    setWeighing(undefined);
+    await saveProfile(supabase, edit.profile, { newTargets: edit.newTargets, today: today(), now: new Date() });
   }
 
   // One measurement at a time: a double tap stores it once. Only while it is stored: the profile follows after it, and a
-  // measurement added meanwhile was otherwise dropped without a word (UNFORGET S67).
+  // measurement added meanwhile would otherwise be dropped without a word (UNFORGET S67).
   const adding = useRef(false);
   // The profile follows one weight after the other, so the last weight added is the one it keeps.
   const following = useRef(Promise.resolve());
