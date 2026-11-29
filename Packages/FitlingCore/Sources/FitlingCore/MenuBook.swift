@@ -198,7 +198,13 @@ public struct MenuBook: Sendable {
     /// `seed` gives a different menu from the same recipes.
     public func generate(days: Int, seed: UInt64, targets: NutritionTargets) -> MenuChange {
         let count = min(max(days, 1), Self.menuDays)
-        return plan(days: (0..<count).map { today.adding($0) }, replacing: entries(), seed: seed, targets: targets)
+        let planned = (0..<count).map { today.adding($0) }
+        // The pinned and logged meals after the chosen days stay, so they count toward a recipe's two days, as the rest
+        // of the week does for a renewed day (review of Fable 5.2 on PR #83).
+        let staying = entries()
+            .filter { !planned.contains($0.plannedOn) && ($0.isPinned || $0.loggedEntryID != nil) }
+            .compactMap(\.plannedMeal)
+        return plan(days: planned, replacing: entries(), alreadyPlanned: staying, seed: seed, targets: targets)
     }
 
     /// New meals for one day; the other days stay as they are.

@@ -136,6 +136,40 @@ import Testing
         }
     }
 
+    /// A menu for fewer days counts the pinned and logged meals that stay after those days, as a renewed day counts the
+    /// rest of the week: a dinner on two of them does not come a third time, also when it fits best (review of Fable 5.2
+    /// on PR #83).
+    @Test func aShorterMenuCountsTheMealsThatStay() {
+        func dinner(_ protein: Double) -> MenuRecipe {
+            MenuRecipe(
+                id: UUID(), ownerID: nil, title: LocalizedText(["nl": "Diner \(protein)"]), servings: 2, cookMinutes: 20,
+                kcalPerServing: 800, proteinGPerServing: protein, carbsGPerServing: 70, fatGPerServing: 20, mealSlots: ["dinner"]
+            )
+        }
+        let best = dinner(60)
+        let all = recipes.filter { !$0.mealSlots.contains("dinner") } + [best, dinner(5), dinner(6)]
+        let staying = [entry(4, "dinner", best, pinned: true), entry(5, "dinner", best, logged: true)]
+        let change = book(all, staying).generate(days: 3, seed: 1, targets: targets)
+        #expect(change.removed.isEmpty)
+        #expect(change.added.filter { $0.slot == .dinner }.count == 3)
+        #expect(!change.added.contains { $0.recipeID == best.id })
+    }
+
+    /// A meal that stays counts once: a dinner pinned on one day after a menu of three days still comes once in it
+    /// (review of Fable 5.2 on PR #87).
+    @Test func aMealThatStaysCountsOnce() {
+        func dinner(_ protein: Double) -> MenuRecipe {
+            MenuRecipe(
+                id: UUID(), ownerID: nil, title: LocalizedText(["nl": "Diner \(protein)"]), servings: 2, cookMinutes: 20,
+                kcalPerServing: 800, proteinGPerServing: protein, carbsGPerServing: 70, fatGPerServing: 20, mealSlots: ["dinner"]
+            )
+        }
+        let best = dinner(60)
+        let all = recipes.filter { !$0.mealSlots.contains("dinner") } + [best, dinner(5), dinner(6)]
+        let change = book(all, [entry(4, "dinner", best, pinned: true)]).generate(days: 3, seed: 1, targets: targets)
+        #expect(change.added.filter { $0.recipeID == best.id }.count == 1)
+    }
+
     @Test func aMenuCoversTheChosenDaysOnly() {
         let change = book(recipes, []).generate(days: 5, seed: 1, targets: targets)
         #expect(Set(change.added.map(\.day)) == Set((0..<5).map { today.adding($0) }))
