@@ -6,6 +6,7 @@ import FitlingCore
 struct FoodServices {
     let source: any ProductSource
     let search: any ProductSearching
+    let openFoodFacts: any OpenFoodFactsSearching
     let sharing: any ProductSharing
 }
 
@@ -96,6 +97,7 @@ struct LogFoodView: View {
                 } else {
                     productSection("log.results.device", viewModel.localResults)
                     productSection("log.results.online", viewModel.onlineResults)
+                    openFoodFactsSection
                     if viewModel.isSearchingOnline {
                         ProgressView().frame(maxWidth: .infinity).listRowBackground(Color.clear)
                     } else if viewModel.asksToTypeMore {
@@ -103,12 +105,18 @@ struct LogFoodView: View {
                             Text("log.results.typeMore").footerStyle()
                         }
                         .listRowBackground(Color.card)
-                    } else if viewModel.localResults.isEmpty && viewModel.onlineResults.isEmpty {
+                    } else if viewModel.localResults.isEmpty && viewModel.onlineResults.isEmpty && viewModel.openFoodFactsResults.isEmpty {
                         Section {
                             Text("log.results.none").footerStyle()
                             Button("log.ownProduct") { path.append(.addProduct(gtin: nil)) }
                         }
                         .listRowBackground(Color.card)
+                    }
+                    if viewModel.openFoodFactsFailed && !viewModel.isSearchingOnline {
+                        Section {
+                            Text("log.results.openFoodFacts.failed").footerStyle()
+                        }
+                        .listRowBackground(Color.clear)
                     }
                 }
             }
@@ -228,6 +236,24 @@ struct LogFoodView: View {
         }
     }
 
+    /// What Open Food Facts finds; a tap looks the product up as a scanned barcode.
+    @ViewBuilder
+    private var openFoodFactsSection: some View {
+        if !viewModel.openFoodFactsResults.isEmpty {
+            Section("log.results.openFoodFacts") {
+                ForEach(viewModel.openFoodFactsResults) { hit in
+                    Button {
+                        Task { await viewModel.choose(hit) }
+                    } label: {
+                        OpenFoodFactsRow(hit: hit, isLookingUp: viewModel.lookingUpGtin == hit.gtin)
+                    }
+                    .disabled(viewModel.lookingUpGtin != nil)
+                }
+            }
+            .listRowBackground(Color.card)
+        }
+    }
+
     /// "Vaak bij het ontbijt" and the like, above Favourites.
     private func usualKey(_ meal: MealSlot) -> LocalizedStringKey {
         switch meal {
@@ -269,6 +295,30 @@ struct ProductRow: View {
                     .font(.footnote)
                     .monospacedDigit()
                     .foregroundStyle(Color.inkSoft)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// A product found in Open Food Facts: photo, name and brand; its values come once it is looked up.
+struct OpenFoodFactsRow: View {
+    let hit: OpenFoodFactsHit
+    let isLookingUp: Bool
+
+    var body: some View {
+        HStack(alignment: .center, spacing: Spacing.m) {
+            ProductThumbnail(imageURL: hit.imageURL, name: hit.name.text(preferring: Locale.preferredLanguages))
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                Text(hit.name.text(preferring: Locale.preferredLanguages))
+                    .foregroundStyle(Color.ink)
+                if let brand = hit.brand {
+                    Text(brand).font(.footnote).foregroundStyle(Color.inkSoft)
+                }
+            }
+            Spacer()
+            if isLookingUp {
+                ProgressView()
             }
         }
         .accessibilityElement(children: .combine)

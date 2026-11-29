@@ -29,6 +29,12 @@ final class LogFoodViewModel {
     var query = ""
     private(set) var localResults: [Product] = []
     private(set) var onlineResults: [Product] = []
+    /// What Open Food Facts finds that the lists above do not show (the same barcode).
+    private(set) var openFoodFactsResults: [OpenFoodFactsHit] = []
+    /// Open Food Facts could not be asked for the last term: the list says why there are no more.
+    private(set) var openFoodFactsFailed = false
+    /// The hit being looked up, which shows that it is busy until its portion opens.
+    private(set) var lookingUpGtin: String?
     private(set) var isSearchingOnline = false
     /// What the user usually eats at this meal (FoodDiary.usualProducts); not under `recent` as well.
     private(set) var usual: [Product] = []
@@ -50,14 +56,19 @@ final class LogFoodViewModel {
     let diary: FoodDiary
     private let lookup: ProductLookup
     private let search: any ProductSearching
+    private let openFoodFacts: any OpenFoodFactsSearching
     private var searchGeneration = 0
 
-    init(meal: MealSlot, day: Day, diary: FoodDiary, lookup: ProductLookup, search: any ProductSearching) {
+    init(
+        meal: MealSlot, day: Day, diary: FoodDiary, lookup: ProductLookup, search: any ProductSearching,
+        openFoodFacts: any OpenFoodFactsSearching
+    ) {
         self.meal = meal
         self.day = day
         self.diary = diary
         self.lookup = lookup
         self.search = search
+        self.openFoodFacts = openFoodFacts
         reloadLists()
     }
 
@@ -87,19 +98,48 @@ final class LogFoodViewModel {
         diary.logAgain(again.entries, meal: meal, on: day)
     }
 
-    /// Local results at once; online results after them, without the products already shown.
+    /// Local results at once; online results and those of Open Food Facts after them, without the products already
+    /// shown.
     func runSearch() async {
         searchGeneration += 1
         let generation = searchGeneration
         let term = FoodDiary.searchKey(query)
         localResults = diary.searchLocally(term)
         onlineResults = []
+        openFoodFactsResults = []
+        openFoodFactsFailed = false
         guard term.count >= Self.onlineSearchMinimum else { return }
         isSearchingOnline = true
         defer { if generation == searchGeneration { isSearchingOnline = false } }
-        guard let records = try? await search.search(term, limit: Self.onlineSearchLimit), generation == searchGeneration else { return }
-        let shown = Set(localResults.map(\.id))
-        onlineResults = records.filter { !shown.contains($0.id) }.map(store)
+        // Open Food Facts is asked at the same time, with the term as typed: its index does not fold accents.
+        let source = openFoodFacts
+        let typed = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        async let fromOpenFoodFacts = Self.hits(from: source, for: typed)
+        if let records = try? await search.search(term, limit: Self.onlineSearchLimit), generation == searchGeneration {
+            let shown = Set(localResults.map(\.id))
+            onlineResults = records.filter { !shown.contains($0.id) }.map(store)
+        }
+        let hits = await fromOpenFoodFacts
+        guard generation == searchGeneration else { return }
+        guard let hits else {
+            openFoodFactsFailed = true
+            return
+        }
+        let shownGtins = Set((localResults + onlineResults).compactMap(\.gtin))
+        openFoodFactsResults = hits.filter { !shownGtins.contains($0.gtin) }
+    }
+
+    /// What Open Food Facts finds in the user's languages and region; nil when it could not be asked.
+    nonisolated private static func hits(from source: any OpenFoodFactsSearching, for query: String) async -> [OpenFoodFactsHit]? {
+        try? await source.search(query, languages: Locale.preferredLanguages, region: Locale.current.region?.identifier)
+    }
+
+    /// A hit of Open Food Facts is looked up as a scanned barcode: the product sheet opens once Fitling has it.
+    func choose(_ hit: OpenFoodFactsHit) async {
+        guard lookingUpGtin == nil else { return }
+        lookingUpGtin = hit.gtin
+        defer { lookingUpGtin = nil }
+        await handleScan(hit.gtin)
     }
 
     /// One letter only searches this device: the list says to type on instead of "nothing found" (A2).

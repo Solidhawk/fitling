@@ -21,30 +21,39 @@ export function ProductThumbnail({ imageURL, name, size = 44 }: { imageURL?: str
   );
 }
 
-/** A product in a list: photo, name, brand, and kcal per 100 g or ml (ProductRow in LogFoodView.swift). */
+/**
+ * A product in a list: photo, name, brand, and kcal per 100 g or ml (ProductRow in LogFoodView.swift). While `busy`,
+ * the product is being looked up: a spinner instead of the kcal.
+ */
 export function ProductRow({
   name,
   brand,
   kcal100,
   unit,
   imageURL,
+  busy = false,
   onClick,
 }: {
   name: string;
   brand?: string;
   kcal100?: number;
-  unit: string;
+  unit?: string;
   imageURL?: string;
+  busy?: boolean;
   onClick: () => void;
 }) {
   return (
-    <button type="button" className="list-row list-row-button product-row" onClick={onClick}>
+    <button type="button" className="list-row list-row-button product-row" aria-busy={busy || undefined} onClick={onClick}>
       <ProductThumbnail imageURL={imageURL} name={name} />
       <span className="entry-text">
         <span>{name}</span>
         {brand && <span className="footnote secondary">{brand}</span>}
       </span>
-      {kcal100 !== undefined && <span className="footnote secondary tabular">{t("log.kcalPer100 %@ %@", decimal(kcal100, 0), unit)}</span>}
+      {busy ? (
+        <span className="spinner" role="progressbar" aria-label={t("common.loading")} />
+      ) : (
+        kcal100 !== undefined && unit && <span className="footnote secondary tabular">{t("log.kcalPer100 %@ %@", decimal(kcal100, 0), unit)}</span>
+      )}
     </button>
   );
 }
