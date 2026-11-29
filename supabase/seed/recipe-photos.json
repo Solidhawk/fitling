@@ -425,5 +425,75 @@
     "licence": "CC BY 2.0",
     "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
     "author": "Bart Everson"
+  },
+  "chicken-teriyaki": {
+    "file": "Teriyaki Chicken (2225347101).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Teriyaki_Chicken_(2225347101).jpg",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "David Pursehouse from Kawasaki, Japan"
+  },
+  "chicken-shawarma": {
+    "file": "Chicken Shwarama plate.jpeg",
+    "page": "https://commons.wikimedia.org/wiki/File:Chicken_Shwarama_plate.jpeg",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "User:CrunchySkies"
+  },
+  "pork-tenderloin-sprouts": {
+    "file": "Pork Tenderloin on cutting board.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Pork_Tenderloin_on_cutting_board.jpg",
+    "licence": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Taylorderek"
+  },
+  "steak-cauliflower-mash": {
+    "file": "Filet de bœuf (9066186143).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Filet_de_b%C5%93uf_(9066186143).jpg",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Mike65444"
+  },
+  "turkey-stir-fry": {
+    "file": "Beef and Pea Pod Stir Fry (4423896316).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Beef_and_Pea_Pod_Stir_Fry_(4423896316).jpg",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "jeffreyw"
+  },
+  "tandoori-chicken": {
+    "file": "TandooriChicken.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:TandooriChicken.jpg",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "AngMoKio"
+  },
+  "turkey-broccoli-bake": {
+    "file": "Nudelauflauf mit Hack und Brokkoli (3936368383).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Nudelauflauf_mit_Hack_und_Brokkoli_(3936368383).jpg",
+    "licence": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Katrin Gilger"
+  },
+  "cod-courgette-couscous": {
+    "file": "Cuisine of Spain-Bacalo al horno 001.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:Cuisine_of_Spain-Bacalo_al_horno_001.JPG",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Valdavia"
+  },
+  "quinoa-chicken-edamame": {
+    "file": "Vegan Quinoa Bowl (44040185371).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Vegan_Quinoa_Bowl_(44040185371).jpg",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Ella Olsson from Stockholm, Sweden"
+  },
+  "cottage-cheese-pancakes": {
+    "file": "Silver Dollar Pancakes with Blueberry (5076901336).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Silver_Dollar_Pancakes_with_Blueberry_(5076901336).jpg",
+    "licence": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "TheCulinaryGeek from Chicago, USA"
   }
 }

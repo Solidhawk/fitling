@@ -92,5 +92,15 @@ Alles hieronder mag in de app worden gebruikt onder de genoemde licentie. De app
 | Studentenhaver | [2021-01-06 12 15 43 Cranberry trail mix with cranberries, peanuts, raisins, walnuts, almonds, sunflower seeds, pepitas in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg](https://commons.wikimedia.org/wiki/File:2021-01-06_12_15_43_Cranberry_trail_mix_with_cranberries,_peanuts,_raisins,_walnuts,_almonds,_sunflower_seeds,_pepitas_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg) | Famartin | CC BY-SA 4.0 |
 | Fruitsalade | [Fruit salad (1).jpg](https://commons.wikimedia.org/wiki/File:Fruit_salad_(1).jpg) | Renee Comet (Photographer) | Public domain |
 | Edamame met citroen en chili | [Shelled edamame beans.jpg](https://commons.wikimedia.org/wiki/File:Shelled_edamame_beans.jpg) | Fumikas Sagisavas | CC0 |
+| Kip teriyaki met broccoli en zilvervliesrijst | [Teriyaki Chicken (2225347101).jpg](https://commons.wikimedia.org/wiki/File:Teriyaki_Chicken_(2225347101).jpg) | David Pursehouse from Kawasaki, Japan | CC BY 2.0 |
+| Kipshoarma met yoghurtsaus en salade | [Chicken Shwarama plate.jpeg](https://commons.wikimedia.org/wiki/File:Chicken_Shwarama_plate.jpeg) | User:CrunchySkies | CC BY-SA 3.0 |
+| Varkenshaas met spruitjes en zoete aardappel | [Pork Tenderloin on cutting board.jpg](https://commons.wikimedia.org/wiki/File:Pork_Tenderloin_on_cutting_board.jpg) | Taylorderek | CC BY 4.0 |
+| Biefstuk met bloemkoolpuree en sperziebonen | [Filet de bœuf (9066186143).jpg](https://commons.wikimedia.org/wiki/File:Filet_de_b%C5%93uf_(9066186143).jpg) | Mike65444 | CC BY-SA 2.0 |
+| Roerbak van kalkoen met paprika, champignons en rijst | [Beef and Pea Pod Stir Fry (4423896316).jpg](https://commons.wikimedia.org/wiki/File:Beef_and_Pea_Pod_Stir_Fry_(4423896316).jpg) | jeffreyw | CC BY 2.0 |
+| Kip tandoori met komkommerraita en rijst | [TandooriChicken.jpg](https://commons.wikimedia.org/wiki/File:TandooriChicken.jpg) | AngMoKio | CC BY-SA 3.0 |
+| Ovenschotel met kalkoengehakt, broccoli en mozzarella | [Nudelauflauf mit Hack und Brokkoli (3936368383).jpg](https://commons.wikimedia.org/wiki/File:Nudelauflauf_mit_Hack_und_Brokkoli_(3936368383).jpg) | Katrin Gilger | CC BY-SA 2.0 |
+| Kabeljauw met courgette, tomaat en couscous | [Cuisine of Spain-Bacalo al horno 001.JPG](https://commons.wikimedia.org/wiki/File:Cuisine_of_Spain-Bacalo_al_horno_001.JPG) | Valdavia | CC BY-SA 3.0 |
+| Quinoabowl met kip, edamame en broccoli | [Vegan Quinoa Bowl (44040185371).jpg](https://commons.wikimedia.org/wiki/File:Vegan_Quinoa_Bowl_(44040185371).jpg) | Ella Olsson from Stockholm, Sweden | CC BY 2.0 |
+| Pannenkoekjes van havermout en hüttenkäse | [Silver Dollar Pancakes with Blueberry (5076901336).jpg](https://commons.wikimedia.org/wiki/File:Silver_Dollar_Pancakes_with_Blueberry_(5076901336).jpg) | TheCulinaryGeek from Chicago, USA | CC BY 2.0 |
 
 De foto's zijn bijgesneden tot 4:3 en verkleind. Foto's onder CC BY-SA blijven onder CC BY-SA.

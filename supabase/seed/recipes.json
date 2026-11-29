@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "recipes": [
     {
       "id": "d27119e1-3945-5219-9748-6e9b40746f99",
@@ -8591,6 +8591,1561 @@
           "grams": 1.2,
           "aisle": "pantry",
           "fdcId": 171319
+        }
+      ]
+    },
+    {
+      "id": "9d64f3bb-0f27-55af-8e8f-9099cd247089",
+      "slug": "chicken-teriyaki",
+      "title": {
+        "nl": "Kip teriyaki met broccoli en zilvervliesrijst",
+        "en": "Chicken teriyaki with broccoli and brown rice",
+        "de": "Hähnchen-Teriyaki mit Brokkoli und Naturreis"
+      },
+      "servings": 3,
+      "cookMinutes": 30,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [
+        "meat",
+        "soy"
+      ],
+      "keepsWell": true,
+      "photo": "chicken-teriyaki",
+      "steps": {
+        "nl": [
+          "Kook de rijst volgens de verpakking.",
+          "Snijd de kipfilet in blokjes en de broccoli in roosjes. Rasp de gember en snijd de knoflook fijn.",
+          "Bak de kip in de olie in een wok of grote pan in 5 minuten rondom bruin.",
+          "Voeg broccoli, knoflook en gember toe en roerbak 4 minuten.",
+          "Roer sojasaus en honing erdoor en laat 2 minuten zacht koken, tot de saus om de kip glanst.",
+          "Serveer met de rijst en strooi de lente-ui in ringetjes erover."
+        ],
+        "en": [
+          "Cook the rice as the packet says.",
+          "Dice the chicken and cut the broccoli into florets. Grate the ginger and finely chop the garlic.",
+          "Brown the chicken in the oil in a wok or large pan for 5 minutes.",
+          "Add the broccoli, garlic and ginger and stir-fry for 4 minutes.",
+          "Stir in the soy sauce and honey and simmer for 2 minutes, until the sauce coats the chicken.",
+          "Serve with the rice and scatter the sliced spring onion over it."
+        ],
+        "de": [
+          "Den Reis nach Packungsangabe kochen.",
+          "Die Hähnchenbrust würfeln und den Brokkoli in Röschen teilen. Den Ingwer reiben und den Knoblauch fein hacken.",
+          "Das Hähnchen im Öl in einem Wok oder einer großen Pfanne 5 Minuten rundherum anbraten.",
+          "Brokkoli, Knoblauch und Ingwer dazugeben und 4 Minuten unter Rühren braten.",
+          "Sojasoße und Honig einrühren und 2 Minuten köcheln lassen, bis die Soße das Hähnchen glänzend überzieht.",
+          "Mit dem Reis servieren und die Frühlingszwiebel in Ringen darüberstreuen."
+        ]
+      },
+      "ingredients": [
+        {
+          "id": "551c3993-b378-55e1-8113-146529a675cf",
+          "name": {
+            "nl": "Zilvervliesrijst",
+            "en": "Brown rice",
+            "de": "Naturreis"
+          },
+          "quantity": 120,
+          "unit": "g",
+          "grams": 120,
+          "aisle": "pantry",
+          "fdcId": 169703
+        },
+        {
+          "id": "3a631fff-7bac-5415-ae8e-a84b74829f3c",
+          "name": {
+            "nl": "Kipfilet",
+            "en": "Chicken breast",
+            "de": "Hähnchenbrust"
+          },
+          "quantity": 600,
+          "unit": "g",
+          "grams": 600,
+          "aisle": "meat_fish",
+          "fdcId": 171077
+        },
+        {
+          "id": "2dcdb54d-d56a-593a-9ed9-c4e0836558ff",
+          "name": {
+            "nl": "Broccoli",
+            "en": "Broccoli",
+            "de": "Brokkoli"
+          },
+          "quantity": 450,
+          "unit": "g",
+          "grams": 450,
+          "aisle": "produce",
+          "fdcId": 170379
+        },
+        {
+          "id": "060fa4f7-ef95-5620-981f-494810d0c9af",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "grams": 13,
+          "aisle": "pantry",
+          "fdcId": 171413
+        },
+        {
+          "id": "7a100fe5-e930-5f37-ab11-b80d1ee984ee",
+          "name": {
+            "nl": "Knoflook",
+            "en": "Garlic",
+            "de": "Knoblauch"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "grams": 6,
+          "aisle": "produce",
+          "fdcId": 169230
+        },
+        {
+          "id": "db86eabe-b62d-5d2f-a825-159fedc697e4",
+          "name": {
+            "nl": "Verse gember",
+            "en": "Fresh ginger",
+            "de": "Frischer Ingwer"
+          },
+          "quantity": 10,
+          "unit": "g",
+          "grams": 10,
+          "aisle": "produce",
+          "fdcId": 169231
+        },
+        {
+          "id": "2da307b6-506e-58d0-a549-aea390a00be2",
+          "name": {
+            "nl": "Sojasaus (tamari)",
+            "en": "Soy sauce (tamari)",
+            "de": "Sojasoße (Tamari)"
+          },
+          "quantity": 3,
+          "unit": "tbsp",
+          "grams": 48,
+          "aisle": "pantry",
+          "fdcId": 174278
+        },
+        {
+          "id": "d0d78254-2e72-5348-8ed5-77a80c5257b8",
+          "name": {
+            "nl": "Honing",
+            "en": "Honey",
+            "de": "Honig"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "grams": 21,
+          "aisle": "pantry",
+          "fdcId": 169640
+        },
+        {
+          "id": "d6f3d278-0776-50dc-9bb7-b46992f20eda",
+          "name": {
+            "nl": "Lente-ui",
+            "en": "Spring onion",
+            "de": "Frühlingszwiebel"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "grams": 30,
+          "aisle": "produce",
+          "fdcId": 170005
+        }
+      ]
+    },
+    {
+      "id": "437e8ce4-dfcc-5e47-a8b0-c0123c1fe634",
+      "slug": "chicken-shawarma",
+      "title": {
+        "nl": "Kipshoarma met yoghurtsaus en salade",
+        "en": "Chicken shawarma with yoghurt sauce and salad",
+        "de": "Hähnchen-Schawarma mit Joghurtsoße und Salat"
+      },
+      "servings": 2,
+      "cookMinutes": 25,
+      "mealSlots": [
+        "lunch",
+        "dinner"
+      ],
+      "tags": [
+        "meat",
+        "dairy",
+        "gluten"
+      ],
+      "keepsWell": false,
+      "photo": "chicken-shawarma",
+      "steps": {
+        "nl": [
+          "Snijd de kipfilet in reepjes en meng ze met de olie, het paprikapoeder, de komijn en de kurkuma.",
+          "Bak de kip in een hete koekenpan in 6 tot 8 minuten gaar en bruin.",
+          "Pers de knoflook en roer hem met het citroensap door de yoghurt.",
+          "Snijd komkommer, tomaat, rode ui en sla en verdeel ze over twee kommen.",
+          "Rooster de pita, snijd hem in stukken en leg hem met de kip op de salade. Schep de yoghurtsaus erover."
+        ],
+        "en": [
+          "Cut the chicken into strips and mix with the oil, paprika, cumin and turmeric.",
+          "Fry the chicken in a hot frying pan for 6 to 8 minutes until cooked through and browned.",
+          "Crush the garlic and stir it into the yoghurt with the lemon juice.",
+          "Slice the cucumber, tomato, red onion and lettuce and divide between two bowls.",
+          "Toast the pitta, cut it into pieces and put it on the salad with the chicken. Spoon the yoghurt sauce over it."
+        ],
+        "de": [
+          "Die Hähnchenbrust in Streifen schneiden und mit Öl, Paprikapulver, Kreuzkümmel und Kurkuma mischen.",
+          "Das Hähnchen in einer heißen Pfanne 6 bis 8 Minuten braten, bis es gar und gebräunt ist.",
+          "Den Knoblauch pressen und mit dem Zitronensaft unter den Joghurt rühren.",
+          "Gurke, Tomate, rote Zwiebel und Salat schneiden und auf zwei Schalen verteilen.",
+          "Das Pita rösten, in Stücke schneiden und mit dem Hähnchen auf den Salat legen. Die Joghurtsoße darübergeben."
+        ]
+      },
+      "ingredients": [
+        {
+          "id": "44fd2615-5607-58fd-959b-01626cb8292d",
+          "name": {
+            "nl": "Kipfilet",
+            "en": "Chicken breast",
+            "de": "Hähnchenbrust"
+          },
+          "quantity": 400,
+          "unit": "g",
+          "grams": 400,
+          "aisle": "meat_fish",
+          "fdcId": 171077
+        },
+        {
+          "id": "97395ac9-54cd-597f-a7c4-2c90d66b63fd",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 2,
+          "unit": "tsp",
+          "grams": 8,
+          "aisle": "pantry",
+          "fdcId": 171413
+        },
+        {
+          "id": "aee7c658-e9f9-5527-9f1b-4c08aa2ce7a4",
+          "name": {
+            "nl": "Paprikapoeder",
+            "en": "Paprika",
+            "de": "Paprikapulver"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "grams": 2,
+          "aisle": "pantry",
+          "fdcId": 171329
+        },
+        {
+          "id": "7449f2d9-ce50-5e6b-a1c8-89a26ea9d194",
+          "name": {
+            "nl": "Komijn",
+            "en": "Cumin",
+            "de": "Kreuzkümmel"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "grams": 2,
+          "aisle": "pantry",
+          "fdcId": 170923
+        },
+        {
+          "id": "4e64723f-a96d-5edb-bddf-0097565073fb",
+          "name": {
+            "nl": "Kurkuma",
+            "en": "Turmeric",
+            "de": "Kurkuma"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "grams": 3,
+          "aisle": "pantry",
+          "fdcId": 172231
+        },
+        {
+          "id": "9e205619-9418-5cf8-9062-34ba73f6265f",
+          "name": {
+            "nl": "Knoflook",
+            "en": "Garlic",
+            "de": "Knoblauch"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "grams": 3,
+          "aisle": "produce",
+          "fdcId": 169230
+        },
+        {
+          "id": "a426eab8-2cf3-596b-b6c5-feeabe61dc5e",
+          "name": {
+            "nl": "Magere Griekse yoghurt",
+            "en": "Low-fat Greek yoghurt",
+            "de": "Fettarmer griechischer Joghurt"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "grams": 150,
+          "aisle": "dairy",
+          "fdcId": 170903
+        },
+        {
+          "id": "fa5b688a-95fc-5eb8-a3e9-b63ebccf736a",
+          "name": {
+            "nl": "Citroensap",
+            "en": "Lemon juice",
+            "de": "Zitronensaft"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "grams": 15,
+          "aisle": "produce",
+          "fdcId": 167747
+        },
+        {
+          "id": "b8e5cb65-0439-596d-b712-f6055733d2fc",
+          "name": {
+            "nl": "Komkommer",
+            "en": "Cucumber",
+            "de": "Gurke"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "grams": 150,
+          "aisle": "produce",
+          "fdcId": 168409
+        },
+        {
+          "id": "b1ad816e-68c0-5c63-97f9-779868a60742",
+          "name": {
+            "nl": "Tomaat",
+            "en": "Tomato",
+            "de": "Tomate"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "grams": 200,
+          "aisle": "produce",
+          "fdcId": 170457
+        },
+        {
+          "id": "7832f722-0239-597c-b689-90b436f84535",
+          "name": {
+            "nl": "Rode ui",
+            "en": "Red onion",
+            "de": "Rote Zwiebel"
+          },
+          "quantity": 0.5,
+          "unit": "piece",
+          "grams": 55,
+          "aisle": "produce",
+          "fdcId": 170000
+        },
+        {
+          "id": "9eab8796-5c6b-5f25-a2a4-6bb524f3c9ac",
+          "name": {
+            "nl": "Romaine sla",
+            "en": "Romaine lettuce",
+            "de": "Römersalat"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "grams": 100,
+          "aisle": "produce",
+          "fdcId": 169247
+        },
+        {
+          "id": "23e55eab-54a8-5692-9f79-9370bb8a85b7",
+          "name": {
+            "nl": "Volkoren pita",
+            "en": "Wholemeal pitta",
+            "de": "Vollkorn-Pita"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "grams": 64,
+          "aisle": "bakery",
+          "fdcId": 174916
+        }
+      ]
+    },
+    {
+      "id": "10054ce4-dae1-5f43-b8d2-ed4a896d722e",
+      "slug": "pork-tenderloin-sprouts",
+      "title": {
+        "nl": "Varkenshaas met spruitjes en zoete aardappel",
+        "en": "Pork tenderloin with Brussels sprouts and sweet potato",
+        "de": "Schweinefilet mit Rosenkohl und Süßkartoffel"
+      },
+      "servings": 2,
+      "cookMinutes": 40,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [
+        "meat"
+      ],
+      "keepsWell": true,
+      "photo": "pork-tenderloin-sprouts",
+      "steps": {
+        "nl": [
+          "Verwarm de oven voor op 200 °C.",
+          "Schil de zoete aardappel, snijd hem in blokjes en halveer de spruitjes. Meng ze op een bakplaat met de helft van de olie en rooster ze 25 minuten.",
+          "Wrijf de varkenshaas in met het paprikapoeder en bak hem in de rest van de olie in 3 minuten rondom bruin.",
+          "Leg het vlees de laatste 12 minuten op de bakplaat bij de groente, tot het van binnen net gaar is.",
+          "Laat het 5 minuten rusten, snijd het in plakken en serveer met de groente."
+        ],
+        "en": [
+          "Preheat the oven to 200 °C.",
+          "Peel the sweet potato, cut it into cubes and halve the sprouts. Toss them on a baking tray with half the oil and roast for 25 minutes.",
+          "Rub the tenderloin with the paprika and brown it all over in the rest of the oil for 3 minutes.",
+          "Put the meat on the tray with the vegetables for the last 12 minutes, until it is just cooked inside.",
+          "Rest it for 5 minutes, slice it and serve with the vegetables."
+        ],
+        "de": [
+          "Den Backofen auf 200 °C vorheizen.",
+          "Die Süßkartoffel schälen und würfeln, den Rosenkohl halbieren. Beides auf einem Blech mit der Hälfte des Öls mischen und 25 Minuten rösten.",
+          "Das Schweinefilet mit dem Paprikapulver einreiben und im restlichen Öl 3 Minuten rundherum anbraten.",
+          "Das Fleisch für die letzten 12 Minuten zum Gemüse aufs Blech legen, bis es innen gerade gar ist.",
+          "5 Minuten ruhen lassen, in Scheiben schneiden und mit dem Gemüse servieren."
+        ]
+      },
+      "ingredients": [
+        {
+          "id": "0d6c3ee6-0df2-5ffa-afa7-d170fec9fdcf",
+          "name": {
+            "nl": "Zoete aardappel",
+            "en": "Sweet potato",
+            "de": "Süßkartoffel"
+          },
+          "quantity": 400,
+          "unit": "g",
+          "grams": 400,
+          "aisle": "produce",
+          "fdcId": 168482
+        },
+        {
+          "id": "44ed4981-b468-5995-99ea-94edac2b200c",
+          "name": {
+            "nl": "Spruitjes",
+            "en": "Brussels sprouts",
+            "de": "Rosenkohl"
+          },
+          "quantity": 400,
+          "unit": "g",
+          "grams": 400,
+          "aisle": "produce",
+          "fdcId": 170383
+        },
+        {
+          "id": "b87dda2a-6feb-5d9e-89c9-8c78fc773ea6",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "grams": 13,
+          "aisle": "pantry",
+          "fdcId": 171413
+        },
+        {
+          "id": "7861c8f3-330f-5817-b7f9-1444be66376a",
+          "name": {
+            "nl": "Varkenshaas",
+            "en": "Pork tenderloin",
+            "de": "Schweinefilet"
+          },
+          "quantity": 500,
+          "unit": "g",
+          "grams": 500,
+          "aisle": "meat_fish",
+          "fdcId": 168249
+        },
+        {
+          "id": "2f85b0e2-82ab-58ff-bbb1-047597dedd43",
+          "name": {
+            "nl": "Paprikapoeder",
+            "en": "Paprika",
+            "de": "Paprikapulver"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "grams": 2,
+          "aisle": "pantry",
+          "fdcId": 171329
+        }
+      ]
+    },
+    {
+      "id": "c0975184-2b53-5bf2-93b0-7ec5ff9aca23",
+      "slug": "steak-cauliflower-mash",
+      "title": {
+        "nl": "Biefstuk met bloemkoolpuree en sperziebonen",
+        "en": "Steak with cauliflower mash and green beans",
+        "de": "Steak mit Blumenkohlpüree und grünen Bohnen"
+      },
+      "servings": 2,
+      "cookMinutes": 30,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [
+        "meat",
+        "dairy"
+      ],
+      "keepsWell": false,
+      "photo": "steak-cauliflower-mash",
+      "steps": {
+        "nl": [
+          "Snijd de bloemkool in roosjes en kook ze in 12 minuten zacht.",
+          "Kook de sperziebonen in 8 minuten beetgaar.",
+          "Giet de bloemkool af en pureer hem met de melk en de boter. Breng op smaak met peper en zout.",
+          "Bak de biefstuk in de olie in een hete pan 2 tot 3 minuten per kant, of naar smaak.",
+          "Laat het vlees 3 minuten rusten en serveer met de puree en de bonen."
+        ],
+        "en": [
+          "Cut the cauliflower into florets and boil for 12 minutes until soft.",
+          "Boil the green beans for 8 minutes until just tender.",
+          "Drain the cauliflower and mash it with the milk and butter. Season with salt and pepper.",
+          "Fry the steak in the oil in a hot pan for 2 to 3 minutes per side, or to taste.",
+          "Rest the meat for 3 minutes and serve with the mash and the beans."
+        ],
+        "de": [
+          "Den Blumenkohl in Röschen teilen und in 12 Minuten weich kochen.",
+          "Die grünen Bohnen in 8 Minuten bissfest kochen.",
+          "Den Blumenkohl abgießen und mit Milch und Butter pürieren. Mit Salz und Pfeffer abschmecken.",
+          "Das Steak im Öl in einer heißen Pfanne 2 bis 3 Minuten pro Seite braten, oder nach Geschmack.",
+          "Das Fleisch 3 Minuten ruhen lassen und mit dem Püree und den Bohnen servieren."
+        ]
+      },
+      "ingredients": [
+        {
+          "id": "9d95c132-d3b9-5836-9b5b-67064975d50d",
+          "name": {
+            "nl": "Bloemkool",
+            "en": "Cauliflower",
+            "de": "Blumenkohl"
+          },
+          "quantity": 600,
+          "unit": "g",
+          "grams": 600,
+          "aisle": "produce",
+          "fdcId": 169986
+        },
+        {
+          "id": "f89f35db-9e51-5b55-a2ad-58eb16c83038",
+          "name": {
+            "nl": "Sperziebonen",
+            "en": "Green beans",
+            "de": "Grüne Bohnen"
+          },
+          "quantity": 300,
+          "unit": "g",
+          "grams": 300,
+          "aisle": "produce",
+          "fdcId": 169961
+        },
+        {
+          "id": "8bea4bad-58cc-5683-8d00-6af922f6a015",
+          "name": {
+            "nl": "Halfvolle melk",
+            "en": "Semi-skimmed milk",
+            "de": "Fettarme Milch"
+          },
+          "quantity": 50,
+          "unit": "ml",
+          "grams": 50,
+          "aisle": "dairy",
+          "fdcId": 171267
+        },
+        {
+          "id": "6c59765d-95d6-5f51-a533-de88539c1ab6",
+          "name": {
+            "nl": "Roomboter",
+            "en": "Butter",
+            "de": "Butter"
+          },
+          "quantity": 10,
+          "unit": "g",
+          "grams": 10,
+          "aisle": "dairy",
+          "fdcId": 173410
+        },
+        {
+          "id": "1f678922-1b63-5888-bba8-5c712d6cfa58",
+          "name": {
+            "nl": "Biefstuk",
+            "en": "Sirloin steak",
+            "de": "Rindersteak"
+          },
+          "quantity": 400,
+          "unit": "g",
+          "grams": 400,
+          "aisle": "meat_fish",
+          "fdcId": 174055
+        },
+        {
+          "id": "cf099a2e-5638-5229-a441-b883264c7449",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "grams": 13,
+          "aisle": "pantry",
+          "fdcId": 171413
+        }
+      ]
+    },
+    {
+      "id": "0750b035-11f5-50ee-8a91-8f0b0c9b8ebe",
+      "slug": "turkey-stir-fry",
+      "title": {
+        "nl": "Roerbak van kalkoen met paprika, champignons en rijst",
+        "en": "Turkey stir-fry with pepper, mushrooms and rice",
+        "de": "Putenpfanne mit Paprika, Champignons und Reis"
+      },
+      "servings": 3,
+      "cookMinutes": 25,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [
+        "meat",
+        "soy"
+      ],
+      "keepsWell": true,
+      "photo": "turkey-stir-fry",
+      "steps": {
+        "nl": [
+          "Kook de rijst volgens de verpakking.",
+          "Snijd de kalkoen in reepjes, de ui en de paprika in repen en de champignons in plakjes.",
+          "Bak de kalkoen in de olie in een wok in 4 minuten rondom bruin en schep hem uit de pan.",
+          "Roerbak ui, paprika en champignons 5 minuten. Voeg de knoflook en de geraspte gember toe en bak 1 minuut mee.",
+          "Doe de kalkoen terug, roer de sojasaus erdoor en serveer met de rijst."
+        ],
+        "en": [
+          "Cook the rice as the packet says.",
+          "Cut the turkey into strips, the onion and pepper into slices and the mushrooms into thin slices.",
+          "Brown the turkey in the oil in a wok for 4 minutes and take it out of the pan.",
+          "Stir-fry the onion, pepper and mushrooms for 5 minutes. Add the garlic and grated ginger and fry for 1 minute more.",
+          "Return the turkey, stir in the soy sauce and serve with the rice."
+        ],
+        "de": [
+          "Den Reis nach Packungsangabe kochen.",
+          "Die Putenbrust in Streifen, Zwiebel und Paprika in Streifen und die Champignons in Scheiben schneiden.",
+          "Die Pute im Öl im Wok 4 Minuten rundherum anbraten und herausnehmen.",
+          "Zwiebel, Paprika und Champignons 5 Minuten unter Rühren braten. Knoblauch und geriebenen Ingwer dazugeben und 1 Minute mitbraten.",
+          "Die Pute zurück in den Wok geben, die Sojasoße einrühren und mit dem Reis servieren."
+        ]
+      },
+      "ingredients": [
+        {
+          "id": "575841e1-e197-5dca-b6d4-d16faa9f75fb",
+          "name": {
+            "nl": "Zilvervliesrijst",
+            "en": "Brown rice",
+            "de": "Naturreis"
+          },
+          "quantity": 120,
+          "unit": "g",
+          "grams": 120,
+          "aisle": "pantry",
+          "fdcId": 169703
+        },
+        {
+          "id": "6c7fb801-ed6a-5cb4-864b-57cf26fed700",
+          "name": {
+            "nl": "Kalkoenfilet",
+            "en": "Turkey breast",
+            "de": "Putenbrust"
+          },
+          "quantity": 500,
+          "unit": "g",
+          "grams": 500,
+          "aisle": "meat_fish",
+          "fdcId": 171098
+        },
+        {
+          "id": "d2197b30-f144-5ab0-b545-db04471a9d44",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "grams": 13,
+          "aisle": "pantry",
+          "fdcId": 171413
+        },
+        {
+          "id": "5967c0db-fa32-58d5-85be-6cfc140f9608",
+          "name": {
+            "nl": "Ui",
+            "en": "Onion",
+            "de": "Zwiebel"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "grams": 110,
+          "aisle": "produce",
+          "fdcId": 170000
+        },
+        {
+          "id": "39205a15-e499-5a33-b40c-9d44890bdf71",
+          "name": {
+            "nl": "Rode paprika",
+            "en": "Red pepper",
+            "de": "Rote Paprika"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "grams": 300,
+          "aisle": "produce",
+          "fdcId": 170108
+        },
+        {
+          "id": "1f2ab050-59a4-5266-9bbc-b13dadfab36f",
+          "name": {
+            "nl": "Champignons",
+            "en": "Mushrooms",
+            "de": "Champignons"
+          },
+          "quantity": 250,
+          "unit": "g",
+          "grams": 250,
+          "aisle": "produce",
+          "fdcId": 169251
+        },
+        {
+          "id": "116ab94e-7486-5040-b0e3-75efc4e3a8ea",
+          "name": {
+            "nl": "Knoflook",
+            "en": "Garlic",
+            "de": "Knoblauch"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "grams": 6,
+          "aisle": "produce",
+          "fdcId": 169230
+        },
+        {
+          "id": "bd661817-d51a-5948-bd7a-de70018ddace",
+          "name": {
+            "nl": "Verse gember",
+            "en": "Fresh ginger",
+            "de": "Frischer Ingwer"
+          },
+          "quantity": 10,
+          "unit": "g",
+          "grams": 10,
+          "aisle": "produce",
+          "fdcId": 169231
+        },
+        {
+          "id": "8e3f50b6-cf92-5528-9bcd-705ebd196457",
+          "name": {
+            "nl": "Sojasaus (tamari)",
+            "en": "Soy sauce (tamari)",
+            "de": "Sojasoße (Tamari)"
+          },
+          "quantity": 2,
+          "unit": "tbsp",
+          "grams": 32,
+          "aisle": "pantry",
+          "fdcId": 174278
+        }
+      ]
+    },
+    {
+      "id": "ac2347df-2691-5b1e-976e-5847abd76760",
+      "slug": "tandoori-chicken",
+      "title": {
+        "nl": "Kip tandoori met komkommerraita en rijst",
+        "en": "Tandoori chicken with cucumber raita and rice",
+        "de": "Tandoori-Hähnchen mit Gurken-Raita und Reis"
+      },
+      "servings": 3,
+      "cookMinutes": 40,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [
+        "meat",
+        "dairy"
+      ],
+      "keepsWell": true,
+      "photo": "tandoori-chicken",
+      "steps": {
+        "nl": [
+          "Meng 150 g van de yoghurt met het kerriepoeder, het paprikapoeder, de komijn, het citroensap, de geperste knoflook en de geraspte gember.",
+          "Snijd de kipfilet in grote stukken, schep ze door de marinade en laat ze minstens 15 minuten staan.",
+          "Kook de rijst volgens de verpakking. Verwarm de oven voor op 220 °C.",
+          "Leg de kip op een bakplaat met bakpapier en rooster hem 18 tot 20 minuten, tot hij gaar is en bruine randjes heeft.",
+          "Rasp de komkommer, knijp het vocht eruit en roer hem met de rest van de yoghurt en de gehakte koriander tot raita.",
+          "Serveer de kip met de rijst en de raita."
+        ],
+        "en": [
+          "Mix 150 g of the yoghurt with the curry powder, paprika, cumin, lemon juice, crushed garlic and grated ginger.",
+          "Cut the chicken into large pieces, coat them in the marinade and leave for at least 15 minutes.",
+          "Cook the rice as the packet says. Preheat the oven to 220 °C.",
+          "Lay the chicken on a lined baking tray and roast for 18 to 20 minutes, until cooked through and browned at the edges.",
+          "Grate the cucumber, squeeze out the liquid and stir it into the rest of the yoghurt with the chopped coriander to make raita.",
+          "Serve the chicken with the rice and the raita."
+        ],
+        "de": [
+          "150 g des Joghurts mit Currypulver, Paprikapulver, Kreuzkümmel, Zitronensaft, gepresstem Knoblauch und geriebenem Ingwer verrühren.",
+          "Die Hähnchenbrust in große Stücke schneiden, in der Marinade wenden und mindestens 15 Minuten ziehen lassen.",
+          "Den Reis nach Packungsangabe kochen. Den Backofen auf 220 °C vorheizen.",
+          "Das Hähnchen auf ein Blech mit Backpapier legen und 18 bis 20 Minuten rösten, bis es gar ist und braune Ränder hat.",
+          "Die Gurke reiben, die Flüssigkeit ausdrücken und mit dem restlichen Joghurt und dem gehackten Koriander zu Raita verrühren.",
+          "Das Hähnchen mit dem Reis und der Raita servieren."
+        ]
+      },
+      "ingredients": [
+        {
+          "id": "f54d2f2f-0b91-5f20-9e27-3b5c4f2fae22",
+          "name": {
+            "nl": "Magere Griekse yoghurt",
+            "en": "Low-fat Greek yoghurt",
+            "de": "Fettarmer griechischer Joghurt"
+          },
+          "quantity": 250,
+          "unit": "g",
+          "grams": 250,
+          "aisle": "dairy",
+          "fdcId": 170903
+        },
+        {
+          "id": "b474f1ca-73e7-5e38-b7aa-c33fb78d1926",
+          "name": {
+            "nl": "Kerriepoeder",
+            "en": "Curry powder",
+            "de": "Currypulver"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "grams": 6,
+          "aisle": "pantry",
+          "fdcId": 170924
+        },
+        {
+          "id": "fab6fdf8-3586-587f-9732-7cdd2e94984c",
+          "name": {
+            "nl": "Paprikapoeder",
+            "en": "Paprika",
+            "de": "Paprikapulver"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "grams": 2,
+          "aisle": "pantry",
+          "fdcId": 171329
+        },
+        {
+          "id": "3a84bc46-d22e-5195-b822-61f79b1a85bd",
+          "name": {
+            "nl": "Komijn",
+            "en": "Cumin",
+            "de": "Kreuzkümmel"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "grams": 2,
+          "aisle": "pantry",
+          "fdcId": 170923
+        },
+        {
+          "id": "babfb6ad-ce83-5f1a-b335-efa914f35488",
+          "name": {
+            "nl": "Citroensap",
+            "en": "Lemon juice",
+            "de": "Zitronensaft"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "grams": 15,
+          "aisle": "produce",
+          "fdcId": 167747
+        },
+        {
+          "id": "a94989b3-3540-5e58-86f2-b82c659f5cd4",
+          "name": {
+            "nl": "Knoflook",
+            "en": "Garlic",
+            "de": "Knoblauch"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "grams": 6,
+          "aisle": "produce",
+          "fdcId": 169230
+        },
+        {
+          "id": "0ec34cf5-6860-5969-89cb-a7763bc1729e",
+          "name": {
+            "nl": "Verse gember",
+            "en": "Fresh ginger",
+            "de": "Frischer Ingwer"
+          },
+          "quantity": 10,
+          "unit": "g",
+          "grams": 10,
+          "aisle": "produce",
+          "fdcId": 169231
+        },
+        {
+          "id": "d3b092dc-371c-5131-84ce-4229d9bfd47d",
+          "name": {
+            "nl": "Kipfilet",
+            "en": "Chicken breast",
+            "de": "Hähnchenbrust"
+          },
+          "quantity": 500,
+          "unit": "g",
+          "grams": 500,
+          "aisle": "meat_fish",
+          "fdcId": 171077
+        },
+        {
+          "id": "05b19a87-85cb-5be3-955c-d01aa7f3fe54",
+          "name": {
+            "nl": "Witte rijst",
+            "en": "White rice",
+            "de": "Weißer Reis"
+          },
+          "quantity": 120,
+          "unit": "g",
+          "grams": 120,
+          "aisle": "pantry",
+          "fdcId": 168877
+        },
+        {
+          "id": "64982802-c4ab-55cd-bc81-d864c447f13e",
+          "name": {
+            "nl": "Komkommer",
+            "en": "Cucumber",
+            "de": "Gurke"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "grams": 200,
+          "aisle": "produce",
+          "fdcId": 168409
+        },
+        {
+          "id": "937a5dca-cd7a-5c22-ae74-95b56253c5b8",
+          "name": {
+            "nl": "Verse koriander",
+            "en": "Fresh coriander",
+            "de": "Frischer Koriander"
+          },
+          "quantity": 10,
+          "unit": "g",
+          "grams": 10,
+          "aisle": "produce",
+          "fdcId": 169997
+        }
+      ]
+    },
+    {
+      "id": "33834a72-cffd-5f70-8c05-d1c0ce6fd305",
+      "slug": "turkey-broccoli-bake",
+      "title": {
+        "nl": "Ovenschotel met kalkoengehakt, broccoli en mozzarella",
+        "en": "Turkey mince bake with broccoli and mozzarella",
+        "de": "Auflauf mit Putenhack, Brokkoli und Mozzarella"
+      },
+      "servings": 3,
+      "cookMinutes": 40,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [
+        "meat",
+        "dairy"
+      ],
+      "keepsWell": true,
+      "photo": "turkey-broccoli-bake",
+      "steps": {
+        "nl": [
+          "Verwarm de oven voor op 200 °C.",
+          "Snipper de ui en de knoflook en bak ze zacht in de olie. Bak het gehakt mee tot het rul is.",
+          "Roer de tomatenblokjes en de oregano erdoor en laat 5 minuten zacht koken.",
+          "Kook de broccoliroosjes 3 minuten en leg ze in een ovenschaal.",
+          "Schep de gehaktsaus over de broccoli, scheur de mozzarella erover en bak 20 minuten in de oven."
+        ],
+        "en": [
+          "Preheat the oven to 200 °C.",
+          "Chop the onion and garlic and soften them in the oil. Add the mince and fry until browned and crumbly.",
+          "Stir in the chopped tomatoes and oregano and simmer for 5 minutes.",
+          "Boil the broccoli florets for 3 minutes and put them in an oven dish.",
+          "Spoon the mince sauce over the broccoli, tear the mozzarella over the top and bake for 20 minutes."
+        ],
+        "de": [
+          "Den Backofen auf 200 °C vorheizen.",
+          "Zwiebel und Knoblauch fein hacken und im Öl weich dünsten. Das Hackfleisch dazugeben und krümelig braten.",
+          "Die gehackten Tomaten und den Oregano einrühren und 5 Minuten köcheln lassen.",
+          "Die Brokkoliröschen 3 Minuten kochen und in eine Auflaufform legen.",
+          "Die Hacksoße über den Brokkoli geben, den Mozzarella darüberzupfen und 20 Minuten im Ofen backen."
+        ]
+      },
+      "ingredients": [
+        {
+          "id": "74216b3a-2a50-5cc3-afd1-dffc123fd369",
+          "name": {
+            "nl": "Ui",
+            "en": "Onion",
+            "de": "Zwiebel"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "grams": 110,
+          "aisle": "produce",
+          "fdcId": 170000
+        },
+        {
+          "id": "8ad8c481-1c0d-5210-a9e3-20adf7bfd1ba",
+          "name": {
+            "nl": "Knoflook",
+            "en": "Garlic",
+            "de": "Knoblauch"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "grams": 6,
+          "aisle": "produce",
+          "fdcId": 169230
+        },
+        {
+          "id": "4a4b1a8d-01ef-5fe1-8561-021337ac1988",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "grams": 4,
+          "aisle": "pantry",
+          "fdcId": 171413
+        },
+        {
+          "id": "144578a8-8089-54fa-831a-328bd7f9c4ff",
+          "name": {
+            "nl": "Kalkoengehakt",
+            "en": "Turkey mince",
+            "de": "Putenhackfleisch"
+          },
+          "quantity": 500,
+          "unit": "g",
+          "grams": 500,
+          "aisle": "meat_fish",
+          "fdcId": 172850
+        },
+        {
+          "id": "08adea94-550f-5008-96ea-898784cb3060",
+          "name": {
+            "nl": "Tomatenblokjes uit blik",
+            "en": "Canned chopped tomatoes",
+            "de": "Gehackte Tomaten aus der Dose"
+          },
+          "quantity": 400,
+          "unit": "g",
+          "grams": 400,
+          "aisle": "pantry",
+          "fdcId": 170501
+        },
+        {
+          "id": "161df79b-c7a5-54b0-8a25-b5f158f87b96",
+          "name": {
+            "nl": "Gedroogde oregano",
+            "en": "Dried oregano",
+            "de": "Getrockneter Oregano"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "grams": 1,
+          "aisle": "pantry",
+          "fdcId": 171328
+        },
+        {
+          "id": "c857d971-ae33-56b0-855e-26321d58fe3e",
+          "name": {
+            "nl": "Broccoli",
+            "en": "Broccoli",
+            "de": "Brokkoli"
+          },
+          "quantity": 400,
+          "unit": "g",
+          "grams": 400,
+          "aisle": "produce",
+          "fdcId": 170379
+        },
+        {
+          "id": "79f008a8-cfa6-5eb8-a5eb-a33eeb27fb28",
+          "name": {
+            "nl": "Mozzarella",
+            "en": "Mozzarella",
+            "de": "Mozzarella"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "grams": 100,
+          "aisle": "dairy",
+          "fdcId": 170847
+        }
+      ]
+    },
+    {
+      "id": "338483f6-7969-54f7-9f2c-742ce7d6d1e6",
+      "slug": "cod-courgette-couscous",
+      "title": {
+        "nl": "Kabeljauw met courgette, tomaat en couscous",
+        "en": "Cod with courgette, tomato and couscous",
+        "de": "Kabeljau mit Zucchini, Tomate und Couscous"
+      },
+      "servings": 2,
+      "cookMinutes": 25,
+      "mealSlots": [
+        "dinner"
+      ],
+      "tags": [
+        "fish",
+        "gluten"
+      ],
+      "keepsWell": false,
+      "photo": "cod-courgette-couscous",
+      "steps": {
+        "nl": [
+          "Giet de hete bouillon over de couscous, dek af en laat 5 minuten wellen.",
+          "Snijd de courgette in halve plakken en halveer de tomaatjes.",
+          "Bak de courgette in de helft van de olie 5 minuten. Voeg de tomaatjes en de geperste knoflook toe en bak 2 minuten mee.",
+          "Bak de kabeljauw in de rest van de olie in een andere pan 3 tot 4 minuten per kant, tot hij net uit elkaar valt.",
+          "Maak de couscous los met een vork en roer het citroensap en de gescheurde basilicum erdoor. Serveer met de groente en de vis."
+        ],
+        "en": [
+          "Pour the hot stock over the couscous, cover and leave for 5 minutes.",
+          "Cut the courgette into half-moons and halve the tomatoes.",
+          "Fry the courgette in half the oil for 5 minutes. Add the tomatoes and crushed garlic and fry for 2 minutes more.",
+          "Fry the cod in the rest of the oil in another pan for 3 to 4 minutes per side, until it just flakes.",
+          "Fluff the couscous with a fork and stir in the lemon juice and torn basil. Serve with the vegetables and the fish."
+        ],
+        "de": [
+          "Die heiße Brühe über den Couscous gießen, abdecken und 5 Minuten quellen lassen.",
+          "Die Zucchini in Halbmonde schneiden und die Tomaten halbieren.",
+          "Die Zucchini in der Hälfte des Öls 5 Minuten braten. Tomaten und gepressten Knoblauch dazugeben und 2 Minuten mitbraten.",
+          "Den Kabeljau im restlichen Öl in einer zweiten Pfanne 3 bis 4 Minuten pro Seite braten, bis er gerade zerfällt.",
+          "Den Couscous mit einer Gabel auflockern und Zitronensaft und gezupftes Basilikum unterrühren. Mit dem Gemüse und dem Fisch servieren."
+        ]
+      },
+      "ingredients": [
+        {
+          "id": "4e89ba58-3178-50e9-9f19-a2edbf2abd9a",
+          "name": {
+            "nl": "Couscous",
+            "en": "Couscous",
+            "de": "Couscous"
+          },
+          "quantity": 100,
+          "unit": "g",
+          "grams": 100,
+          "aisle": "pantry",
+          "fdcId": 169699
+        },
+        {
+          "id": "6424ef05-d01b-5465-83fa-68698961b472",
+          "name": {
+            "nl": "Groentebouillon",
+            "en": "Vegetable stock",
+            "de": "Gemüsebrühe"
+          },
+          "quantity": 150,
+          "unit": "ml",
+          "grams": 150,
+          "aisle": "pantry",
+          "fdcId": 171583
+        },
+        {
+          "id": "f3c4efe1-1ad2-56d4-bb37-1e56ccfa5218",
+          "name": {
+            "nl": "Courgette",
+            "en": "Courgette",
+            "de": "Zucchini"
+          },
+          "quantity": 300,
+          "unit": "g",
+          "grams": 300,
+          "aisle": "produce",
+          "fdcId": 169291
+        },
+        {
+          "id": "6af70927-ae4d-5130-934f-e31ac4360d78",
+          "name": {
+            "nl": "Cherrytomaten",
+            "en": "Cherry tomatoes",
+            "de": "Kirschtomaten"
+          },
+          "quantity": 250,
+          "unit": "g",
+          "grams": 250,
+          "aisle": "produce",
+          "fdcId": 170457
+        },
+        {
+          "id": "60e67c7c-86b3-564e-b415-6a5c89df3bf3",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "grams": 13,
+          "aisle": "pantry",
+          "fdcId": 171413
+        },
+        {
+          "id": "5fd8d441-ca77-56ae-a2c2-6f426d1953d4",
+          "name": {
+            "nl": "Knoflook",
+            "en": "Garlic",
+            "de": "Knoblauch"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "grams": 3,
+          "aisle": "produce",
+          "fdcId": 169230
+        },
+        {
+          "id": "f112fd8c-3b32-5cbb-94f9-3cb2cfc7eee0",
+          "name": {
+            "nl": "Kabeljauwfilet",
+            "en": "Cod fillet",
+            "de": "Kabeljaufilet"
+          },
+          "quantity": 400,
+          "unit": "g",
+          "grams": 400,
+          "aisle": "meat_fish",
+          "fdcId": 171955
+        },
+        {
+          "id": "5b105b91-f71b-5473-9293-17ebff762a58",
+          "name": {
+            "nl": "Citroensap",
+            "en": "Lemon juice",
+            "de": "Zitronensaft"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "grams": 15,
+          "aisle": "produce",
+          "fdcId": 167747
+        },
+        {
+          "id": "4e9d541b-2444-5fdb-be2e-feb62abf5517",
+          "name": {
+            "nl": "Verse basilicum",
+            "en": "Fresh basil",
+            "de": "Frisches Basilikum"
+          },
+          "quantity": 10,
+          "unit": "g",
+          "grams": 10,
+          "aisle": "produce",
+          "fdcId": 172232
+        }
+      ]
+    },
+    {
+      "id": "26d6de58-0d91-564d-bb67-1922dfa17ab9",
+      "slug": "quinoa-chicken-edamame",
+      "title": {
+        "nl": "Quinoabowl met kip, edamame en broccoli",
+        "en": "Quinoa bowl with chicken, edamame and broccoli",
+        "de": "Quinoa-Bowl mit Hähnchen, Edamame und Brokkoli"
+      },
+      "servings": 2,
+      "cookMinutes": 25,
+      "mealSlots": [
+        "lunch",
+        "dinner"
+      ],
+      "tags": [
+        "meat",
+        "soy"
+      ],
+      "keepsWell": true,
+      "photo": "quinoa-chicken-edamame",
+      "steps": {
+        "nl": [
+          "Kook de quinoa volgens de verpakking.",
+          "Kook de edamame en de broccoliroosjes samen 4 minuten en spoel ze kort koud.",
+          "Snijd de kipfilet in reepjes en bak ze in de olie in 6 minuten gaar.",
+          "Meng de quinoa, de groente en de kip met de sojasaus en het citroensap en strooi de lente-ui in ringetjes erover."
+        ],
+        "en": [
+          "Cook the quinoa as the packet says.",
+          "Boil the edamame and broccoli florets together for 4 minutes and rinse briefly under cold water.",
+          "Cut the chicken into strips and fry in the oil for 6 minutes until cooked through.",
+          "Mix the quinoa, vegetables and chicken with the soy sauce and lemon juice and scatter the sliced spring onion over it."
+        ],
+        "de": [
+          "Die Quinoa nach Packungsangabe kochen.",
+          "Edamame und Brokkoliröschen zusammen 4 Minuten kochen und kurz kalt abspülen.",
+          "Die Hähnchenbrust in Streifen schneiden und im Öl in 6 Minuten gar braten.",
+          "Quinoa, Gemüse und Hähnchen mit Sojasoße und Zitronensaft mischen und die Frühlingszwiebel in Ringen darüberstreuen."
+        ]
+      },
+      "ingredients": [
+        {
+          "id": "ac983e5c-a280-5d7c-afeb-1a5251aad7e7",
+          "name": {
+            "nl": "Quinoa",
+            "en": "Quinoa",
+            "de": "Quinoa"
+          },
+          "quantity": 80,
+          "unit": "g",
+          "grams": 80,
+          "aisle": "pantry",
+          "fdcId": 168874
+        },
+        {
+          "id": "5f6b3dde-9a90-543f-ac1d-5ee12029392a",
+          "name": {
+            "nl": "Gepelde edamame",
+            "en": "Shelled edamame",
+            "de": "Geschälte Edamame"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "grams": 150,
+          "aisle": "frozen",
+          "fdcId": 168410
+        },
+        {
+          "id": "244b2d6b-e407-533e-972b-8a914988a3b4",
+          "name": {
+            "nl": "Broccoli",
+            "en": "Broccoli",
+            "de": "Brokkoli"
+          },
+          "quantity": 200,
+          "unit": "g",
+          "grams": 200,
+          "aisle": "produce",
+          "fdcId": 170379
+        },
+        {
+          "id": "052bb6eb-f1e2-5bda-9196-37afdaf79740",
+          "name": {
+            "nl": "Kipfilet",
+            "en": "Chicken breast",
+            "de": "Hähnchenbrust"
+          },
+          "quantity": 300,
+          "unit": "g",
+          "grams": 300,
+          "aisle": "meat_fish",
+          "fdcId": 171077
+        },
+        {
+          "id": "dd049eed-b190-5341-a26d-c51f2a2f24c4",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "grams": 4,
+          "aisle": "pantry",
+          "fdcId": 171413
+        },
+        {
+          "id": "0bcabd3e-fdf2-567e-a256-9b25a0dbc73f",
+          "name": {
+            "nl": "Sojasaus (tamari)",
+            "en": "Soy sauce (tamari)",
+            "de": "Sojasoße (Tamari)"
+          },
+          "quantity": 2,
+          "unit": "tbsp",
+          "grams": 32,
+          "aisle": "pantry",
+          "fdcId": 174278
+        },
+        {
+          "id": "4fa8e76b-5ba0-5689-9803-a5bac7598cbe",
+          "name": {
+            "nl": "Citroensap",
+            "en": "Lemon juice",
+            "de": "Zitronensaft"
+          },
+          "quantity": 1,
+          "unit": "tbsp",
+          "grams": 15,
+          "aisle": "produce",
+          "fdcId": 167747
+        },
+        {
+          "id": "5fbb59d9-ae22-5fc5-be17-cc18314e0758",
+          "name": {
+            "nl": "Lente-ui",
+            "en": "Spring onion",
+            "de": "Frühlingszwiebel"
+          },
+          "quantity": 2,
+          "unit": "piece",
+          "grams": 30,
+          "aisle": "produce",
+          "fdcId": 170005
+        }
+      ]
+    },
+    {
+      "id": "8ca8107d-32d7-573b-bf15-96c2ec7014b5",
+      "slug": "cottage-cheese-pancakes",
+      "title": {
+        "nl": "Pannenkoekjes van havermout en hüttenkäse",
+        "en": "Oat and cottage cheese pancakes",
+        "de": "Pfannkuchen aus Haferflocken und Hüttenkäse"
+      },
+      "servings": 1,
+      "cookMinutes": 15,
+      "mealSlots": [
+        "breakfast"
+      ],
+      "tags": [
+        "egg",
+        "dairy",
+        "gluten"
+      ],
+      "keepsWell": false,
+      "photo": "cottage-cheese-pancakes",
+      "steps": {
+        "nl": [
+          "Maal de havermout fijn in een blender en mix hem met het ei, het eiwit, de hüttenkäse en de kaneel tot een glad beslag.",
+          "Verhit de olie in een koekenpan en bak er kleine pannenkoekjes van, 2 minuten per kant.",
+          "Serveer met de blauwe bessen."
+        ],
+        "en": [
+          "Blitz the oats in a blender and blend with the egg, egg white, cottage cheese and cinnamon into a smooth batter.",
+          "Heat the oil in a frying pan and fry small pancakes, 2 minutes per side.",
+          "Serve with the blueberries."
+        ],
+        "de": [
+          "Die Haferflocken im Mixer fein mahlen und mit Ei, Eiklar, Hüttenkäse und Zimt zu einem glatten Teig mixen.",
+          "Das Öl in einer Pfanne erhitzen und kleine Pfannkuchen backen, 2 Minuten pro Seite.",
+          "Mit den Heidelbeeren servieren."
+        ]
+      },
+      "ingredients": [
+        {
+          "id": "97311203-e1c9-5062-acea-86eb7cb350d3",
+          "name": {
+            "nl": "Havermout",
+            "en": "Rolled oats",
+            "de": "Haferflocken"
+          },
+          "quantity": 40,
+          "unit": "g",
+          "grams": 40,
+          "aisle": "pantry",
+          "fdcId": 173904
+        },
+        {
+          "id": "0591bc10-db14-5755-bf29-4c3683b7f5cb",
+          "name": {
+            "nl": "Ei",
+            "en": "Egg",
+            "de": "Ei"
+          },
+          "quantity": 1,
+          "unit": "piece",
+          "grams": 50,
+          "aisle": "dairy",
+          "fdcId": 171287
+        },
+        {
+          "id": "18bac0f2-a0a8-518b-af3f-0fae9886c8d0",
+          "name": {
+            "nl": "Vloeibaar eiwit",
+            "en": "Liquid egg white",
+            "de": "Flüssiges Eiklar"
+          },
+          "quantity": 60,
+          "unit": "g",
+          "grams": 60,
+          "aisle": "dairy",
+          "fdcId": 172183
+        },
+        {
+          "id": "567f9ccb-ec43-5c16-8096-5e17608c2e89",
+          "name": {
+            "nl": "Hüttenkäse",
+            "en": "Cottage cheese",
+            "de": "Hüttenkäse"
+          },
+          "quantity": 150,
+          "unit": "g",
+          "grams": 150,
+          "aisle": "dairy",
+          "fdcId": 173417
+        },
+        {
+          "id": "7de4d68c-70e8-56ec-9fb5-561792f48633",
+          "name": {
+            "nl": "Kaneel",
+            "en": "Cinnamon",
+            "de": "Zimt"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "grams": 3,
+          "aisle": "pantry",
+          "fdcId": 171320
+        },
+        {
+          "id": "419aded8-79e6-5310-b965-a43eeea8dfd4",
+          "name": {
+            "nl": "Olijfolie",
+            "en": "Olive oil",
+            "de": "Olivenöl"
+          },
+          "quantity": 1,
+          "unit": "tsp",
+          "grams": 4,
+          "aisle": "pantry",
+          "fdcId": 171413
+        },
+        {
+          "id": "21dd0e96-8370-5a22-9912-228367ed011d",
+          "name": {
+            "nl": "Blauwe bessen",
+            "en": "Blueberries",
+            "de": "Heidelbeeren"
+          },
+          "quantity": 75,
+          "unit": "g",
+          "grams": 75,
+          "aisle": "produce",
+          "fdcId": 171711
         }
       ]
     }
