@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { expect, test, vi } from "vitest";
-import { type DailyPlanInput, loadCore } from "./fitlingCore";
+import { type DailyPlanInput, loadCore, type MenuDiet } from "./fitlingCore";
 
 // Built by CI from web/core (swift build --swift-sdk wasm32-unknown-wasi).
 const file = await readFile(new URL("../../public/fitling-core.wasm", import.meta.url));
@@ -456,6 +456,23 @@ test("planned servings come as a fraction", async () => {
   expect(overview.days[0].entries[0]).toMatchObject({ servings: 1.75, servingsText: "1¾", kcal: 700 });
   // Not a quarter: the screen shows the number.
   expect(overview.days[1].entries[0].servingsText).toBeUndefined();
+});
+
+// One tap for vegetarian or vegan in the menu preferences (MenuDiet, review of the week menu by Fable 5.2).
+test("the diet of the menu preferences from the same MenuDiet as the iPhone", async () => {
+  const core = await loadCore(wasm);
+  const excludableTags = ["meat", "fish", "dairy", "egg", "gluten", "nuts", "soy", "sesame"];
+  expect(core.menuDiet({ excludedTags: ["fish", "meat", "gluten"] })).toEqual({ diet: "vegetarian", excludedTags: ["meat", "fish", "gluten"], excludableTags });
+  expect(core.menuDiet({ excludedTags: ["dairy"], choose: "vegan" })).toEqual({ diet: "vegan", excludedTags: ["meat", "fish", "dairy", "egg"], excludableTags });
+  expect(core.menuDiet({ excludedTags: ["meat", "fish", "dairy", "egg", "soy"], choose: "everything" })).toEqual({
+    diet: "everything",
+    excludedTags: ["soy"],
+    excludableTags,
+  });
+  // One toggle keeps the order and a tag this version does not know.
+  expect(core.menuTag({ excludedTags: ["alcohol", "sesame"], tag: "fish", excluded: true })).toEqual({ excludedTags: ["fish", "sesame", "alcohol"] });
+  expect(core.menuTag({ excludedTags: ["fish"], tag: "fish", excluded: false })).toEqual({ excludedTags: [] });
+  expect(() => core.menuDiet({ excludedTags: [], choose: "keto" as MenuDiet })).toThrow();
 });
 
 test("the shopping list from the same ShoppingBook as the iPhone (web phase 6)", async () => {
