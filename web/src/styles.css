@@ -20,6 +20,21 @@ body {
   overflow-wrap: anywhere;
 }
 
+/* From the home screen the iPhone's status bar lies over the page (viewport-fit=cover). What scrolls up goes under this
+   band in the page's own colour, not under the clock and the battery. Above the bars that stick to the top of a page
+   (6), under sheets (10), which bring their own bar; 0 high in a browser tab. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: env(safe-area-inset-top);
+  background-color: var(--ground);
+  z-index: 7;
+  pointer-events: none;
+}
+
 .app {
   max-width: 30rem;
   margin: 0 auto;
