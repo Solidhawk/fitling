@@ -305,7 +305,8 @@ private struct Planner {
 
     // MARK: Budget
 
-    /// Replaces the swap that saves most, as long as the days involved stay as good as they were.
+    /// Replaces the swap that saves most, as long as the days involved stay as good as they were and the swap keeps the
+    /// variety: not a recipe of the day before or after, in this plan or before it (review of Fable 5.2 on PR #83).
     private mutating func repairBudget() {
         guard let budget = request.budgetCents else { return }
         for _ in 0..<(meals.count * 2) {
@@ -322,11 +323,14 @@ private struct Planner {
                     group.append(reheated)
                 }
                 let affectedDays = group.map { meals[$0].day }
+                let around = Set(affectedDays.flatMap { [$0.adding(-1), $0.adding(1)] }).subtracting(affectedDays)
+                let nearby = around.flatMap { plannedMeals(on: $0) }
 
                 for candidate in candidates[meal.slot] ?? [] where candidate.id != meal.recipeID {
                     guard (uses[candidate.id] ?? 0) + group.count <= WeekMenuPlanner.maxUsesPerRecipe,
                           group.count == 1 || candidate.keepsWell,
-                          !meals.contains(where: { affectedDays.contains($0.day) && $0.recipeID == candidate.id }) else { continue }
+                          !meals.contains(where: { affectedDays.contains($0.day) && $0.recipeID == candidate.id }),
+                          !nearby.contains(where: { $0.recipeID == candidate.id }) else { continue }
                     var trial = meals
                     for member in group {
                         trial[member].recipeID = candidate.id
