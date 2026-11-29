@@ -9,8 +9,10 @@ import { stopPushHere } from "./data/push";
 import { sessionKey, storedUser, supabase } from "./data/supabase";
 import { Home } from "./Home";
 import { t } from "./i18n";
+import { installGuide, thisDevice } from "./install";
 import { Alert } from "./ui/Alert";
 import { RulesLoading, useRulesCover } from "./ui/RulesLoading";
+import { InstallApp } from "./screens/InstallApp";
 import { NeedsConnection } from "./screens/NeedsConnection";
 import { Onboarding } from "./screens/Onboarding";
 import { PartnerSetup } from "./screens/PartnerSetup";
@@ -26,6 +28,9 @@ const auth = new AuthService(
   storedUser,
   noNetwork,
 );
+
+/** Opened in the browser of a phone or tablet rather than from its home screen: the steps to get it there. */
+const guide = installGuide(thisDevice());
 
 /** Picks the screen from the session and what the server has, as RootView and RootViewModel on iOS. */
 export function App() {
@@ -106,11 +111,24 @@ export function App() {
   // Signed in before the rules are there (a slow connection, the first time): how far they are, not a bare spinner.
   // The screens under it are out of reach of the keyboard and screen readers meanwhile (review of Fable 5.2 on PR
   // #74); React 18 does not know `inert`, so it is set on the element.
-  const covered = useRulesCover(needsRules && !rules.loaded && !rules.failed);
+  const covered = useRulesCover(!guide && needsRules && !rules.loaded && !rules.failed);
   const screens = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     screens.current?.toggleAttribute("inert", covered);
   }, [covered]);
+
+  // In the browser of a phone the app only shows the way to the home screen. The link in a reset email still opens
+  // here, since the app on the home screen never gets it: the new password is set over this screen.
+  if (guide) {
+    return (
+      <>
+        <InstallApp guide={guide} />
+        {resettingPassword && (
+          <ResetPassword auth={auth} onDone={() => setResettingPassword(false)} onCancel={() => setResettingPassword(false)} />
+        )}
+      </>
+    );
+  }
 
   return (
     <>

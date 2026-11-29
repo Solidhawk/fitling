@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { core } from "./core/useCore";
 import { language } from "./i18n";
+import { standalone } from "./install";
 import { ErrorBoundary } from "./ui/ErrorBoundary";
 import "./generated/colors.css";
 import "./styles.css";
@@ -23,8 +24,7 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
 // it passes on its way back, one that leads nowhere (historyStack.ts) or the welcome screen's (UNFORGET S40).
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 // On the home screen the browser keeps what the app stores (photos, what waits to be sent) when space runs low.
-const standalone = matchMedia("(display-mode: standalone)").matches || (navigator as { standalone?: boolean }).standalone === true;
-if (standalone) navigator.storage?.persist?.().catch(() => false);
+if (standalone()) navigator.storage?.persist?.().catch(() => false);
 
 const root = document.getElementById("root");
 if (root) {
