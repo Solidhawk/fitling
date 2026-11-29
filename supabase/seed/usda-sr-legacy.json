@@ -43,6 +43,13 @@
    "fat": 9.03,
    "carbs": 0.0
   },
+  "168249": {
+   "description": "Pork, fresh, loin, tenderloin, separable lean only, raw",
+   "kcal": 109.0,
+   "protein": 20.95,
+   "fat": 2.17,
+   "carbs": 0.0
+  },
   "168277": {
    "description": "Pork, cured, bacon, unprepared",
    "kcal": 393.0,
@@ -84,6 +91,13 @@
    "protein": 2.86,
    "carbs": 3.63,
    "fat": 0.39
+  },
+  "168482": {
+   "description": "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",
+   "kcal": 86.0,
+   "protein": 1.57,
+   "fat": 0.05,
+   "carbs": 20.12
   },
   "168604": {
    "description": "Seeds, sesame butter, tahini, type of kernels unspecified",
@@ -246,6 +260,13 @@
    "fat": 0.22,
    "carbs": 6.97
   },
+  "169986": {
+   "description": "Cauliflower, raw",
+   "kcal": 25.0,
+   "protein": 1.92,
+   "fat": 0.28,
+   "carbs": 4.97
+  },
   "169997": {
    "description": "Coriander (cilantro) leaves, raw",
    "kcal": 23.0,
@@ -308,6 +329,13 @@
    "protein": 2.82,
    "carbs": 6.64,
    "fat": 0.37
+  },
+  "170383": {
+   "description": "Brussels sprouts, raw",
+   "kcal": 43.0,
+   "protein": 3.38,
+   "fat": 0.3,
+   "carbs": 8.95
   },
   "170393": {
    "description": "Carrots, raw",
@@ -392,6 +420,13 @@
    "protein": 22.5,
    "carbs": 0.0,
    "fat": 2.62
+  },
+  "171098": {
+   "description": "Turkey, whole, breast, meat only, raw",
+   "kcal": 114.0,
+   "protein": 23.66,
+   "fat": 1.48,
+   "carbs": 0.14
   },
   "171241": {
    "description": "Cheese, gouda",
@@ -512,6 +547,13 @@
    "carbs": 0.0,
    "fat": 0.82
   },
+  "172183": {
+   "description": "Egg, white, raw, fresh",
+   "kcal": 52.0,
+   "protein": 10.9,
+   "fat": 0.17,
+   "carbs": 0.73
+  },
   "172231": {
    "description": "Spices, turmeric, ground",
    "kcal": 312.0,
@@ -589,6 +631,13 @@
    "fat": 4.7,
    "carbs": 51.1
   },
+  "172850": {
+   "description": "Turkey, ground, 93% lean, 7% fat, raw",
+   "kcal": 150.0,
+   "protein": 18.73,
+   "fat": 8.34,
+   "carbs": 0.0
+  },
   "173410": {
    "description": "Butter, salted",
    "kcal": 717.0,
@@ -644,6 +693,13 @@
    "protein": 20.0,
    "carbs": 0.0,
    "fat": 10.0
+  },
+  "174055": {
+   "description": "Beef, top sirloin, steak, separable lean only, trimmed to 1/8\" fat, all grades, raw",
+   "kcal": 131.0,
+   "protein": 22.09,
+   "fat": 4.08,
+   "carbs": 0.0
   },
   "174278": {
    "description": "Soy sauce made from soy (tamari)",

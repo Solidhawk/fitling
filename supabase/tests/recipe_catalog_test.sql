@@ -3,7 +3,7 @@ begin;
 create extension if not exists pgtap with schema extensions;
 select plan(4);
 
-select is((select count(*)::int from public.recipes where owner_id is null), 61, 'de gedeelde recepten staan erin');
+select is((select count(*)::int from public.recipes where owner_id is null), 71, 'de gedeelde recepten staan erin');
 select is(
   (select count(*)::int from public.recipes r where owner_id is null
      and not exists (select 1 from public.recipe_ingredients i where i.recipe_id = r.id)),
