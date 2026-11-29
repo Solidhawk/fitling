@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { IsoDay, Localized, LoggedMeal, MenuChange, MenuInput, MenuPreferences, MenuRecipe } from "../core/fitlingCore";
+import { addDays } from "../day";
 import { failure } from "./failure";
 import { allRows, type Keyset, type Row } from "./pages";
 
@@ -19,6 +20,9 @@ export interface Ingredient {
 
 /** The meals in the order a day has them (MealSlot.allCases). */
 export const mealSlots = ["breakfast", "lunch", "dinner", "snack"] as const;
+
+/** How many days before today a new menu takes into account (MenuBook.memoryDays). */
+const memoryDays = 14;
 
 /** Until the user saves preferences: the defaults of `menu_preferences` (MenuStore.preferences). */
 export const defaultPreferences: MenuPreferences = { excludedTags: [], mealPrep: false, mealSlots: ["breakfast", "lunch", "dinner"] };
@@ -65,15 +69,16 @@ async function write(work: PromiseLike<{ error: { message: string } | null }>) {
 
 /**
  * Everything the menu tab reads (MenuStore on iOS): shared and own recipes with the products in them, the week menu
- * from `today`, the preferences and the products the user leaves out. Row-level security keeps it to the user's own
- * rows and the shared ones.
+ * from two weeks before `today` (a new menu takes them into account; FitlingCore shows it from today), the
+ * preferences and the products the user leaves out. Row-level security keeps it to the user's own rows and the shared
+ * ones.
  */
 export async function loadMenu(client: SupabaseClient, today: IsoDay): Promise<MenuRows> {
   const [recipes, ingredients, entries, excluded, preferences] = await Promise.all([
     rows(client, "recipes", recipeColumns),
     rows(client, "recipe_ingredients", "id, recipe_id, product_id", (query) => query.not("product_id", "is", null)),
     rows(client, "meal_plan_entries", "id, planned_on, meal, recipe_id, servings, is_leftover, is_pinned, logged_entry_id", (query) =>
-      query.gte("planned_on", today),
+      query.gte("planned_on", addDays(today, -memoryDays)),
     ),
     rows(client, "excluded_ingredients", "id, product_id"),
     client.from("menu_preferences").select("excluded_tags, max_cook_minutes, budget_cents, meal_prep, meal_slots").maybeSingle(),

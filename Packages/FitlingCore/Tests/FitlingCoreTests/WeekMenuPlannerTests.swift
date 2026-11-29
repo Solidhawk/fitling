@@ -293,6 +293,72 @@ import Testing
         #expect(average < 0.6, "on average \(average) of the menu stayed the same")
     }
 
+    // Memory across weeks (review of the week menu by Fable 5.2, 2026-11-28): a new menu did not know what was eaten the
+    // week before.
+
+    /// What was eaten in the days before the plan waits its turn: the breakfasts not eaten lately come first.
+    @Test func lastWeeksMealsWaitTheirTurn() {
+        let eaten = [(101, -6), (102, -5), (103, -4), (101, -3), (102, -2), (103, -1)].map {
+            PlannedMeal(day: week[0].adding($0.1), slot: .breakfast, recipeID: Self.id($0.0), servings: 1)
+        }
+        for seed in 1...10 {
+            var asked = request(slots: [.breakfast], seed: UInt64(seed))
+            asked.recentMeals = eaten
+            let firstTwo = WeekMenuPlanner.plan(asked, recipes: Self.pool).meals.prefix(2).map(\.recipeID)
+            #expect(Set(firstTwo) == [Self.id(104), Self.id(105)], "seed \(seed)")
+        }
+    }
+
+    /// Yesterday's meal, from before the plan, is not today's; also when it fits best.
+    @Test func yesterdaysMealBeforeThePlanIsNotTodays() {
+        let yesterday = PlannedMeal(day: week[0].adding(-1), slot: .breakfast, recipeID: Self.id(104), servings: 1)
+        for seed in 1...30 {
+            var asked = request(slots: [.breakfast], seed: UInt64(seed))
+            asked.recentMeals = [yesterday]
+            let first = WeekMenuPlanner.plan(asked, recipes: Self.pool).meals.first
+            #expect(first != nil && first?.recipeID != Self.id(104), "seed \(seed)")
+        }
+    }
+
+    /// Two weeks of two breakfasts taking turns do not outweigh "not two days in a row" once a third comes (review of
+    /// Fable 5.2 on PR #83: without a cap the memory could bring yesterday's breakfast back).
+    @Test func aLongMemoryDoesNotBringYesterdayBack() {
+        let eaten = (1...14).map { day in
+            PlannedMeal(day: week[0].adding(-day), slot: .breakfast, recipeID: Self.id(day.isMultiple(of: 2) ? 101 : 102), servings: 1)
+        }
+        let three = Array(Self.breakfasts.prefix(3))
+        for seed in 1...20 {
+            var asked = request(slots: [.breakfast], seed: UInt64(seed))
+            asked.recentMeals = eaten
+            let meals = WeekMenuPlanner.plan(asked, recipes: three).meals
+            #expect(meals.count == 7)
+            for (today, tomorrow) in zip(meals, meals.dropFirst()) {
+                #expect(today.recipeID != tomorrow.recipeID, "seed \(seed): \(today.day.isoString) and the day after")
+            }
+        }
+    }
+
+    /// Meals of the days before the plan wait their turn but do not use up the two days a recipe may have in it.
+    @Test func recentMealsDoNotUseUpARecipesDays() {
+        let eaten = [-2, -4].map { PlannedMeal(day: week[0].adding($0), slot: .breakfast, recipeID: Self.id(101), servings: 1) }
+        var asked = request(slots: [.breakfast], seed: 3)
+        asked.days = Array(week.prefix(4))
+        asked.recentMeals = eaten
+        let meals = WeekMenuPlanner.plan(asked, recipes: Array(Self.breakfasts.prefix(2))).meals
+        let counts = Dictionary(grouping: meals, by: \.recipeID).mapValues(\.count)
+        #expect(counts == [Self.id(101): 2, Self.id(102): 2])
+    }
+
+    /// A leftover is the same cooking, so it counts once, and the count stops at three (review of Fable 5.2 on PR #83).
+    @Test func aLeftoverBeforeThePlanCountsOnceAndTheCountStops() {
+        var reheated = PlannedMeal(day: week[0].adding(-4), slot: .dinner, recipeID: Self.id(305), servings: 1)
+        reheated.isLeftover = true
+        let cooked = PlannedMeal(day: week[0].adding(-5), slot: .dinner, recipeID: Self.id(305), servings: 1)
+        let often = (6...10).map { PlannedMeal(day: week[0].adding(-$0), slot: .dinner, recipeID: Self.id(301), servings: 1) }
+        #expect(WeekMenuPlanner.recentUses([cooked, reheated] + often) == [Self.id(305): 1, Self.id(301): WeekMenuPlanner.recentCap])
+        #expect(WeekMenuPlanner.recentCap == 3)
+    }
+
     @Test func givesAnEmptyPlanWithoutDaysOrTarget() {
         var noDays = request()
         noDays.days = []
