@@ -66,6 +66,16 @@ for (const mode of modes) {
       await check(page, mode, "0-email", info.project.name);
     });
 
+    test.describe("in the phone's browser", () => {
+      test.use({ homeScreen: false });
+
+      test("the way to the home screen", async ({ page }, info) => {
+        await page.goto("./");
+        await expect(page.locator('[data-screen="install"]')).toBeVisible();
+        await check(page, mode, "00-beginscherm", info.project.name);
+      });
+    });
+
     test("onboarding", async ({ page }, info) => {
       const user = await createUser();
       await signIn(page, user.email);

@@ -8,7 +8,21 @@ export { expect, type Page } from "@playwright/test";
  * which the app passes to console.warn (fitlingCore.ts). A page that no longer answers, stuck in a loop, leaves no
  * error and no snapshot, so that is said too, and so is every request that failed.
  */
-export const test = base.extend<{ pageErrors: void }>({
+export const test = base.extend<{ homeScreen: boolean; fromHomeScreen: void; pageErrors: void }>({
+  /**
+   * Opened from the home screen, as everyone uses the app on a phone: in the phone's browser it only shows how to put
+   * it there (install.ts). A test of that screen sets this to false.
+   */
+  homeScreen: [true, { option: true }],
+  fromHomeScreen: [
+    async ({ context, homeScreen }, use) => {
+      if (homeScreen) {
+        await context.addInitScript(() => Object.defineProperty(Navigator.prototype, "standalone", { configurable: true, get: () => true }));
+      }
+      await use();
+    },
+    { auto: true },
+  ],
   pageErrors: [
     async ({ page }, use, info) => {
       const errors: string[] = [];
