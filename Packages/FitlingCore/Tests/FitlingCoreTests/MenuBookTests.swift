@@ -91,6 +91,25 @@ import Testing
         }
     }
 
+    /// Planned servings as people say them: 1¾, not 1,75 (review of the week menu by Fable 5.2, 2026-11-28).
+    @Test func servingsComeAsAFraction() {
+        #expect(MenuBook.servingsText(0.25) == "¼")
+        #expect(MenuBook.servingsText(0.5) == "½")
+        #expect(MenuBook.servingsText(0.75) == "¾")
+        #expect(MenuBook.servingsText(1) == "1")
+        #expect(MenuBook.servingsText(1.25) == "1¼")
+        #expect(MenuBook.servingsText(1.5) == "1½")
+        #expect(MenuBook.servingsText(1.75) == "1¾")
+        #expect(MenuBook.servingsText(2) == "2")
+        // Not a quarter, or nothing at all: the screen shows the number.
+        #expect(MenuBook.servingsText(1.3) == nil)
+        #expect(MenuBook.servingsText(0) == nil)
+        #expect(MenuBook.servingsText(.nan) == nil)
+        #expect(MenuBook.servingsText(-0.5) == nil)
+        #expect(MenuBook.servingsText(100) == "100")
+        #expect(MenuBook.servingsText(100.25) == nil)
+    }
+
     /// A new menu remembers the two weeks before: yesterday's dinner is not today's (review of the week menu by Fable
     /// 5.2, 2026-11-28).
     @Test func aNewMenuRemembersYesterday() {

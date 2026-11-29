@@ -436,7 +436,11 @@ function EntryRow({
         <span className="row-stack menu-entry-text">
           <span className="footnote secondary menu-entry-slot">{t(`meal.${entry.slot}`)}</span>
           <span>{entry.title}</span>
-          <span className="footnote secondary tabular">{entryDetail(entry.servings, entry.kcal)}</span>
+          {/* A fraction glyph is read differently per voice and language: screen readers get the number (review of Fable 5.2 on PR #84). */}
+          <span className="footnote secondary tabular">
+            <span aria-hidden="true">{entryDetail(entry.servings, entry.kcal, entry.servingsText)}</span>
+            <span className="visually-hidden">{entryDetail(entry.servings, entry.kcal)}</span>
+          </span>
         </span>
         {entry.logged ? (
           <span className="menu-entry-state" data-testid={`menu.logged.${entry.id}`}>

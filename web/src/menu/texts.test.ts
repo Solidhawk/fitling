@@ -18,11 +18,13 @@ test("an ingredient's amount", () => {
   expect(amountText(0.999, "piece")).toBe("1 stuk");
 });
 
-// "1 portie" but "1,5 porties": the servings are text, so the plural is chosen by the amount (MenuTabView.detail).
+// "1 portie" but "1½ porties": the servings are text, so the plural is chosen by the amount (MenuTabView.detail). A
+// quarter comes as a fraction from FitlingCore (MenuBook.servingsText); anything else as a number.
 test("a planned meal's servings and energy", () => {
-  expect(entryDetail(1, 512)).toBe("1 portie · 512 kcal");
-  expect(entryDetail(0.75, 384)).toBe("0,75 portie · 384 kcal");
-  expect(entryDetail(1.75, 1112)).toBe("1,75 porties · 1.112 kcal");
+  expect(entryDetail(1, 512, "1")).toBe("1 portie · 512 kcal");
+  expect(entryDetail(0.75, 384, "¾")).toBe("¾ portie · 384 kcal");
+  expect(entryDetail(1.75, 1112, "1¾")).toBe("1¾ porties · 1.112 kcal");
+  expect(entryDetail(1.3, 832)).toBe("1,3 porties · 832 kcal");
 });
 
 test("a day of the menu", () => {

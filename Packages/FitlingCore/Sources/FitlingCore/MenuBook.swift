@@ -264,6 +264,16 @@ public struct MenuBook: Sendable {
             && (0...5000).contains(kcal) && (0...500).contains(protein) && (0...1000).contains(carbs) && (0...500).contains(fat)
     }
 
+    /// Planned servings as people say them, "¾", "1½" or "2", for the planner works in quarters
+    /// (`WeekMenuPlanner.servingStep`); nil for any other amount, which the screen shows as a number.
+    public static func servingsText(_ servings: Double) -> String? {
+        let quarters = servings * 4
+        guard quarters.isFinite, quarters >= 1, quarters <= 400, quarters == quarters.rounded() else { return nil }
+        let count = Int(quarters)
+        let whole = count / 4 == 0 ? "" : "\(count / 4)"
+        return whole + ["", "¼", "½", "¾"][count % 4]
+    }
+
     /// The amount of an ingredient as `recipe_ingredients` keeps it, to the hundredth (`numeric(8,2)`, above 0); nil
     /// for an amount it would refuse, so 0,004 g is not added and then left unsent.
     public static func storedIngredientQuantity(_ quantity: Double) -> Double? {
