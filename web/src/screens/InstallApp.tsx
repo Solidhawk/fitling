@@ -139,7 +139,14 @@ function CopyLink({ lead, primary }: { lead?: string; primary: boolean }) {
     } catch {
       const selection = getSelection();
       if (address.current && selection) selection.selectAllChildren(address.current);
-      if (document.execCommand("copy")) setCopied(true);
+      // Some web views throw here instead of saying no.
+      let done: boolean;
+      try {
+        done = document.execCommand("copy");
+      } catch {
+        done = false;
+      }
+      if (done) setCopied(true);
       else setByHand(true);
     }
   }

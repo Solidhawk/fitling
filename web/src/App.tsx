@@ -34,8 +34,10 @@ const guide = installGuide(thisDevice());
 if (guide) listenForInstallOffer();
 
 // An old or used link from an email comes back with an error instead of a session. Read before Supabase handles the
-// address, on the same turn as its client is made.
-const linkFailed = /(^#|&)error_code=/.test(location.hash);
+// address, on the same turn as its client is made, and taken out of it, so the screen says it once and not again on
+// every reload (review of Fable 5.2 on PR #89).
+const linkFailed = guide !== undefined && /(^#|&)error_code=/.test(location.hash);
+if (linkFailed) history.replaceState(history.state, "", location.pathname + location.search);
 
 /** Picks the screen from the session and what the server has, as RootView and RootViewModel on iOS. */
 export function App() {
