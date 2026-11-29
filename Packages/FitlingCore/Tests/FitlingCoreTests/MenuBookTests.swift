@@ -91,6 +91,51 @@ import Testing
         }
     }
 
+    /// Planned servings as people say them: 1¾, not 1,75 (review of the week menu by Fable 5.2, 2026-11-28).
+    @Test func servingsComeAsAFraction() {
+        #expect(MenuBook.servingsText(0.25) == "¼")
+        #expect(MenuBook.servingsText(0.5) == "½")
+        #expect(MenuBook.servingsText(0.75) == "¾")
+        #expect(MenuBook.servingsText(1) == "1")
+        #expect(MenuBook.servingsText(1.25) == "1¼")
+        #expect(MenuBook.servingsText(1.5) == "1½")
+        #expect(MenuBook.servingsText(1.75) == "1¾")
+        #expect(MenuBook.servingsText(2) == "2")
+        // Not a quarter, or nothing at all: the screen shows the number.
+        #expect(MenuBook.servingsText(1.3) == nil)
+        #expect(MenuBook.servingsText(0) == nil)
+        #expect(MenuBook.servingsText(.nan) == nil)
+        #expect(MenuBook.servingsText(-0.5) == nil)
+        #expect(MenuBook.servingsText(100) == "100")
+        #expect(MenuBook.servingsText(100.25) == nil)
+    }
+
+    /// A new menu remembers the two weeks before: yesterday's dinner is not today's (review of the week menu by Fable
+    /// 5.2, 2026-11-28).
+    @Test func aNewMenuRemembersYesterday() {
+        let all = recipes
+        let yesterday = entry(-1, "dinner", all[6])
+        for seed in 1...20 {
+            let change = book(all, [yesterday]).generate(days: 7, seed: UInt64(seed), targets: targets)
+            let todays = change.added.first { $0.day == today && $0.slot == .dinner }
+            #expect(todays != nil && todays?.recipeID != all[6].id, "seed \(seed)")
+            #expect(!change.removed.contains(yesterday.id))
+        }
+        let tooLongAgo = entry(-15, "lunch", all[3])
+        #expect(book(all, [tooLongAgo, yesterday, entry(0, "lunch", all[4])]).recentMeals().map(\.recipeID) == [all[6].id])
+    }
+
+    /// Renewing today remembers yesterday too (review of Fable 5.2 on PR #83).
+    @Test func aRenewedTodayRemembersYesterday() {
+        let all = recipes
+        let yesterday = entry(-1, "dinner", all[6])
+        for seed in 1...20 {
+            let change = book(all, [yesterday, entry(0, "dinner", all[7])]).renew(today, seed: UInt64(seed), targets: targets)
+            let dinner = change.added.first { $0.slot == .dinner }
+            #expect(dinner != nil && dinner?.recipeID != all[6].id, "seed \(seed)")
+        }
+    }
+
     @Test func aMenuCoversTheChosenDaysOnly() {
         let change = book(recipes, []).generate(days: 5, seed: 1, targets: targets)
         #expect(Set(change.added.map(\.day)) == Set((0..<5).map { today.adding($0) }))

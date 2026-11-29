@@ -129,6 +129,9 @@ public struct LoggedMeal: Sendable, Equatable {
 public struct MenuBook: Sendable {
     /// Today and the six days after it.
     public static let menuDays = 7
+    /// How many days before today a new menu or a renewed day takes into account (`recentMeals`); the app and the web
+    /// read the planned meals from that far back.
+    public static let memoryDays = 14
 
     public let userID: UUID
     public let today: Day
@@ -178,6 +181,13 @@ public struct MenuBook: Sendable {
             .sorted { ($0.plannedOn, slotOrder[$0.meal] ?? 9) < ($1.plannedOn, slotOrder[$1.meal] ?? 9) }
     }
 
+    /// The planned meals of the two weeks before today (`memoryDays`): what was on the menu then waits its turn in a new
+    /// menu, and yesterday's meal is not today's.
+    public func recentMeals() -> [PlannedMeal] {
+        let first = today.adding(-Self.memoryDays)
+        return entryRows.filter { $0.plannedOn >= first && $0.plannedOn < today }.compactMap(\.plannedMeal)
+    }
+
     /// Recipes that fit this meal, for swapping: the same meal, another recipe.
     public func recipes(for entryID: UUID) -> [MenuRecipe] {
         guard let entry = entryRows.first(where: { $0.id == entryID }) else { return [] }
@@ -214,6 +224,7 @@ public struct MenuBook: Sendable {
                 return meal
             },
             alreadyPlanned: alreadyPlanned,
+            recentMeals: recentMeals(),
             seed: seed
         )
         let plan = WeekMenuPlanner.plan(request, recipes: recipes().compactMap(\.plannerRecipe))
@@ -251,6 +262,16 @@ public struct MenuBook: Sendable {
         guard let kcal, let protein, let carbs, let fat else { return false }
         return !title.trimmingWhitespace().isEmpty && !mealSlots.isEmpty && (1...20).contains(servings) && (0...600).contains(cookMinutes)
             && (0...5000).contains(kcal) && (0...500).contains(protein) && (0...1000).contains(carbs) && (0...500).contains(fat)
+    }
+
+    /// Planned servings as people say them, "¾", "1½" or "2", for the planner works in quarters
+    /// (`WeekMenuPlanner.servingStep`); nil for any other amount, which the screen shows as a number.
+    public static func servingsText(_ servings: Double) -> String? {
+        let quarters = servings * 4
+        guard quarters.isFinite, quarters >= 1, quarters <= 400, quarters == quarters.rounded() else { return nil }
+        let count = Int(quarters)
+        let whole = count / 4 == 0 ? "" : "\(count / 4)"
+        return whole + ["", "¼", "½", "¾"][count % 4]
     }
 
     /// The amount of an ingredient as `recipe_ingredients` keeps it, to the hundredth (`numeric(8,2)`, above 0); nil

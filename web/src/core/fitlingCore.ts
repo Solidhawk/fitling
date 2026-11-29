@@ -320,7 +320,18 @@ export interface RecipeSummary {
 export interface MenuOverview {
   days: {
     day: IsoDay;
-    entries: { id: string; slot: string; recipeID: string; title: string; servings: number; kcal: number; isPinned: boolean; logged: boolean }[];
+    entries: {
+      id: string;
+      slot: string;
+      recipeID: string;
+      title: string;
+      servings: number;
+      /** "1¾" for a quarter (MenuBook.servingsText); absent for another amount. */
+      servingsText?: string;
+      kcal: number;
+      isPinned: boolean;
+      logged: boolean;
+    }[];
   }[];
   recipes: RecipeSummary[];
 }

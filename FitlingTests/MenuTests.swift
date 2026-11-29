@@ -101,6 +101,18 @@ struct MenuFixture {
         #expect(after.filter { $0.plannedOn == pinned.plannedOn && $0.meal == pinned.meal }.count == 1)
     }
 
+    /// A new menu takes the two weeks before into account (MenuBook.recentMeals), so the store reads them too; the menu
+    /// itself still starts today.
+    @Test func theMenuRemembersTheTwoWeeksBefore() throws {
+        let recipe = try #require(fixture.store.recipes().first { $0.mealSlots.contains("dinner") })
+        let meal = { (days: Int) in PlannedMeal(day: fixture.today.adding(days), slot: .dinner, recipeID: recipe.id, servings: 1) }
+        fixture.context.insert(MealPlanEntry(id: UUID(), userID: fixture.userID, meal: meal(-1), updatedAt: fixture.now))
+        fixture.context.insert(MealPlanEntry(id: UUID(), userID: fixture.userID, meal: meal(-MenuBook.memoryDays - 1), updatedAt: fixture.now))
+        try fixture.context.save()
+        #expect(fixture.store.book().recentMeals() == [meal(-1)])
+        #expect(fixture.store.entries().isEmpty)
+    }
+
     @Test func issuesAreShown() {
         let preferences = fixture.store.preferences()
         preferences.excludedTags = ["meat", "fish", "dairy", "egg", "gluten", "nuts", "soy", "sesame"]
