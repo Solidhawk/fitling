@@ -174,6 +174,20 @@ test("aProductFromOpenFoodFactsIsLookedUpAndLogged", async ({ page }, info) => {
   expect(data).toEqual({ product_id: product.id, kcal: 600 });
 });
 
+// Back to one letter while Open Food Facts is still asked: the spinner goes and the list says to type on; the answer
+// that never comes no longer counts (review of Fable 5.2 on PR #91).
+test("backToOneLetterWhileOpenFoodFactsSearchesSaysToTypeOn", async ({ page }) => {
+  await start(page);
+  let asked = () => {};
+  const wasAsked = new Promise<void>((resolve) => (asked = resolve));
+  await page.route(searchOpenFoodFacts, () => asked());
+  await search(page, "pi");
+  await wasAsked;
+  await search(page, "p");
+  await expect(page.getByText(nl("log.results.typeMore"))).toBeVisible();
+  await expect(page.locator('[data-screen="logFood"] [role="progressbar"]')).toHaveCount(0);
+});
+
 // Open Food Facts unavailable: the user's and Fitling's own results stay, with a line why there are no more.
 test("openFoodFactsUnavailableIsSaidUnderTheResults", async ({ page }) => {
   await start(page);

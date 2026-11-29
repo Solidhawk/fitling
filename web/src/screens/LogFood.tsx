@@ -164,6 +164,9 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
     if (query.trim() === "") {
       setResults({ own: [], online: [] });
       setOpenFoodFacts({ hits: [] });
+      // An answer still on its way no longer counts, so it does not end the spinner either (review of Fable 5.2 on
+      // PR #91).
+      setSearchingOpenFoodFacts(false);
       return;
     }
     let current = true;
@@ -179,6 +182,7 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
           .finally(() => current && setSearchingOpenFoodFacts(false));
       } else {
         setOpenFoodFacts({ hits: [] });
+        setSearchingOpenFoodFacts(false);
       }
       setSearching(true);
       searchProducts(supabase, core, query, [...favorites, ...recent])

@@ -386,6 +386,19 @@ struct FoodFixture {
         #expect(viewModel.openFoodFactsFailed)
     }
 
+    /// Typing on cancels the search and its request to Open Food Facts: that is no failure to tell (review of Fable
+    /// 5.2 on PR #91).
+    @Test func anInterruptedSearchIsNoFailure() async {
+        fixture.openFoodFacts.waitsUntilCancelled = true
+        let viewModel = fixture.logViewModel()
+        viewModel.query = "pindakaas"
+        let search = Task { await viewModel.runSearch() }
+        search.cancel()
+        await search.value
+        #expect(fixture.openFoodFacts.queries == ["pindakaas"])
+        #expect(!viewModel.openFoodFactsFailed)
+    }
+
     /// A hit is looked up as a scanned barcode: the product sheet opens once the server has it.
     @Test func aHitFromOpenFoodFactsIsLookedUpAsAScan() async {
         var record = fixture.product("Pindakaas crunchy").record

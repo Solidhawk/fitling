@@ -26,6 +26,13 @@ Deno.test('a typed word is only a word: capitals and the signs of the query lang
   );
 });
 
+Deno.test("an apostrophe and the signs for a range are words too: 't and <kip made the query invalid", () => {
+  assertEquals(
+    searchQuery("'t <kip>", null),
+    '\\\'t \\<kip\\> states_tags:"en:nutrition-facts-completed"',
+  );
+});
+
 Deno.test('only products with their nutrition facts, sold in the country of the user', () => {
   assertEquals(
     searchQuery('  halfvolle   melk ', 'en:netherlands'),
@@ -88,6 +95,11 @@ Deno.test('an error or no answer at all is told as the source being unavailable'
       SourceUnavailable,
     );
   }
+  const notJson = { fetch: () => Promise.resolve(new Response('<html>')), userAgent: 'Fitling/1.0 (test)' };
+  await assertRejects(
+    () => searchOff({ query: 'pindakaas', languages: ['nl'], region: null }, notJson),
+    SourceUnavailable,
+  );
   const offline = {
     fetch: () => Promise.reject(new TypeError('network')),
     userAgent: 'Fitling/1.0 (test)',

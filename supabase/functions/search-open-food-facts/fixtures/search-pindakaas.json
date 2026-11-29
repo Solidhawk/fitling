@@ -15,7 +15,7 @@
     {
       "code": "8717163800324",
       "brands": [
-        "xx:CalvÃ©"
+        "xx:Calvé"
       ],
       "lc": "nl",
       "product_name": "Pindakaas 100% Stukjes pinda",
@@ -65,5 +65,5 @@
   "count": 274,
   "is_count_exact": true,
   "timed_out": false,
-  "took": 16
+  "took": 13
 }

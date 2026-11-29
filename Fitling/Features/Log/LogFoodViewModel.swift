@@ -114,13 +114,15 @@ final class LogFoodViewModel {
         // Open Food Facts is asked at the same time, with the term as typed: its index does not fold accents.
         let source = openFoodFacts
         let typed = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        async let fromOpenFoodFacts = Self.hits(from: source, for: typed)
+        async let fromOpenFoodFacts = LogFoodViewModel.hits(from: source, for: typed)
         if let records = try? await search.search(term, limit: Self.onlineSearchLimit), generation == searchGeneration {
             let shown = Set(localResults.map(\.id))
             onlineResults = records.filter { !shown.contains($0.id) }.map(store)
         }
         let hits = await fromOpenFoodFacts
-        guard generation == searchGeneration else { return }
+        // Typing on cancels this search, and the request fails for that alone: that is no failure to tell (review of
+        // Fable 5.2 on PR #91).
+        guard generation == searchGeneration, !Task.isCancelled else { return }
         guard let hits else {
             openFoodFactsFailed = true
             return

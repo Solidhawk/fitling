@@ -27,8 +27,9 @@ const fields = [
   'image_front_small_url',
 ].join(',');
 
-// The characters with a meaning in the query language (Lucene): a typed `kip:` must not become a field.
-const special = /[+\-&|!(){}[\]^"~*?:\\/]/g;
+// The characters with a meaning in the query language (Lucene and the parser of Search-a-licious): a typed `kip:` must
+// not become a field, and `'t` or `<kip` would make the query invalid (review of Fable 5.2 on PR #91).
+const special = /[+\-&|!(){}[\]^"~*?:\\/'<>]/g;
 
 /** Only products whose nutrition facts are filled in: without kcal a product cannot be logged. */
 const withNutritionFacts = 'states_tags:"en:nutrition-facts-completed"';
@@ -71,7 +72,12 @@ async function ask(q: string, languages: string[], deps: SearchDeps): Promise<un
     await response.body?.cancel();
     throw new SourceUnavailable(`search answered ${response.status}`);
   }
-  const body = await response.json();
+  let body: { hits?: unknown };
+  try {
+    body = await response.json();
+  } catch (error) {
+    throw new SourceUnavailable(`search answered no JSON: ${error instanceof Error ? error.message : String(error)}`);
+  }
   return Array.isArray(body?.hits) ? body.hits : [];
 }
 

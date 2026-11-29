@@ -24,23 +24,18 @@ function gtin(code: unknown): string | null {
 }
 
 /**
- * The first brand as people write it. A brand Open Food Facts does not know comes as typed behind "xx:"; one it knows
- * comes as its tag, in small letters with hyphens ("albert-heijn"), and gets its spaces and capitals back. Short tags
- * are abbreviations: "ah" is AH.
+ * The first brand as people write it. A brand comes as typed, or as a tag in small letters with hyphens
+ * ("albert-heijn"); behind "xx:" when Open Food Facts does not know it, which holds tags too ("xx:de-ruijter"). A tag
+ * gets its spaces and capitals back; a brand of one short word is an abbreviation: "ah" is AH.
  */
 export function displayBrand(brands: unknown): string | null {
   const first = Array.isArray(brands) ? brands[0] : typeof brands === 'string' ? brands.split(',')[0] : null;
-  const value = text(first);
+  const value = text(text(first)?.replace(/^xx:/, ''));
   if (value === null) return null;
-  if (value.startsWith('xx:')) {
-    const typed = text(value.slice(3));
-    if (typed === null) return null;
-    return typed === typed.toLowerCase() ? typed.charAt(0).toUpperCase() + typed.slice(1) : typed;
-  }
   if (value !== value.toLowerCase()) return value;
-  return value.split(/[-\s]+/).filter(Boolean)
-    .map((word) => (word.length <= 2 ? word.toUpperCase() : word.charAt(0).toUpperCase() + word.slice(1)))
-    .join(' ');
+  const words = value.split(/[-\s]+/).filter(Boolean);
+  if (words.length === 1 && words[0].length <= 2) return words[0].toUpperCase();
+  return words.map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
 }
 
 /** The hits of Search-a-licious as the app lists them: each barcode once, only with a valid barcode and a name. */

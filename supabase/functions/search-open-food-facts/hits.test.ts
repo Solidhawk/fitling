@@ -52,6 +52,11 @@ Deno.test('the brand as people write it: the first one, without the marker of a 
   assertEquals(displayBrand(['albert-heijn']), 'Albert Heijn');
   assertEquals(displayBrand(['jumbo']), 'Jumbo');
   assertEquals(displayBrand(['ah']), 'AH');
+  // Behind "xx:" come tags too, the most common brand among Dutch products first (review of Fable 5.2 on PR #91).
+  assertEquals(displayBrand(['xx:albert-heijn']), 'Albert Heijn');
+  assertEquals(displayBrand(['xx:de-ruijter']), 'De Ruijter');
+  assertEquals(displayBrand(['de-ruijter']), 'De Ruijter');
+  assertEquals(displayBrand(['xx:ah']), 'AH');
   assertEquals(displayBrand('Optimel, Campina'), 'Optimel');
   assertEquals(displayBrand([]), null);
   assertEquals(displayBrand(['xx:  ']), null);
