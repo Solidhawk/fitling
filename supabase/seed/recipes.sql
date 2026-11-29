@@ -1193,7 +1193,7 @@ insert into public.recipe_ingredients (id, recipe_id, owner_id, name, quantity, 
 values ('b282e5ce-582b-5b92-81f0-cdec2589eef1', 'f45124a3-695f-580d-bba2-1ae0a87b9030', null, '{"nl":"Ui","en":"Onion","de":"Zwiebel"}'::jsonb, 2, 'piece', 'produce', 2, '2026-11-19T00:00:00Z'::timestamptz + interval '2 seconds')
 on conflict (id) do update set name = excluded.name, quantity = excluded.quantity, unit = excluded.unit, aisle = excluded.aisle, position = excluded.position, updated_at = excluded.updated_at;
 insert into public.recipe_ingredients (id, recipe_id, owner_id, name, quantity, unit, aisle, position, updated_at)
-values ('c763a848-c414-5504-88c2-c4a62c2b64a3', 'f45124a3-695f-580d-bba2-1ae0a87b9030', null, '{"nl":"Karbonade","en":"Pork chops","de":"Schweinekoteletts"}'::jsonb, 500, 'g', 'meat_fish', 3, '2026-11-19T00:00:00Z'::timestamptz + interval '2 seconds')
+values ('c763a848-c414-5504-88c2-c4a62c2b64a3', 'f45124a3-695f-580d-bba2-1ae0a87b9030', null, '{"nl":"Karbonade","en":"Pork chops","de":"Schweinekoteletts"}'::jsonb, 4, 'piece', 'meat_fish', 3, '2026-11-19T00:00:00Z'::timestamptz + interval '2 seconds')
 on conflict (id) do update set name = excluded.name, quantity = excluded.quantity, unit = excluded.unit, aisle = excluded.aisle, position = excluded.position, updated_at = excluded.updated_at;
 insert into public.recipe_ingredients (id, recipe_id, owner_id, name, quantity, unit, aisle, position, updated_at)
 values ('3bed7606-4b39-5dd4-bdbb-5f093da76496', 'f45124a3-695f-580d-bba2-1ae0a87b9030', null, '{"nl":"Olijfolie","en":"Olive oil","de":"Olivenöl"}'::jsonb, 1, 'tbsp', 'pantry', 4, '2026-11-19T00:00:00Z'::timestamptz + interval '2 seconds')

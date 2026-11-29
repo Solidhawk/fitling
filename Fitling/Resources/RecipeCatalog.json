@@ -6174,8 +6174,8 @@
             "en": "Pork chops",
             "de": "Schweinekoteletts"
           },
-          "quantity": 500,
-          "unit": "g",
+          "quantity": 4,
+          "unit": "piece",
           "aisle": "meat_fish",
           "position": 3
         },
