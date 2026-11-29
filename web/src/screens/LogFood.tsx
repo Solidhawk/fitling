@@ -91,14 +91,13 @@ export function LogFood({ core, userID, meal, day, onClose }: { core: FitlingCor
   useEffect(() => {
     // Each list shows as it comes, and one that cannot be read does not hide the other. "Nog niets gelogd" only once
     // both were read: after a failed read it would not be true.
-    void Promise.all([
-      usualProducts(supabase, core, meal).then(setUsual),
-      recentProducts(supabase, core).then(setRecent),
-      favoriteProducts(supabase).then(setFavorites),
-    ]).then(
+    void Promise.all([recentProducts(supabase, core).then(setRecent), favoriteProducts(supabase).then(setFavorites)]).then(
       () => setListsRead(true),
       (error: unknown) => setFailed(error instanceof Error ? error.message : "error.server"),
     );
+    // What is usual at this meal is an extra: when it cannot be read, for example without a connection before this
+    // meal's sheet was ever opened, the sheet works without it (review of Fable 5.2 on PR #85).
+    usualProducts(supabase, core, meal).then(setUsual, () => setUsual([]));
   }, [core, meal]);
   const recentNotUsual = recent.filter((product) => !usual.some((other) => other.id === product.id));
 
