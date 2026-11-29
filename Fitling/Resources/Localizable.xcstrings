@@ -15130,7 +15130,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lege Fitling auf deinen Home-Bildschirm"
+            "value": "Füge Fitling zum Home-Bildschirm hinzu"
           }
         }
       }
@@ -15152,7 +15152,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lege Fitling auf deinen Startbildschirm"
+            "value": "Füge Fitling zum Startbildschirm hinzu"
           }
         }
       }
@@ -15498,7 +15498,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap “Add to phone” and confirm."
+            "value": "Add the page to your phone and confirm."
           }
         },
         "de": {
@@ -15542,7 +15542,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tap “Add page to”, choose “Home screen” and confirm."
+            "value": "Add the page to your home screen and confirm."
           }
         },
         "de": {
@@ -15857,6 +15857,116 @@
           "stringUnit": {
             "state": "translated",
             "value": "Öffne Fitling in Chrome"
+          }
+        }
+      }
+    },
+    "install.passwordChanged": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je wachtwoord is gewijzigd. Log in de app in met je nieuwe wachtwoord."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your password has been changed. Sign in to the app with your new password."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Passwort wurde geändert. Melde dich in der App mit dem neuen Passwort an."
+          }
+        }
+      }
+    },
+    "install.linkFailed": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deze link werkt niet meer. Vraag in de app een nieuwe aan."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This link no longer works. Request a new one in the app."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Link funktioniert nicht mehr. Fordere in der App einen neuen an."
+          }
+        }
+      }
+    },
+    "install.copyByHand": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Houd de link ingedrukt om hem te kopiëren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Press and hold the link to copy it."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte den Link gedrückt, um ihn zu kopieren."
+          }
+        }
+      }
+    },
+    "install.ios.fallback.safari": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zit je in een andere app? Open de link dan in Safari."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inside another app? Then open the link in Safari."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bist du in einer anderen App? Dann öffne den Link in Safari."
+          }
+        }
+      }
+    },
+    "install.android.fallback.chrome": {
+      "localizations": {
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zit je in een andere app? Open de link dan in Chrome."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inside another app? Then open the link in Chrome."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bist du in einer anderen App? Dann öffne den Link in Chrome."
           }
         }
       }

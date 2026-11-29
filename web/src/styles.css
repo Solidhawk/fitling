@@ -2727,6 +2727,16 @@ label.labeled:has(.value-input) {
   box-shadow: 0 4px 12px var(--card-shadow);
 }
 
+/* What just happened here (a new password, a link that no longer works): under the title on a pastel tint, with the
+   tint's own dark lettering in light and dark mode. */
+.install-notice:not(:empty) {
+  margin-top: var(--space-m);
+  padding: var(--space-m) var(--space-l);
+  border-radius: var(--radius-ribbon);
+  background-color: var(--partner-tint-bumblebee);
+  color: var(--on-ribbon);
+}
+
 .install-lead {
   color: var(--ink-soft);
 }

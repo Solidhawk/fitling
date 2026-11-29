@@ -27,6 +27,8 @@ const ua = {
   samsung: "Mozilla/5.0 (Linux; Android 14; SAMSUNG SM-S921B) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/28.0 Chrome/130.0.0.0 Mobile Safari/537.36",
   androidFirefox: "Mozilla/5.0 (Android 14; Mobile; rv:141.0) Gecko/141.0 Firefox/141.0",
   opera: "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36 OPR/90.0.0.0",
+  androidDuckDuckGo: "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/138.0.0.0 Mobile DuckDuckGo/5 Safari/537.36",
+  uc: "Mozilla/5.0 (Linux; U; Android 13; nl-NL; SM-A536B Build/TP1A.220624.014) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/123.0.6312.80 UCBrowser/13.7.5.1321 Mobile Safari/537.36",
   androidWebView: "Mozilla/5.0 (Linux; Android 14; Pixel 8 Build/AP2A.240805.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/138.0.0.0 Mobile Safari/537.36",
   androidInstagram:
     "Mozilla/5.0 (Linux; Android 14; Pixel 8 Build/AP2A.240805.005; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/138.0.0.0 Mobile Safari/537.36 Instagram 389.0.0.29.87 Android",
@@ -74,6 +76,12 @@ test("the browsers on Android", () => {
   expect(installGuide(phone(ua.samsung))).toBe("androidSamsung");
   expect(installGuide(phone(ua.androidFirefox))).toBe("androidFirefox");
   expect(installGuide(phone(ua.opera))).toBe("androidOther");
+});
+
+// Their "add to home screen" makes a shortcut that opens in that browser again, never the app on its own.
+test("a browser on Android that only makes shortcuts sends to Chrome", () => {
+  expect(installGuide(phone(ua.androidDuckDuckGo))).toBe("androidElsewhere");
+  expect(installGuide(phone(ua.uc))).toBe("androidElsewhere");
 });
 
 test("a browser inside another app on Android sends to Chrome", () => {

@@ -19,8 +19,9 @@ export const guides = [
 
 /**
  * The steps to the home screen of one browser. Safari has the web app switch from iOS 26 on; "elsewhere" is a
- * browser inside another app (Instagram, Facebook, the Google app), or a browser on iOS before 16.4: those cannot put
- * a page on the home screen, so the page has to be opened in Safari or Chrome first.
+ * browser inside another app (Instagram, Facebook, the Google app), a browser on iOS before 16.4, or one on Android
+ * whose shortcut opens that browser again: none of them gets the app on its own, so the page has to be opened in
+ * Safari or Chrome first.
  */
 export type Guide = (typeof guides)[number];
 
@@ -66,11 +67,12 @@ export function installGuide(device: Device): Guide | undefined {
     return safari >= 26 ? "iosSafariWebApp" : "iosSafari";
   }
   if (/Android/.test(userAgent)) {
-    if (inAppAndroid.test(userAgent)) return "androidElsewhere";
+    // Inside another app, or a browser whose shortcut opens that browser again instead of the app on its own.
+    if (inAppAndroid.test(userAgent) || /DuckDuckGo|UCBrowser|MiuiBrowser|HuaweiBrowser/.test(userAgent)) return "androidElsewhere";
     if (/SamsungBrowser/.test(userAgent)) return "androidSamsung";
     if (/EdgA\//.test(userAgent)) return "androidEdge";
     if (/Firefox\//.test(userAgent)) return "androidFirefox";
-    if (/OPR\/|YaBrowser|UCBrowser|MiuiBrowser|HuaweiBrowser|DuckDuckGo|Vivaldi/.test(userAgent)) return "androidOther";
+    if (/OPR\/|YaBrowser|Vivaldi/.test(userAgent)) return "androidOther";
     if (/Chrome\//.test(userAgent)) return "androidChrome";
     return "androidOther";
   }
